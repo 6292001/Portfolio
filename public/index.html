@@ -472,7 +472,7 @@ function catPick(it, C) {
   return best || C.other || 'Other';
 }
 var CT = S1.cats && Array.isArray(S1.cats.list) ? S1.cats : {on: true, all: 'All', other: 'Other', list: [{n: 'Finance', k: 'finance, money, invest, stock, crypto, bitcoin, trading, trader, bank, budget, wealth, forex, rich, millionaire, income, tax, dollar, profit, passive'}, {n: 'Real Estate', k: 'real estate, house, home, property, mortgage, rent, apartment, realtor, landlord, airbnb, flip, land, condo, listing'}, {n: 'Entertainment', k: 'movie, film, music, celebrity, reaction, show, comedy, funny, prank, vlog, trailer, song, drama, tv, netflix, react'}, {n: 'Gaming', k: 'game, gaming, gamer, minecraft, fortnite, roblox, gta, valorant, stream, esports, console, ps5, xbox, playthrough'}, {n: 'Tech', k: 'tech, ai, phone, iphone, android, software, app, code, coding, gadget, review, pc, laptop, computer, chatgpt'}, {n: 'Business', k: 'business, marketing, startup, entrepreneur, ecommerce, agency, brand, sales, ads, shopify, freelance, side hustle, course, success'}, {n: 'Health & Fitness', k: 'fitness, workout, gym, health, diet, weight, fat, muscle, yoga, run, nutrition, wellness, body'}, {n: 'Education', k: 'learn, tutorial, how to, guide, lesson, study, school, explained, education, tips, beginner, facts, history, science'}]};
-var catOn = false, counts = {}, order = [];
+var catOn = CT.on !== false && witems.length > 1, counts = {}, order = [];
 function catName(it) { return catPick(it, CT); }
 witems.forEach(function (it) { var el = tile(it, 'gcard', true); if (catOn) { var c = catName(it); el.dataset.cat = c; counts[c] = (counts[c] || 0) + 1; } grid.appendChild(el); });
 if (catOn) {
@@ -1037,6 +1037,77 @@ document.addEventListener('dragstart', function (e) { if (e.target && e.target.t
     if (!shown) { var d = {}; try { d = JSON.parse(txt); } catch (e) {} boot(d); }
     else if (txt !== rawOld) location.reload();
   }).catch(function () { if (!shown) boot({}); });
+})();
+</script>
+<script>
+/* CHRISTMAS SNOW: to remove it after the holidays, delete this whole <script> block. */
+(function () {
+  // Stay off only in the admin page's background preview.
+  try { if (window.frameElement && window.frameElement.id === 'bgsite') return; } catch (e) {}
+  // Devices set to reduce motion get a slower, gentler snowfall.
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var c = document.createElement('canvas'), x = c.getContext('2d');
+  if (!x) return;
+  c.setAttribute('aria-hidden', 'true');
+  // pointer-events:none lets every click and tap pass straight through to your site.
+  c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:90';
+  document.body.appendChild(c);
+
+  var W = 0, H = 0, flakes = [], last = 0;
+
+  // A soft round flake, drawn once and reused so it stays light on phones.
+  var dot = document.createElement('canvas'), d = dot.getContext('2d');
+  dot.width = dot.height = 32;
+  var g = d.createRadialGradient(16, 16, 0, 16, 16, 16);
+  g.addColorStop(0, 'rgba(255,255,255,1)');
+  g.addColorStop(0.45, 'rgba(255,255,255,.85)');
+  g.addColorStop(1, 'rgba(255,255,255,0)');
+  d.fillStyle = g;
+  d.fillRect(0, 0, 32, 32);
+
+  function flake(y) {
+    var depth = Math.random(); // 0 = far away, 1 = close
+    return {
+      x: Math.random() * W, y: y,
+      s: 2 + depth * depth * 7,        // size in pixels
+      v: 22 + depth * 48,              // fall speed, pixels per second
+      a: 0.35 + depth * 0.5,           // opacity
+      sway: 8 + Math.random() * 22,    // side-to-side drift
+      p: Math.random() * Math.PI * 2
+    };
+  }
+
+  function resize() {
+    var r = Math.min(window.devicePixelRatio || 1, 2);
+    var oldH = H;
+    W = c.clientWidth; H = c.clientHeight;
+    c.width = W * r; c.height = H * r;
+    x.setTransform(r, 0, 0, r, 0, 0);
+    var want = Math.min(160, Math.round(W * H / 9000)) >> (calm ? 1 : 0); // fewer flakes on small screens
+    while (flakes.length < want) flakes.push(flake(Math.random() * H));
+    flakes.length = want;
+    if (oldH) flakes.forEach(function (f) { if (f.x > W) f.x = Math.random() * W; });
+  }
+
+  function frame(t) {
+    var dt = Math.min((t - last) / 1000 || 0, 0.05);
+    last = t;
+    x.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt * (calm ? 0.4 : 1);
+      f.p += dt * (calm ? 0.3 : 1);
+      if (f.y > H + f.s) flakes[i] = f = flake(-f.s);
+      x.globalAlpha = f.a;
+      x.drawImage(dot, f.x + Math.sin(f.p) * f.sway - f.s / 2, f.y - f.s / 2, f.s, f.s);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  addEventListener('resize', resize);
+  resize();
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
