@@ -1140,6 +1140,43 @@ function renderMusic() {
   st.appendChild(mk('p', 'pwnote', 'Browsers do not allow sound until the visitor taps or clicks somewhere on the page, so the music begins at their first tap. Visitors can pause it or change the volume with the orange button, and the site remembers their choice.')); L.appendChild(st);
 }
 
+/* MP4 files often keep their index at the END, so a browser has to hunt for it before it can start.
+   This moves it to the front before uploading. Picture and sound are not changed. */
+async function fastStart(file) {
+  try {
+    var pos = 0, mdat = -1, moov = -1, len = 0;
+    while (pos + 8 <= file.size) {
+      var h = new DataView(await file.slice(pos, pos + 16).arrayBuffer()), size = h.getUint32(0), type = h.getUint32(4);
+      if (size === 1) size = Number(h.getBigUint64(8)); else if (size === 0) size = file.size - pos;
+      if (size < 8) return file;
+      if (type === 0x6d646174 && mdat < 0) mdat = pos;               // mdat
+      if (type === 0x6d6f6f76) { moov = pos; len = size; }           // moov
+      pos += size;
+    }
+    if (mdat < 0 || moov < mdat) return file;                        // already fine, or not an MP4
+    var buf = await file.slice(moov, moov + len).arrayBuffer(), d = new DataView(buf), ok = true;
+    (function walk(from, to) {
+      for (var p = from; p + 8 <= to;) {
+        var s = d.getUint32(p), t = d.getUint32(p + 4);
+        if (s < 8 || p + s > to) { ok = false; return; }
+        if (t === 0x7472616b || t === 0x6d646961 || t === 0x6d696e66 || t === 0x7374626c) walk(p + 8, p + s); // trak mdia minf stbl
+        else if (t === 0x636d6f76) ok = false;                        // compressed index: leave alone
+        else if (t === 0x7374636f || t === 0x636f3634) {              // stco / co64: shift the positions
+          var wide = t === 0x636f3634, n = d.getUint32(p + 12);
+          for (var i = 0; i < n; i++) {
+            var at = p + 16 + i * (wide ? 8 : 4), o = wide ? Number(d.getBigUint64(at)) : d.getUint32(at);
+            if (o >= mdat && o < moov) o += len;
+            if (wide) d.setBigUint64(at, BigInt(o)); else if (o > 4294967295) ok = false; else d.setUint32(at, o);
+          }
+        }
+        p += s;
+      }
+    })(8, len);
+    if (!ok) return file;
+    return new Blob([file.slice(0, mdat), buf, file.slice(mdat, moov), file.slice(moov + len)], {type: file.type});
+  } catch (e) { return file; }
+}
+
 function renderVideo() {
   var L = $('admVideo'), V = siteDraft.video; L.innerHTML = '';
   L.appendChild(onBox('Show the video on my website (untick to hide it)', V));
@@ -1162,10 +1199,11 @@ function renderVideo() {
         var t = mk('video'), u = URL.createObjectURL(f), bad = function () { URL.revokeObjectURL(u); no(new Error('This video can\u2019t play in a browser. Export it as MP4 (H.264) and try again.')); };
         t.preload = 'metadata'; t.onloadedmetadata = function () { if (!t.videoWidth) return bad(); URL.revokeObjectURL(u); ok(); }; t.onerror = bad; t.src = u;
       });
+      var body = await fastStart(f);
       var id = ''; for (var q = 0; q < 20; q++) id += Math.floor(Math.random() * 16).toString(16);
       for (var i = 0; i < n; i++) {
         pg.textContent = 'Uploading\u2026 ' + Math.round(i / n * 100) + '%';
-        var r = await fetch('/api/video-chunk?id=' + id + '&i=' + i + '&n=' + n, {method: 'POST', headers: {'content-type': 'application/octet-stream'}, body: f.slice(i * CH, (i + 1) * CH), credentials: 'same-origin'});
+        var r = await fetch('/api/video-chunk?id=' + id + '&i=' + i + '&n=' + n, {method: 'POST', headers: {'content-type': 'application/octet-stream'}, body: body.slice(i * CH, (i + 1) * CH), credentials: 'same-origin'});
         var j = {}; try { j = await r.json(); } catch (e) {}
         if (r.status === 401) { signedOut(); return; }
         if (!r.ok) throw new Error(j.error || 'Upload failed (' + r.status + ').');
@@ -1176,7 +1214,7 @@ function renderVideo() {
   row.append(up, fi, pg);
   if (V.id) { var rm = mk('button', 'ghost', 'Remove video'); rm.type = 'button'; rm.onclick = function () { V.id = ''; V.n = 0; V.name = ''; chg(); renderVideo(); }; row.appendChild(rm); }
   tb.appendChild(row);
-  tb.appendChild(mk('p', 'pwnote', 'MP4 (H.264) works best, up to 50 MB. Smaller files load faster for your visitors.')); L.appendChild(tb);
+  tb.appendChild(mk('p', 'pwnote', 'MP4 (H.264) works best, up to 50 MB. Under 10 MB starts much faster. The video plays muted, by itself, in a loop.')); L.appendChild(tb);
   var g = mk('div', 'fgrid'); g.style.marginTop = '14px'; g.appendChild(fldIn('Heading above the video (optional)', V, 't', 'Watch my work', 80)); L.appendChild(g);
 }
 
