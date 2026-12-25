@@ -45,6 +45,10 @@ try { applyTheme(JSON.parse(localStorage.getItem('pf-theme') || 'null')); } catc
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 html{background:var(--bg)}
 html,body{margin:0;font-family:var(--f-body);color:#fff}
+/* built-in video */
+.vid{position:relative;z-index:4;max-width:980px;margin:0 auto;padding:0 4vw clamp(36px,7vh,80px);text-align:center}
+.vid h2{margin:0 0 18px;font:600 clamp(24px,3.4vw,38px)/1.2 var(--f-head);color:var(--c-secT,#fff)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;max-height:80vh;background:#000;border-radius:18px;border:1px solid rgba(255,255,255,.14);box-shadow:0 24px 70px rgba(var(--ar),.18)}
 /* sliding wall */
 .wall{position:relative;display:flex;flex-direction:column;gap:1.2vh;padding:1.2vh 0 0}
 .row{height:31vh;height:31svh;flex:none;overflow:hidden;display:flex;contain:layout paint}
@@ -375,6 +379,7 @@ html.framed *,html.framed *::before,html.framed *::after{animation:none!importan
 <p class="hsub" id="h-s"></p>
 <div class="stats" id="stats"></div>
 </header>
+<section class="vid" id="video" aria-label="Video" hidden></section>
 <div id="hd-slides"></div>
 <main class="wall" id="wall" aria-label="Thumbnail designs"></main>
 <div id="hd-compare"></div>
@@ -402,6 +407,15 @@ var DATA = RAW || {}; window.__D = DATA;
 var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '50M+', l: 'Clicks generated', n: ''}, {v: '100+', l: 'Clients worked with globally', n: ''}, {v: '100%', l: 'Satisfied clients', n: 'every single time :)'}]}, S1 = DATA.site || {};
 var SITE = {name: S1.name || S0.name, role: S1.role || S0.role, stats: S1.stats || S0.stats, avatar: S1.avatarId ? '/api/img/' + S1.avatarId : '', theme: S1.theme || {accent: '#fb2f01', bg: '#02070d', grid: 'on'}};
 var NAME = SITE.name, ROLE = SITE.role;
+
+/* built-in video section: shown only when a video is uploaded and not hidden in the admin */
+(function () {
+  var box = document.getElementById('video'), V = S1.video;
+  if (!box) return;
+  if (!V || V.on === false || !V.id) { box.remove(); return; }
+  box.innerHTML = (V.t ? '<h2>' + x(V.t) + '</h2>' : '') + '<video controls playsinline preload="metadata" controlslist="nodownload" src="/api/video?id=' + encodeURIComponent(V.id) + '#t=0.1"></video>';
+  box.hidden = false;
+})();
 var AVATAR = SITE.avatar || '';
 var THUMBS = (DATA.thumbs || []).map(function (t) { return {src: '/api/img/' + t.id + (t.sm ? '?s=1' : ''), title: t.title, stat: t.stat, feat: t.feat}; });
 if (!S1.fv) SITE.theme = Object.assign({}, SITE.theme, {fonts: Object.assign({}, SITE.theme.fonts || {}, {head: 'Poppins'})});
@@ -846,6 +860,9 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
   }
   function pause(user) { if (user) { optOut = true; lsSet('pf-mus', 'off'); } want = false; clearInterval(fade); a.pause(); paint(); }
   a.addEventListener('play', paint); a.addEventListener('pause', paint);
+  /* never play the background music over the video */
+  document.addEventListener('play', function (e) { if (e.target.tagName === 'VIDEO') pause(false); }, true);
+  a.addEventListener('play', function () { var v = document.querySelector('#video video'); if (v && !v.paused) pause(false); });
   function close() { box.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
   btn.onclick = function () { var o = box.classList.toggle('open'); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); box.classList.remove('hint-on'); if (o && a.paused && !optOut) request(true); };
   document.addEventListener('pointerdown', function (e) { if (!box.contains(e.target)) close(); });

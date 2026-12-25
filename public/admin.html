@@ -232,7 +232,7 @@ label.ghost{display:inline-block}
 <div id="admGate"><div class="gate"><b>Loading…</b></div></div>
 <div id="admPanel" hidden>
 <div class="chips" id="chips"></div>
-<div class="tabs" id="tabs"><button type="button" id="t-stats" data-t="stats">Visitors</button><button type="button" id="t-lib" data-t="lib">Library</button><button type="button" id="t-logo" data-t="logo">Logo</button><button type="button" id="t-nav" data-t="nav">Menu bar</button><button type="button" id="t-music" data-t="music">Music</button><button type="button" id="t-loader" data-t="loader">Refresh screen</button><button type="button" id="t-hero" data-t="hero">Hero (top text)</button><button type="button" id="t-slides" data-t="slides">Slides</button><button type="button" id="t-compare" data-t="compare">Before / After</button><button type="button" id="t-sel" data-t="sel">Selected work</button><button type="button" id="t-about" data-t="about">About me</button><button type="button" id="t-how" data-t="how">How to start</button><button type="button" id="t-strip" data-t="strip">Strips</button><button type="button" id="t-faq" data-t="faq">FAQ</button><button type="button" id="t-footer" data-t="footer">Footer</button><button type="button" id="t-legal" data-t="legal">Copyright page</button><button type="button" id="t-text" data-t="text">Text &amp; fonts</button><button type="button" id="t-colors" data-t="colors">Colors</button><button type="button" id="t-tcol" data-t="tcol">Text colors</button><button type="button" id="t-site" data-t="site">Site details</button></div>
+<div class="tabs" id="tabs"><button type="button" id="t-stats" data-t="stats">Visitors</button><button type="button" id="t-lib" data-t="lib">Library</button><button type="button" id="t-logo" data-t="logo">Logo</button><button type="button" id="t-nav" data-t="nav">Menu bar</button><button type="button" id="t-music" data-t="music">Music</button><button type="button" id="t-loader" data-t="loader">Refresh screen</button><button type="button" id="t-hero" data-t="hero">Hero (top text)</button><button type="button" id="t-video" data-t="video">Video</button><button type="button" id="t-slides" data-t="slides">Slides</button><button type="button" id="t-compare" data-t="compare">Before / After</button><button type="button" id="t-sel" data-t="sel">Selected work</button><button type="button" id="t-about" data-t="about">About me</button><button type="button" id="t-how" data-t="how">How to start</button><button type="button" id="t-strip" data-t="strip">Strips</button><button type="button" id="t-faq" data-t="faq">FAQ</button><button type="button" id="t-footer" data-t="footer">Footer</button><button type="button" id="t-legal" data-t="legal">Copyright page</button><button type="button" id="t-text" data-t="text">Text &amp; fonts</button><button type="button" id="t-colors" data-t="colors">Colors</button><button type="button" id="t-tcol" data-t="tcol">Text colors</button><button type="button" id="t-site" data-t="site">Site details</button></div>
 <section id="tab-lib">
 <label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden>Drop thumbnails here, or click to choose</label>
 <p class="hint" id="hint"></p>
@@ -241,6 +241,7 @@ label.ghost{display:inline-block}
 <section id="tab-logo" hidden><p class="hint">The small round logo fixed at the top-left of your website. It stays in place while visitors scroll, and clicking it takes them back to the top.</p><div id="admLogo"></div></section>
 <section id="tab-loader" hidden><p class="hint">The refresh screen: every time your website opens or is refreshed, your icon drops down on a plain screen, squashes into a thin line, a rounded dark panel grows out of it and fills the screen, then it fades away to reveal your site.</p><div id="admLoader"></div></section>
 <section id="tab-hero" hidden><p class="hint">The first thing visitors see, above the sliding rows: a small highlighted line, a big headline and a short paragraph. Leave a field empty to hide it. Your name no longer appears here. Your three stats (Site details tab) sit just below.</p><div id="admHero"></div></section>
+<section id="tab-video" hidden><p class="hint">A video that plays on your website, between your headline and the sliding thumbnails. Press Save changes to make any change live.</p><div id="admVideo"></div></section>
 <section id="tab-slides" hidden><p class="hint">The three rows that slide across the top of your site. Drag any thumbnail to another row, or to a new place in its row. Changes go live when you press Save changes.</p><div id="admSlides"></div></section>
 <section id="tab-compare" hidden><p class="hint">The before and after slider that sits between your slides and Selected work. Choose the two images, then add the handwritten texts that pop up around it. Drag the handle in the preview to try the slider. Leave either image empty to hide the slider.</p><div id="admCompare"></div></section>
 <section id="tab-sel" hidden><p class="hint" id="selNote"></p>
@@ -264,7 +265,7 @@ label.ghost{display:inline-block}
 <section id="tab-site" hidden><p class="hint">Your photo, name and the three stats shown under the top text. (Your name is no longer shown on the first screen; it is still used for the browser tab, the footer line and the default About heading.)</p><div id="admSite"></div></section>
 </div>
 </div>
-<datalist id="navAnchors"><option value="#top">Top of the page (Home)</option><option value="#wall">Thumbnail slides</option><option value="#compare">Before / After</option><option value="#work">Selected work</option><option value="#how">How to Get Started</option><option value="#about">About me</option><option value="#faq">FAQ</option><option value="#foot">Footer</option></datalist>
+<datalist id="navAnchors"><option value="#top">Top of the page (Home)</option><option value="#video">Video</option><option value="#wall">Thumbnail slides</option><option value="#compare">Before / After</option><option value="#work">Selected work</option><option value="#how">How to Get Started</option><option value="#about">About me</option><option value="#faq">FAQ</option><option value="#foot">Footer</option></datalist>
 <div class="bar" id="admBar" hidden><span id="msg"></span><span class="bt"><button class="ghost" id="disc" type="button" disabled>Discard</button><button class="pub" id="pub" type="button" disabled>Save changes</button></span></div>
 </div>
 <script>
@@ -316,7 +317,7 @@ function norm(d) {
   var lw = Array.isArray(s.work) ? cp(s.work) : (function () { var f = thumbs.filter(function (t) { return t.feat; }); if (!f.length) f = thumbs.slice(0, 10); return f.slice(0, 21).map(function (t) { return {id: t.id, title: t.title, stat: t.stat}; }); })();
   return {thumbs: thumbs,
     site: {name: name, role: s.role || S0.role, stats: st, avatarId: s.avatarId || '', iconId: s.iconId || '', adminIconId: s.adminIconId || '', work: lw, cats: s.cats && Array.isArray(s.cats.list) ? Object.assign({on: true, all: 'All', other: 'Other', list: []}, cp(s.cats)) : cp(CATS0), rows: Array.isArray(s.rows) ? cp(s.rows) : null, tabTitle: s.tabTitle || '',
-      legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
+      legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), video: Object.assign({on: true, id: '', n: 0, name: '', t: ''}, cp(s.video || {})), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
       compare: {beforeId: cm.beforeId || '', afterId: cm.afterId || '', color: cm.color || '#ffe14d', size: cm.size || 3, notes: Array.isArray(cm.notes) ? cp(cm.notes) : cp(NOTES0)},
       strips: strips,
       sections: {slides: sc(sec.slides), compare: sc(sec.compare), work: sec.work ? sc(sec.work) : {t: 'Selected work', s: 'A few of my favourites.'}},
@@ -1139,6 +1140,46 @@ function renderMusic() {
   st.appendChild(mk('p', 'pwnote', 'Browsers do not allow sound until the visitor taps or clicks somewhere on the page, so the music begins at their first tap. Visitors can pause it or change the volume with the orange button, and the site remembers their choice.')); L.appendChild(st);
 }
 
+function renderVideo() {
+  var L = $('admVideo'), V = siteDraft.video; L.innerHTML = '';
+  L.appendChild(onBox('Show the video on my website (untick to hide it)', V));
+  var tb = mk('div', 'fset'); tb.appendChild(mk('b', 0, 'Your video'));
+  if (V.id) {
+    var nm = mk('p', 0, V.name || 'Uploaded video'); nm.style.cssText = 'margin:10px 0 8px;font-weight:600'; tb.appendChild(nm);
+    var pv = mk('video'); pv.controls = true; pv.preload = 'metadata'; pv.playsInline = true; pv.src = '/api/video?id=' + V.id + '#t=0.1'; pv.style.cssText = 'width:100%;max-width:480px;display:block;border-radius:12px;background:#000'; tb.appendChild(pv);
+  } else tb.appendChild(mk('p', 'pwnote', 'No video yet. The section appears on your website once you upload one and save.'));
+  var row = mk('div', 'crow2'); row.style.marginTop = '14px';
+  var up = mk('button', 'pub', V.id ? 'Upload a different video' : 'Upload video'), fi = mk('input'), pg = mk('span', 'pwnote'); up.type = 'button'; fi.type = 'file'; fi.accept = 'video/mp4,video/webm,.mp4,.webm'; fi.hidden = true; pg.style.margin = '0 0 0 12px';
+  up.onclick = function () { fi.click(); };
+  fi.onchange = async function () {
+    var f = fi.files && fi.files[0]; fi.value = ''; if (!f) return;
+    var CH = 1048576, n = Math.ceil(f.size / CH);
+    if (n > 50) { flash('That video is too big. The limit is 50 MB.'); return; }
+    up.disabled = true;
+    try {
+      // make sure browsers can actually show it before uploading
+      await new Promise(function (ok, no) {
+        var t = mk('video'), u = URL.createObjectURL(f), bad = function () { URL.revokeObjectURL(u); no(new Error('This video can\u2019t play in a browser. Export it as MP4 (H.264) and try again.')); };
+        t.preload = 'metadata'; t.onloadedmetadata = function () { if (!t.videoWidth) return bad(); URL.revokeObjectURL(u); ok(); }; t.onerror = bad; t.src = u;
+      });
+      var id = ''; for (var q = 0; q < 20; q++) id += Math.floor(Math.random() * 16).toString(16);
+      for (var i = 0; i < n; i++) {
+        pg.textContent = 'Uploading\u2026 ' + Math.round(i / n * 100) + '%';
+        var r = await fetch('/api/video-chunk?id=' + id + '&i=' + i + '&n=' + n, {method: 'POST', headers: {'content-type': 'application/octet-stream'}, body: f.slice(i * CH, (i + 1) * CH), credentials: 'same-origin'});
+        var j = {}; try { j = await r.json(); } catch (e) {}
+        if (r.status === 401) { signedOut(); return; }
+        if (!r.ok) throw new Error(j.error || 'Upload failed (' + r.status + ').');
+      }
+      V.id = id; V.n = n; V.name = f.name.slice(0, 80); V.on = true; chg(); flash('Video uploaded. Press Save changes to make it live.'); renderVideo();
+    } catch (e) { pg.textContent = ''; up.disabled = false; flash(e.message || 'Upload failed.'); }
+  };
+  row.append(up, fi, pg);
+  if (V.id) { var rm = mk('button', 'ghost', 'Remove video'); rm.type = 'button'; rm.onclick = function () { V.id = ''; V.n = 0; V.name = ''; chg(); renderVideo(); }; row.appendChild(rm); }
+  tb.appendChild(row);
+  tb.appendChild(mk('p', 'pwnote', 'MP4 (H.264) works best, up to 50 MB. Smaller files load faster for your visitors.')); L.appendChild(tb);
+  var g = mk('div', 'fgrid'); g.style.marginTop = '14px'; g.appendChild(fldIn('Heading above the video (optional)', V, 't', 'Watch my work', 80)); L.appendChild(g);
+}
+
 function renderLegal() {
   var L = $('admLegal'), G = siteDraft.legal; L.innerHTML = '';
   L.appendChild(onBox('Turn on the Copyright page', G));
@@ -1190,9 +1231,9 @@ function renderStats() {
 }
 function renderAdm() {
   rowsSync(); applyAdminBg();
-  ['stats', 'lib', 'logo', 'nav', 'music', 'loader', 'hero', 'slides', 'compare', 'sel', 'about', 'how', 'strip', 'faq', 'footer', 'legal', 'text', 'colors', 'tcol', 'site'].forEach(function (t) { $('tab-' + t).hidden = t !== tab; $('t-' + t).classList.toggle('on', t === tab); });
+  ['stats', 'lib', 'logo', 'nav', 'music', 'loader', 'hero', 'video', 'slides', 'compare', 'sel', 'about', 'how', 'strip', 'faq', 'footer', 'legal', 'text', 'colors', 'tcol', 'site'].forEach(function (t) { $('tab-' + t).hidden = t !== tab; $('t-' + t).classList.toggle('on', t === tab); });
   chips();
-  ({stats: renderStats, lib: renderLib, logo: renderLogo, nav: renderNav, music: renderMusic, legal: renderLegal, loader: renderLoader, hero: renderHero, slides: renderSlides, compare: renderCompare, sel: renderSel, about: renderAbout, how: renderHow, strip: renderStrip, faq: renderFaq, footer: renderFooter, text: renderText, colors: renderColors, tcol: renderTcol, site: renderSite})[tab]();
+  ({stats: renderStats, lib: renderLib, logo: renderLogo, nav: renderNav, music: renderMusic, legal: renderLegal, loader: renderLoader, hero: renderHero, video: renderVideo, slides: renderSlides, compare: renderCompare, sel: renderSel, about: renderAbout, how: renderHow, strip: renderStrip, faq: renderFaq, footer: renderFooter, text: renderText, colors: renderColors, tcol: renderTcol, site: renderSite})[tab]();
   meter();
 }
 
