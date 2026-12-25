@@ -221,6 +221,60 @@ label.ghost{display:inline-block}
 @keyframes ldLine{0%{opacity:1;transform:scaleX(1)}60%{opacity:1}100%{opacity:0;transform:scaleX(.04)}}
 @keyframes ldPS{from{transform:scale(.16,.2)}to{transform:scale(1.03)}}
 @keyframes ldPO{from{opacity:.05}to{opacity:1}}
+/* sidebar layout */
+.shell{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:start}
+.side{position:sticky;top:12px;max-height:calc(100vh - 110px);overflow:auto;padding:12px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(var(--br),.72)}
+.side-tog{display:none}
+.side-g+.side-g{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.09)}
+.side-g p{margin:0 0 6px 10px;font:600 11px Inter,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+.side-g button{display:block;width:100%;text-align:left;padding:.6em .8em;border:0;border-radius:9px;background:transparent;color:rgba(255,255,255,.82);font:500 14px Inter,sans-serif;cursor:pointer}
+.side-g button:hover{background:rgba(255,255,255,.07)}
+.side-g button.on{background:rgba(var(--ar),.22);color:#fff;font-weight:600;box-shadow:inset 3px 0 0 var(--glow)}
+.pane-t{margin:4px 0 6px;font:600 28px/1.2 var(--f-head)}
+.card{margin-top:14px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(var(--br),.55)}
+.card summary{display:block;position:relative;padding:16px 48px 16px 18px;cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary b{display:block;font-size:16px}
+.card summary span{display:block;margin-top:3px;font-size:13px;color:rgba(255,255,255,.55)}
+.card summary::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font:500 22px Inter,sans-serif;color:var(--glow)}
+.card[open] summary::after{content:"\2212"}
+.card[open] summary{border-bottom:1px solid rgba(255,255,255,.1)}
+.card-b{padding:18px}
+/* visitor statistics */
+.vs-live{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 24px;border-radius:18px;border:1px solid rgba(255,255,255,.12);background:rgba(var(--br),.72)}
+.vs-live strong{font:600 56px/1 Inter,system-ui,sans-serif}
+.vs-live b{display:flex;align-items:center;gap:10px;font-size:16px}
+.vs-live span{display:block;margin-top:4px;font-size:13px;color:rgba(255,255,255,.55)}
+.vs-dot{width:10px;height:10px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 5px rgba(46,230,107,.18)}
+.vs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:12px 0}
+.vs-tile,.vs-chart{padding:18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(var(--br),.72)}
+.vs-tile p{margin:0;font:500 13px Inter,sans-serif;color:rgba(255,255,255,.62)}
+.vs-tile strong{display:block;margin:8px 0 4px;font:600 32px/1.1 Inter,system-ui,sans-serif}
+.vs-tile small{font-size:12px;color:rgba(255,255,255,.5)}
+.vs-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.vs-head b{font-size:15px}.vs-head span{font-size:13px;color:rgba(255,255,255,.55)}
+.vs-plot{position:relative;height:190px;margin-left:34px;border-bottom:1px solid rgba(255,255,255,.22)}
+.vs-line{position:absolute;left:0;right:0;border-top:1px solid rgba(255,255,255,.08)}
+.vs-line i{position:absolute;right:calc(100% + 8px);top:-7px;font:500 11px Inter,sans-serif;font-style:normal;color:rgba(255,255,255,.45)}
+.vs-bars{position:absolute;inset:0;display:flex;gap:2px}
+.vs-col{position:relative;flex:1;min-width:0;display:flex;align-items:flex-end;justify-content:center;outline:0}
+.vs-col i{display:block;width:70%;max-width:28px;border-radius:4px 4px 0 0;background:var(--glow);opacity:.6}
+.vs-col.today i,.vs-col:hover i,.vs-col:focus i{opacity:1}
+.vs-tip{display:none;position:absolute;bottom:calc(var(--h) + 8px);left:50%;transform:translateX(-50%);z-index:2;padding:6px 10px;border-radius:8px;background:#fff;color:#111;font:600 12px Inter,sans-serif;white-space:nowrap}
+.vs-col:first-child .vs-tip{left:0;transform:none}.vs-col:last-child .vs-tip{left:auto;right:0;transform:none}
+.vs-col:hover .vs-tip,.vs-col:focus .vs-tip{display:block}
+.vs-x{display:flex;gap:2px;margin:8px 0 0 34px}
+.vs-x span{flex:1;min-width:0;text-align:center;font:500 11px/1.4 Inter,sans-serif;color:rgba(255,255,255,.5)}
+.vs-x span.today{color:#fff;font-weight:700}
+.vs-table{margin-top:16px;font-size:13px}.vs-table summary{cursor:pointer;color:rgba(255,255,255,.65)}
+.vs-table table{width:100%;max-width:360px;margin-top:10px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.vs-table td{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.08)}.vs-table td+td{text-align:right}
+@media (max-width:860px){
+.shell{grid-template-columns:minmax(0,1fr);gap:14px}
+.side{z-index:5;top:8px;padding:8px;max-height:calc(100vh - 130px);background:rgba(var(--br),.96)}
+.side-tog{display:flex;justify-content:space-between;width:100%;padding:.7em .9em;border:0;border-radius:9px;background:rgba(var(--ar),.18);color:#fff;font:600 14px Inter,sans-serif;cursor:pointer}
+.side-list{display:none;margin-top:10px}.side.open .side-list{display:block}
+}
 </style>
 </head>
 <body>
@@ -232,19 +286,26 @@ label.ghost{display:inline-block}
 <div id="admGate"><div class="gate"><b>Loading…</b></div></div>
 <div id="admPanel" hidden>
 <div class="chips" id="chips"></div>
-<div class="tabs" id="tabs"><button type="button" id="t-stats" data-t="stats">Visitors</button><button type="button" id="t-lib" data-t="lib">Library</button><button type="button" id="t-logo" data-t="logo">Logo</button><button type="button" id="t-nav" data-t="nav">Menu bar</button><button type="button" id="t-music" data-t="music">Music</button><button type="button" id="t-loader" data-t="loader">Refresh screen</button><button type="button" id="t-hero" data-t="hero">Hero (top text)</button><button type="button" id="t-video" data-t="video">Video</button><button type="button" id="t-slides" data-t="slides">Slides</button><button type="button" id="t-compare" data-t="compare">Before / After</button><button type="button" id="t-sel" data-t="sel">Selected work</button><button type="button" id="t-about" data-t="about">About me</button><button type="button" id="t-how" data-t="how">How to start</button><button type="button" id="t-strip" data-t="strip">Strips</button><button type="button" id="t-faq" data-t="faq">FAQ</button><button type="button" id="t-footer" data-t="footer">Footer</button><button type="button" id="t-legal" data-t="legal">Copyright page</button><button type="button" id="t-text" data-t="text">Text &amp; fonts</button><button type="button" id="t-colors" data-t="colors">Colors</button><button type="button" id="t-tcol" data-t="tcol">Text colors</button><button type="button" id="t-site" data-t="site">Site details</button></div>
-<section id="tab-lib">
-<label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden>Drop thumbnails here, or click to choose</label>
-<p class="hint" id="hint"></p>
-<div class="admgrid" id="admList"></div>
+<div class="shell">
+<nav class="side" id="tabs" aria-label="Admin sections"><button type="button" class="side-tog" id="sideTog" aria-expanded="false"></button><div class="side-list"><div class="side-g"><p>Overview</p><button type="button" id="t-stats" data-t="stats">Visitors</button></div><div class="side-g"><p>Appearance</p><button type="button" id="t-appear" data-t="appear">Look and branding</button></div><div class="side-g"><p>Home page, top to bottom</p><button type="button" id="t-nav" data-t="nav">Menu bar</button><button type="button" id="t-hero" data-t="hero">Top section</button><button type="button" id="t-video" data-t="video">Video</button><button type="button" id="t-slides" data-t="slides">Sliding rows</button><button type="button" id="t-compare" data-t="compare">Before / After</button><button type="button" id="t-sel" data-t="sel">Selected work</button><button type="button" id="t-about" data-t="about">About me</button><button type="button" id="t-how" data-t="how">How to start</button><button type="button" id="t-strip" data-t="strip">Highlight strips</button><button type="button" id="t-faq" data-t="faq">FAQ</button><button type="button" id="t-footer" data-t="footer">Footer</button></div><div class="side-g"><p>Media</p><button type="button" id="t-lib" data-t="lib">Thumbnail library</button><button type="button" id="t-music" data-t="music">Music</button></div><div class="side-g"><p>Other pages</p><button type="button" id="t-legal" data-t="legal">Copyright page</button></div></div></nav>
+<main class="pane">
+<h2 class="pane-t" id="paneT"></h2>
+<section id="tab-stats" hidden><div id="admStats"></div></section>
+<section id="tab-appear" hidden>
+<details class="card" open><summary><b>Logo and icons</b><span>Website logo, browser tab icon (favicon) and admin panel icon</span></summary><div class="card-b" id="admBrand"><div id="admLogo"></div><div id="admIcons"></div></div></details>
+<details class="card"><summary><b>Website colors</b><span>Accent, background and the grid glow</span></summary><div class="card-b" id="admColors"></div></details>
+<details class="card"><summary><b>Text colors</b><span>The color of each heading and small text</span></summary><div class="card-b" id="admTcol"></div></details>
+<details class="card"><summary><b>Text and fonts</b><span>Your name, browser tab title and fonts</span></summary><div class="card-b" id="admText"></div></details>
+<details class="card"><summary><b>Refresh screen</b><span>The short intro animation when your website opens</span></summary><div class="card-b" id="admLoader"></div></details>
+<details class="card"><summary><b>Admin panel look</b><span>Background tint and blur of this panel, and your password</span></summary><div class="card-b" id="admLook"></div></details>
 </section>
-<section id="tab-logo" hidden><p class="hint">The small round logo fixed at the top-left of your website. It stays in place while visitors scroll, and clicking it takes them back to the top.</p><div id="admLogo"></div></section>
-<section id="tab-loader" hidden><p class="hint">The refresh screen: every time your website opens or is refreshed, your icon drops down on a plain screen, squashes into a thin line, a rounded dark panel grows out of it and fills the screen, then it fades away to reveal your site.</p><div id="admLoader"></div></section>
-<section id="tab-hero" hidden><p class="hint">The first thing visitors see, above the sliding rows: a small highlighted line, a big headline and a short paragraph. Leave a field empty to hide it. Your name no longer appears here. Your three stats (Site details tab) sit just below.</p><div id="admHero"></div></section>
+<section id="tab-nav" hidden><p class="hint">The menu bar at the top of your website. Add, rename, reorder or remove menu items, and set the orange button on the right. Press Save changes to make it live.</p><div id="admNav"></div></section>
+<section id="tab-hero" hidden><p class="hint">The first thing visitors see, above the sliding rows: a small highlighted line, a big headline and a short paragraph. Leave a field empty to hide it. Your three number stats sit just below them.</p><div id="admHero"></div><div id="admTopStats"></div></section>
 <section id="tab-video" hidden><p class="hint">A video that plays on your website, between your headline and the sliding thumbnails. Press Save changes to make any change live.</p><div id="admVideo"></div></section>
-<section id="tab-slides" hidden><p class="hint">The three rows that slide across the top of your site. Drag any thumbnail to another row, or to a new place in its row. Changes go live when you press Save changes.</p><div id="admSlides"></div></section>
-<section id="tab-compare" hidden><p class="hint">The before and after slider that sits between your slides and Selected work. Choose the two images, then add the handwritten texts that pop up around it. Drag the handle in the preview to try the slider. Leave either image empty to hide the slider.</p><div id="admCompare"></div></section>
+<section id="tab-slides" hidden><p class="hint">The three rows that slide across the top of your site. Drag any thumbnail to another row, or to a new place in its row. Changes go live when you press Save changes.</p><div id="admHeadSlides"></div><div id="admSlides"></div></section>
+<section id="tab-compare" hidden><p class="hint">The before and after slider that sits between your slides and Selected work. Choose the two images, then add the handwritten texts that pop up around it. Drag the handle in the preview to try the slider. Leave either image empty to hide the slider.</p><div id="admHeadCompare"></div><div id="admCompare"></div></section>
 <section id="tab-sel" hidden><p class="hint" id="selNote"></p>
+<div id="admHeadSel"></div>
 <div id="catBox"></div>
 <label class="drop" id="dropw"><input type="file" id="filew" accept="image/*" multiple hidden>Drop thumbnails here to add them to Selected work, or click to choose</label>
 <div class="crow2" style="margin:14px 0 18px"><button class="ghost" id="fromSlides" type="button">Add from my slides</button></div>
@@ -252,17 +313,18 @@ label.ghost{display:inline-block}
 <div class="admgrid" id="admSel"></div></section>
 <section id="tab-about" hidden><p class="hint">The About section that appears right after Selected work: a heading, a few lines about you, a button and your photo.</p><div id="admAbout"></div></section>
 <section id="tab-how" hidden><p class="hint">The “How to Get Started” section: a stack of steps that stays in view while visitors scroll, lighting up one step at a time. Each step has a name (shown on the orange pill) and a short text. Shown after the About section.</p><div id="admHow"></div></section>
-<section id="tab-faq" hidden><p class="hint">Frequently asked questions. They open and close on your site and appear just above the footer.</p><div id="admFaq"></div></section>
 <section id="tab-strip" hidden><p class="hint">Rows of highlights that sit under your Selected work. Add as many strips as you like (up to 5), each with up to 6 boxes. Give a strip a heading if you want one. Leave a strip empty to hide it.</p><div id="admStrip"></div></section>
+<section id="tab-faq" hidden><p class="hint">Frequently asked questions. They open and close on your site and appear just above the footer.</p><div id="admFaq"></div></section>
 <section id="tab-footer" hidden><p class="hint">An optional footer at the very bottom of your site: a title, a line of text, links (Instagram, YouTube, email) and a copyright line.</p><div id="admFooter"></div></section>
-<section id="tab-text" hidden><p class="hint">Change the words on your site and its fonts. Leave a heading empty to hide it.</p><div id="admText"></div></section>
-<section id="tab-colors" hidden><p class="hint">Change the colors of your whole website. The panel updates instantly so you can see the result. Press Save changes to make it live.</p><div id="admColors"></div></section>
-<section id="tab-stats" hidden><div id="admStats"></div></section>
-<section id="tab-nav" hidden><p class="hint">The menu bar at the top of your website. Add, rename, reorder or remove menu items, and set the orange button on the right. Press Save changes to make it live.</p><div id="admNav"></div></section>
+<section id="tab-lib">
+<label class="drop" id="drop"><input type="file" id="file" accept="image/*" multiple hidden>Drop thumbnails here, or click to choose</label>
+<p class="hint" id="hint"></p>
+<div class="admgrid" id="admList"></div>
+</section>
 <section id="tab-music" hidden><p class="hint">Background music for your website. Visitors see an orange music button at the bottom-left; tapping it opens the volume control. Press Save changes to make it live.</p><div id="admMusic"></div></section>
 <section id="tab-legal" hidden><p class="hint">A separate page on your website (<b>/copyright</b>) with your copyright notice. It has the same menu bar as your home page. Press Save changes to make it live.</p><div id="admLegal"></div></section>
-<section id="tab-tcol" hidden><p class="hint">Pick the color of every heading and small text on your site. Each one is separate. “Default” means it follows the original look. Press Save changes to make it live.</p><div id="admTcol"></div></section>
-<section id="tab-site" hidden><p class="hint">Your photo, name and the three stats shown under the top text. (Your name is no longer shown on the first screen; it is still used for the browser tab, the footer line and the default About heading.)</p><div id="admSite"></div></section>
+</main>
+</div>
 </div>
 </div>
 <datalist id="navAnchors"><option value="#top">Top of the page (Home)</option><option value="#video">Video</option><option value="#wall">Thumbnail slides</option><option value="#compare">Before / After</option><option value="#work">Selected work</option><option value="#how">How to Get Started</option><option value="#about">About me</option><option value="#faq">FAQ</option><option value="#foot">Footer</option></datalist>
@@ -432,7 +494,7 @@ function optBox() {
   b.appendChild(go); return b;
 }
 function renderLib() {
-  $('hint').textContent = draft.length ? 'Every thumbnail you own. They all slide across the top, in the rows you set on the Slides tab (each card shows its row). Selected work has its own list on the Selected work tab. Press Save changes to update your live website.' : 'No thumbnails yet, so the site is showing numbered placeholders. Add some above.';
+  $('hint').textContent = draft.length ? 'Every thumbnail you own. They all slide across the top, in the rows you set under Sliding rows (each card shows its row). Selected work has its own list under Selected work. Press Save changes to update your live website.' : 'No thumbnails yet, so the site is showing numbered placeholders. Add some above.';
   var L = $('admList'); L.innerHTML = '';
   var ob = optBox(); if (ob) L.appendChild(ob);
   draft.forEach(function (it, i) { L.appendChild(card(it, i)); });
@@ -487,7 +549,7 @@ function dmini(it) {
 }
 function renderSlides() {
   rowsSync(); var L = $('admSlides'); L.innerHTML = '';
-  if (!draft.length) { L.appendChild(mk('p', 'hint', 'No thumbnails yet. Add some on the Library tab, then arrange them in rows here.')); return; }
+  if (!draft.length) { L.appendChild(mk('p', 'hint', 'No thumbnails yet. Add some in Thumbnail library, then arrange them in rows here.')); return; }
   var byId = {}; draft.forEach(function (t) { byId[t.id] = t; });
   ['moves left', 'moves right', 'moves left'].forEach(function (dir, r) {
     var row = mk('div', 'srow'), st = mk('div', 'strip');
@@ -528,7 +590,7 @@ function workCard(w, i) {
 }
 function renderPicker() {
   var P = $('picker'); P.innerHTML = ''; P.className = 'pickgrid';
-  if (!draft.length) { P.appendChild(mk('p', 'hint', 'You have no thumbnails on the Library tab yet.')); return; }
+  if (!draft.length) { P.appendChild(mk('p', 'hint', 'You have no thumbnails in the Thumbnail library yet.')); return; }
   var used = {}; siteDraft.work.forEach(function (w) { used[w.id] = 1; });
   draft.forEach(function (t, i) {
     var m = mk('div', 'mini' + (used[t.id] ? ' picked' : '')), im = mk('img'); im.src = '/api/img/' + t.id + (t.sm ? '?s=1' : ''); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; m.appendChild(im); m.appendChild(mk('span', 'num', '#' + (i + 1)));
@@ -599,7 +661,7 @@ function renderColors() {
   L.appendChild(mk('p', 'err', '')).id = 'cnote';
   var rs = mk('button', 'ghost', 'Reset to original colors'); rs.type = 'button';
   rs.onclick = function () { siteDraft.theme = Object.assign(cp(TH0), {fonts: siteDraft.theme.fonts, colors: siteDraft.theme.colors}); applyTheme(siteDraft.theme); chg(); renderColors(); };
-  L.appendChild(rs); note(); L.appendChild(adminBgBox());
+  L.appendChild(rs); note();
 }
 
 /* ---------- Site details ---------- */
@@ -625,34 +687,25 @@ function iconRow(key, title, text) {
   if (siteDraft[key]) { var rm = mk('button', 'ghost', key === 'logoId' ? 'Use the original logo' : key === 'loaderId' ? 'Use my top-left logo' : 'Use the automatic icon'); rm.type = 'button'; rm.onclick = function () { siteDraft[key] = ''; chg(); renderAdm(); }; ir.appendChild(rm); }
   return ir;
 }
-function renderSite() {
-  var L = $('admSite'); L.innerHTML = '';
-  var av = mk('div', 'avrow'), pv = mk('div', 'avprev'), up = mk('label', 'ghost', siteDraft.avatarId ? 'Change photo' : 'Upload photo'), fi = mk('input');
-  if (siteDraft.avatarId) { var pi = mk('img'); pi.src = '/api/img/' + siteDraft.avatarId; pi.alt = ''; pv.appendChild(pi); } else pv.textContent = (siteDraft.name || 'S').charAt(0).toUpperCase();
-  fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true; up.appendChild(fi);
-  fi.onchange = async function () {
-    var f = fi.files[0]; if (!f) return;
-    try {
-      flash('Uploading photo\u2026');
-      var bm = await createImageBitmap(f), sz = Math.min(bm.width, bm.height), cv = document.createElement('canvas'); cv.width = cv.height = 256;
-      cv.getContext('2d').drawImage(bm, (bm.width - sz) / 2, (bm.height - sz) / 2, sz, sz, 0, 0, 256, 256);
-      siteDraft.avatarId = await uploadBlob(await new Promise(function (r) { cv.toBlob(r, 'image/jpeg', .85); })); chg(); renderSite();
-    } catch (e) { if (e.message !== 'Signed out') flash('Could not use that image: ' + e.message); }
-  };
-  var tx = mk('div', 'avtx'); tx.append(mk('b', 0, 'Your photo'), mk('span', 0, 'Used as the default photo in the About me section, until you upload a separate photo on the About me tab.'));
-  av.append(pv, tx, up);
-  if (siteDraft.avatarId) { var rm = mk('button', 'ghost', 'Remove photo'); rm.type = 'button'; rm.onclick = function () { siteDraft.avatarId = ''; chg(); renderSite(); }; av.appendChild(rm); }
-  L.appendChild(av);
+function renderIcons() {
+  var L = $('admIcons'); L.innerHTML = '';
   L.appendChild(iconRow('iconId', 'Browser tab icon (favicon)', 'The small picture in the browser tab and in bookmarks. Square images work best, and a transparent PNG keeps its transparency. With no icon, your site uses a letter icon in your accent color (Safari does not show those). Browsers remember tab icons, so a change can take a little while to show.'));
-  L.appendChild(iconRow('adminIconId', 'Admin tab icon', 'The tab icon of this admin page, so you can tell it apart from your site. With none, the admin uses an \u201CA\u201D icon in your accent color.'));
-  var g = mk('div', 'fgrid'); g.append(fld('Your name', siteDraft, 'name', 'Shehroz Khan'), fld('Role (not shown on the site any more)', siteDraft, 'role', 'Thumbnail designer')); L.appendChild(g);
+  L.appendChild(iconRow('adminIconId', 'Admin panel icon', 'The tab icon of this admin page, so you can tell it apart from your site. With none, the admin uses an \u201CA\u201D icon in your accent color.'));
+}
+function renderTopStats() {
+  var L = $('admTopStats'); L.innerHTML = '';
   siteDraft.stats.forEach(function (s, i) {
-    var f = mk('div', 'fset'), g2 = mk('div', 'fgrid'); f.appendChild(mk('b', 0, 'Stat ' + (i + 1)));
-    g2.append(fld('Number', s, 'v', '50M+'), fld('Label', s, 'l', 'Clicks generated'), fld('Handwritten note (optional)', s, 'n', 'every single time :)'));
-    f.appendChild(g2); L.appendChild(f);
+    var f = mk('div', 'fset'), g = mk('div', 'fgrid'); f.appendChild(mk('b', 0, 'Number stat ' + (i + 1)));
+    g.append(fld('Number', s, 'v', '50M+'), fld('Label', s, 'l', 'Clicks generated'), fld('Handwritten note (optional)', s, 'n', 'every single time :)'));
+    f.appendChild(g); L.appendChild(f);
   });
+}
+function renderLook() {
+  var L = $('admLook'); L.innerHTML = '';
+  L.appendChild(adminBgBox());
   L.appendChild(mk('p', 'pwnote', 'Your admin password is set in your hosting dashboard (the ADMIN_PASSWORD variable). To change it, edit that variable and redeploy.'));
 }
+
 function stripPreview(box, items) {
   box.innerHTML = '';
   var cells = (items || []).filter(function (c) { return c && (c.v || c.t || c.d); });
@@ -826,7 +879,7 @@ function renderFooter() {
   var bg2 = mk('div', 'fgrid'), bu = fldIn('Goes to', F.btn, 'u', '#about  or  https://\u2026', 300, draw); bu.querySelector('input').setAttribute('list', 'navAnchors');
   bg2.append(fldIn('Button text', F.btn, 'l', 'Book a Free Call', 40, draw), bu); bx.appendChild(bg2); L.appendChild(bx);
   var g3 = mk('div', 'fgrid'); g3.style.marginTop = '18px'; g3.append(ff('Status line with the green dot (leave empty to hide)', 'st', 'Currently accepting new projects'), ff('Email shown at the bottom of the card (optional)', 'em', 'you@gmail.com'), ff('Copyright line at the very bottom', 'c', '\u00A9 2026 Your Name. All rights reserved.')); L.appendChild(g3);
-  var fcx = mk('div', 'fset'); fcx.appendChild(mk('b', 0, 'Footer colors (text colors are on the Text colors tab)'));
+  var fcx = mk('div', 'fset'); fcx.appendChild(mk('b', 0, 'Footer colors (text colors are under Look and branding)'));
   var fcg = mk('div', 'fgrid'); fcg.append(cpick('Card color', F, 'bg', '#0d1117', draw), cpick('Button color', F, 'btnBg', '#f3f3ef', draw), cpick('Button text color', F, 'btnC', '#111111', draw), cpick('Arrow circle color', F, 'arBg', '#fb2f01', draw)); fcx.appendChild(fcg); L.appendChild(fcx);
   var lh = mk('b', 0, 'Social icons'); lh.style.cssText = 'display:block;margin:22px 0 10px;color:var(--glow)'; L.appendChild(lh);
   var lst = mk('div');
@@ -854,13 +907,9 @@ function fontSel(key) {
 }
 function renderText() {
   var L = $('admText'); L.innerHTML = '';
-  var t0 = mk('div', 'fset'); t0.appendChild(mk('b', 0, 'Browser tab'));
-  t0.appendChild(fld('Title shown in the browser tab', siteDraft, 'tabTitle', siteDraft.name + ' | Thumbnail designs')); L.appendChild(t0);
-  [['slides', 'Heading above the sliding rows (optional)'], ['compare', 'Above the before / after slider'], ['work', 'Selected work section']].forEach(function (o) {
-    var f = mk('div', 'fset'), g = mk('div', 'fgrid'); f.appendChild(mk('b', 0, o[1]));
-    g.append(fld('Heading', siteDraft.sections[o[0]], 't', ''), fld('Subtitle', siteDraft.sections[o[0]], 's', '')); f.appendChild(g); L.appendChild(f);
-  });
-  L.appendChild(mk('p', 'pwnote', 'Headings for your strips are set on the Strips tab. The top headline is on the Hero tab; About me, How to start and FAQ each have their own tab. Your top stats are on Site details.'));
+  var t0 = mk('div', 'fset'), g0 = mk('div', 'fgrid'); t0.appendChild(mk('b', 0, 'Name and browser tab'));
+  g0.append(fld('Your name (browser tab, footer and About heading)', siteDraft, 'name', 'Shehroz Khan'), fld('Title shown in the browser tab', siteDraft, 'tabTitle', siteDraft.name + ' | Thumbnail designs'));
+  t0.appendChild(g0); L.appendChild(t0);
   var ff = mk('div', 'fset'), g = mk('div', 'fgrid'); ff.appendChild(mk('b', 0, 'Fonts'));
   function fw(lb, key) { var w = mk('label', 'fld'); w.append(mk('span', 0, lb), fontSel(key)); return w; }
   g.append(fw('Main font (all text and numbers)', 'body'), fw('Title font (top headline and big headings)', 'head'), fw('Handwritten font (notes and slider texts)', 'hand')); ff.appendChild(g);
@@ -892,7 +941,7 @@ function renderHero() {
   g.append(fldIn('Small line above the headline (highlighted)', H, 'tag', 'Thumbnails built to get clicked.', 80, draw, false, true), fldIn('Big headline', H, 't', 'YouTube Thumbnail Designer', 120, draw, false, true), fldIn('Paragraph under the headline', H, 's', 'A short sentence about what you do', 300, draw, true, true));
   L.appendChild(g);
   var rs = mk('button', 'ghost', 'Reset to the example text'); rs.type = 'button'; rs.style.marginTop = '16px'; rs.onclick = function () { siteDraft.hero = cp(HERO0); chg(); renderHero(); }; L.appendChild(rs);
-  L.appendChild(mk('p', 'pwnote', 'The headline uses the Title font. Change it on the Text & fonts tab.'));
+  L.appendChild(mk('p', 'pwnote', 'The headline uses the Title font. Change it under Look and branding.'));
 }
 function renderAbout() {
   var L = $('admAbout'), A = siteDraft.about; L.innerHTML = '';
@@ -903,7 +952,7 @@ function renderAbout() {
   var pr = mk('div', 'avrow'), pb = mk('div', 'abprev'), tx = mk('div', 'avtx'), up = mk('label', 'ghost', A.photoId ? 'Change photo' : 'Upload photo'), fi = mk('input');
   pr.style.marginTop = '22px';
   if (A.photoId) { var im = mk('img'); im.src = '/api/img/' + A.photoId; im.alt = ''; pb.appendChild(im); } else if (siteDraft.avatarId) { var im2 = mk('img'); im2.src = '/api/img/' + siteDraft.avatarId; im2.alt = ''; pb.appendChild(im2); } else pb.textContent = 'No photo yet';
-  tx.append(mk('b', 0, 'About photo'), mk('span', 0, A.photoId ? 'Shown on the right of your About text (square works best).' : siteDraft.avatarId ? 'Using your main photo from Site details. Upload a different one here if you like.' : 'Upload a photo to show it next to your text. Without one, the text is shown on its own.'));
+  tx.append(mk('b', 0, 'About photo'), mk('span', 0, A.photoId ? 'Shown on the right of your About text (square works best).' : siteDraft.avatarId ? 'Shown on the right of your About text (square works best).' : 'Upload a photo to show it next to your text. Without one, the text is shown on its own.'));
   fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true; up.appendChild(fi);
   fi.onchange = async function () {
     var f = fi.files[0]; if (!f) return;
@@ -914,7 +963,7 @@ function renderAbout() {
     } catch (e) { if (e.message !== 'Signed out') flash('Could not use that image: ' + e.message); }
   };
   pr.append(pb, tx, up);
-  if (A.photoId) { var rm = mk('button', 'ghost', 'Remove photo'); rm.type = 'button'; rm.onclick = function () { A.photoId = ''; chg(); renderAbout(); }; pr.appendChild(rm); }
+  if (A.photoId || siteDraft.avatarId) { var rm = mk('button', 'ghost', 'Remove photo'); rm.type = 'button'; rm.onclick = function () { A.photoId = ''; siteDraft.avatarId = ''; chg(); renderAbout(); }; pr.appendChild(rm); }
   L.appendChild(pr);
   var rs = mk('button', 'ghost', 'Reset text to the example'); rs.type = 'button'; rs.onclick = function () { var ph = A.photoId; siteDraft.about = about0(siteDraft.name || 'me'); siteDraft.about.photoId = ph; chg(); renderAbout(); }; L.appendChild(rs);
 }
@@ -935,7 +984,7 @@ function renderHow() {
   });
   var add = mk('button', 'pub', 'Add a step'); add.type = 'button'; add.style.marginTop = '18px'; add.onclick = function () { if (W.items.length >= 6) { flash('You can have up to 6 steps.'); return; } W.items.push({icon: 'check', t: '', d: ''}); chg(); renderHow(); };
   var rs = mk('button', 'ghost', 'Reset to the example'); rs.type = 'button'; rs.style.cssText = 'margin:18px 0 0 10px'; rs.onclick = function () { siteDraft.how = cp(HOW0); chg(); renderHow(); };
-  L.append(add, rs, mk('p', 'pwnote', 'Each step can have its own colors. Left on default, a step follows the colors on the Text colors tab.'));
+  L.append(add, rs, mk('p', 'pwnote', 'Each step can have its own colors. Left on default, a step follows the colors under Look and branding.'));
 }
 function renderFaq() {
   var L = $('admFaq'), F = siteDraft.faq; L.innerHTML = '';
@@ -1237,41 +1286,78 @@ function renderLegal() {
 var statTimer = 0;
 function renderStats() {
   var L = $('admStats'); clearInterval(statTimer);
-  L.innerHTML = '<p class="hint">Loading visitor numbers…</p>';
-  async function load() {
-    if (tab !== 'stats') { clearInterval(statTimer); return; }
-    var d; try { var r = await fetch('/api/stats', {cache: 'no-store', credentials: 'same-origin'}); if (!r.ok) throw 0; d = await r.json(); } catch (e) { if (!L.querySelector('.stg')) L.innerHTML = '<p class="hint">Could not load the numbers. Check that your storage is connected.</p>'; return; }
-    var today = d.days[d.days.length - 1].n, week = d.days.slice(-7).reduce(function (a, x) { return a + x.n; }, 0), mx = Math.max.apply(null, d.days.map(function (x) { return x.n; }).concat(1));
+  L.innerHTML = '<p class="hint">Loading visitor numbers\u2026</p>';
+  function num(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function day(d, o) { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', Object.assign({timeZone: 'UTC'}, o)); }
+  function visits(n) { return num(n) + (n === 1 ? ' visit' : ' visits'); }
+  function sum(a) { return a.reduce(function (t, x) { return t + x.n; }, 0); }
+  function change(now, before, what) {
+    if (now === before) return 'Same as ' + what;
+    return (now > before ? '\u25B2 ' : '\u25BC ') + num(Math.abs(now - before)) + (now > before ? ' more than ' : ' fewer than ') + what;
+  }
+  var last = '';
+  function draw(d) {
+    var days = d.days, today = days[days.length - 1].n, yest = days[days.length - 2].n, week = sum(days.slice(-7)), prev = sum(days.slice(-14, -7)), total = sum(days);
+    var best = days.reduce(function (b, x) { return x.n > b.n ? x : b; }, days[0]);
+    var max = Math.max(4, Math.ceil(best.n / 4) * 4);
+    var open = L.querySelector('.vs-table') && L.querySelector('.vs-table').open;
     L.innerHTML = '';
-    var g = mk('div', 'stg'); g.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px';
-    [['On your site now', d.online, 'live', 'People with your site open right now'], ['Total visits', d.visits, '', 'Since counting started'], ['Visitors', d.people, '', 'Different people (browsers)'], ['Today', today, '', 'Visits (UTC day)'], ['Last 7 days', week, '', 'Visits']].forEach(function (c) {
-      var b = mk('div'); b.style.cssText = 'padding:16px 18px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(var(--br),.6)';
-      var h = mk('div', 0, c[0]); h.style.cssText = 'font:600 13px Inter,sans-serif;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:8px';
-      if (c[2]) { var dot = mk('i'); dot.style.cssText = 'width:9px;height:9px;border-radius:50%;background:#2ee66b;box-shadow:0 0 0 4px rgba(46,230,107,.2)'; h.prepend(dot); }
-      var n = mk('div', 0, String(c[1])); n.style.cssText = 'font:700 34px Poppins,Inter,sans-serif;margin:6px 0 2px';
-      var s = mk('div', 0, c[3]); s.style.cssText = 'font:500 12px Inter,sans-serif;color:rgba(255,255,255,.45)';
-      b.append(h, n, s); g.appendChild(b);
+    var live = mk('div', 'vs-live'), lt = mk('div'), lb = mk('b');
+    lb.append(mk('i', 'vs-dot'), document.createTextNode(d.online === 1 ? 'visitor on your website now' : 'visitors on your website now'));
+    lt.append(lb, mk('span', 0, 'Counts each browser once, however many tabs it has open.'));
+    live.append(mk('strong', 0, num(d.online)), lt); L.appendChild(live);
+    var g = mk('div', 'vs-grid');
+    [['Visits today', today, change(today, yest, 'yesterday')], ['Visits, last 7 days', week, change(week, prev, 'the week before')], ['Unique visitors', d.people, 'Different browsers, all time'], ['Total visits', d.visits, 'All time']].forEach(function (c) {
+      var t = mk('div', 'vs-tile'); t.append(mk('p', 0, c[0]), mk('strong', 0, num(c[1])), mk('small', 0, c[2])); g.appendChild(t);
     });
     L.appendChild(g);
-    var t = mk('b', 0, 'Visits per day (last 14 days)'); t.style.cssText = 'display:block;margin-bottom:10px';
-    var ch = mk('div'); ch.style.cssText = 'display:flex;align-items:flex-end;gap:6px;height:150px;padding:14px 12px 0;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(var(--br),.6)';
-    d.days.forEach(function (x) {
-      var col = mk('div'); col.style.cssText = 'flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0'; col.title = x.d + ': ' + x.n;
-      var v = mk('span', 0, x.n ? String(x.n) : ''); v.style.cssText = 'font:600 11px Inter,sans-serif;color:rgba(255,255,255,.7)';
-      var bar = mk('div'); bar.style.cssText = 'width:100%;max-width:34px;border-radius:5px 5px 0 0;background:var(--accent,#fb2f01);min-height:' + (x.n ? 3 : 1) + 'px;height:' + Math.round(x.n / mx * 92) + 'px;opacity:' + (x.n ? 1 : .25);
-      var dl = mk('span', 0, x.d.slice(8)); dl.style.cssText = 'font:500 10px Inter,sans-serif;color:rgba(255,255,255,.45);padding-bottom:6px';
-      col.append(v, bar, dl); ch.appendChild(col);
+    var ch = mk('div', 'vs-chart'), hd = mk('div', 'vs-head'), plot = mk('div', 'vs-plot'), bars = mk('div', 'vs-bars'), xa = mk('div', 'vs-x');
+    hd.append(mk('b', 0, 'Visits per day, last 14 days'), mk('span', 0, total ? visits(total) + ' \u00B7 busiest: ' + day(best.d, {month: 'short', day: 'numeric'}) + ' (' + num(best.n) + ')' : 'No visits yet'));
+    [1, .5].forEach(function (f) { var ln = mk('div', 'vs-line'); ln.style.bottom = f * 100 + '%'; ln.appendChild(mk('i', 0, num(max * f))); plot.appendChild(ln); });
+    var tb = mk('table');
+    days.forEach(function (x, i) {
+      var now = i === days.length - 1, col = mk('div', 'vs-col' + (now ? ' today' : '')), bar = mk('i'), label = day(x.d, {weekday: 'short', month: 'short', day: 'numeric'});
+      col.tabIndex = 0; col.setAttribute('aria-label', label + ': ' + visits(x.n));
+      bar.style.height = x.n / max * 100 + '%'; col.style.setProperty('--h', x.n / max * 100 + '%');
+      col.append(bar, mk('span', 'vs-tip', label + ' \u00B7 ' + visits(x.n))); bars.appendChild(col);
+      var tick = mk('span', now ? 'today' : '', (days.length - 1 - i) % 2 ? '' : String(+x.d.slice(8))); xa.appendChild(tick);
+      var tr = mk('tr'); tr.append(mk('td', 0, label), mk('td', 0, num(x.n))); tb.prepend(tr);
     });
-    L.append(t, ch);
-    var nt = mk('p', 'hint', 'Updates by itself every few seconds. You and the admin preview are never counted, and neither are search-engine bots. One visit = one browser session. “On your site now” means the site was open in a visible tab in the last minute.'); nt.style.marginTop = '14px'; L.appendChild(nt);
+    plot.appendChild(bars);
+    var tw = mk('details', 'vs-table'); tw.open = !!open; tw.append(mk('summary', 0, 'Show as a table'), tb);
+    ch.append(hd, plot, xa, tw); L.appendChild(ch);
+    L.appendChild(mk('p', 'hint', 'Updates by itself. Days follow UTC. You (while signed in), the admin preview and search-engine bots are not counted. A new visit starts after 30 minutes away. \u201COn your website now\u201D means active in the last minute.'));
+  }
+  async function load() {
+    if (tab !== 'stats') { clearInterval(statTimer); return; }
+    var d; try { var r = await fetch('/api/stats', {cache: 'no-store', credentials: 'same-origin'}); if (!r.ok) throw 0; d = await r.json(); } catch (e) { if (!L.querySelector('.vs-live')) L.innerHTML = '<p class="hint">Could not load the numbers. Check that your storage is connected.</p>'; return; }
+    var key = JSON.stringify(d); if (key === last && L.querySelector('.vs-live')) return; last = key; /* redraw only when something changed */
+    draw(d);
   }
   load(); statTimer = setInterval(load, 8000);
 }
+
+/* section headings live with the section they belong to */
+function headBox(id, key, title) {
+  var L = $(id); L.innerHTML = '';
+  var f = mk('div', 'fset'), g = mk('div', 'fgrid'); f.style.margin = '0 0 22px'; f.appendChild(mk('b', 0, title));
+  g.append(fld('Heading', siteDraft.sections[key], 't', ''), fld('Subtitle', siteDraft.sections[key], 's', '')); f.appendChild(g); L.appendChild(f);
+}
+function renderAppear() { renderLogo(); renderIcons(); renderColors(); renderTcol(); renderText(); renderLoader(); renderLook(); }
+var PAGES = {
+  stats: renderStats, appear: renderAppear, nav: renderNav, hero: function () { renderHero(); renderTopStats(); }, video: renderVideo,
+  slides: function () { headBox('admHeadSlides', 'slides', 'Heading above the sliding rows (optional)'); renderSlides(); },
+  compare: function () { headBox('admHeadCompare', 'compare', 'Heading above the slider (optional)'); renderCompare(); },
+  sel: function () { headBox('admHeadSel', 'work', 'Section heading'); renderSel(); },
+  about: renderAbout, how: renderHow, strip: renderStrip, faq: renderFaq, footer: renderFooter, lib: renderLib, music: renderMusic, legal: renderLegal
+};
 function renderAdm() {
   rowsSync(); applyAdminBg();
-  ['stats', 'lib', 'logo', 'nav', 'music', 'loader', 'hero', 'video', 'slides', 'compare', 'sel', 'about', 'how', 'strip', 'faq', 'footer', 'legal', 'text', 'colors', 'tcol', 'site'].forEach(function (t) { $('tab-' + t).hidden = t !== tab; $('t-' + t).classList.toggle('on', t === tab); });
+  Object.keys(PAGES).forEach(function (t) { var on = t === tab; $('tab-' + t).hidden = !on; $('t-' + t).classList.toggle('on', on); });
+  var name = $('t-' + tab).textContent; $('paneT').textContent = name;
+  $('sideTog').innerHTML = ''; $('sideTog').append(mk('span', 0, '\u2630  ' + name), mk('span', 0, 'Menu'));
   chips();
-  ({stats: renderStats, lib: renderLib, logo: renderLogo, nav: renderNav, music: renderMusic, legal: renderLegal, loader: renderLoader, hero: renderHero, video: renderVideo, slides: renderSlides, compare: renderCompare, sel: renderSel, about: renderAbout, how: renderHow, strip: renderStrip, faq: renderFaq, footer: renderFooter, text: renderText, colors: renderColors, tcol: renderTcol, site: renderSite})[tab]();
+  PAGES[tab]();
   meter();
 }
 
@@ -1340,7 +1426,8 @@ async function init() {
 $('pub').onclick = save;
 $('disc').onclick = function () { var d = norm(JSON.parse(saved)); draft = d.thumbs; siteDraft = d.site; applyTheme(siteDraft.theme); renderAdm(); };
 $('logout').onclick = async function () { try { await fetch('/api/logout', {method: 'POST', credentials: 'same-origin'}); } catch (e) {} location.reload(); };
-[].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.onclick = function () { tab = b.dataset.t; renderAdm(); }; });
+[].forEach.call(document.querySelectorAll('#tabs button[data-t]'), function (b) { b.onclick = function () { tab = b.dataset.t; $('tabs').classList.remove('open'); $('sideTog').setAttribute('aria-expanded', 'false'); renderAdm(); $('adm').scrollTop = 0; }; });
+$('sideTog').onclick = function () { var o = $('tabs').classList.toggle('open'); $('sideTog').setAttribute('aria-expanded', o ? 'true' : 'false'); };
 $('file').onchange = function (e) { addFiles(e.target.files); e.target.value = ''; };
 var drop = $('drop');
 ['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('over'); }); });
