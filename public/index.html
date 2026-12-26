@@ -52,6 +52,22 @@ html,body{margin:0;font-family:var(--f-body);color:#fff}
 .vid-box{position:relative}
 .vid-btn{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
 .vid-btn svg{width:18px;height:18px;fill:currentColor}
+/* Santa hat that drops onto the logo */
+.logo .hat,.nav-logo .hat{position:absolute;left:-30%;bottom:60%;width:112%;pointer-events:none;transform:rotate(-14deg);transform-origin:60% 90%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.nav-logo{position:relative}
+.hat svg{display:block;width:100%;height:auto;overflow:visible}
+.hat .tail{transform-origin:54px 30px}
+.hat.wait{opacity:0}
+.hat.drop{animation:hatDrop 1.1s both}
+.hat.drop .tail{animation:hatTail 1.9s ease-in-out both}
+@keyframes hatDrop{
+0%{opacity:0;transform:translateY(-90px) rotate(18deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}
+12%{opacity:1}
+52%{transform:translateY(0) rotate(-14deg) scale(1.1,.84);animation-timing-function:ease-out}
+70%{transform:translateY(-7px) rotate(-10deg) scale(.96,1.05);animation-timing-function:ease-in}
+85%{transform:translateY(0) rotate(-15deg) scale(1.03,.96)}
+100%{opacity:1;transform:rotate(-14deg)}}
+@keyframes hatTail{0%{transform:rotate(55deg)}30%{transform:rotate(62deg)}46%{transform:rotate(-20deg)}60%{transform:rotate(15deg)}74%{transform:rotate(-8deg)}87%{transform:rotate(4deg)}100%{transform:rotate(0)}}
 /* sliding wall */
 .wall{position:relative;display:flex;flex-direction:column;gap:1.2vh;padding:1.2vh 0 0}
 .row{height:31vh;height:31svh;flex:none;overflow:hidden;display:flex;contain:layout paint}
@@ -411,6 +427,28 @@ var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '50M+', 
 var SITE = {name: S1.name || S0.name, role: S1.role || S0.role, stats: S1.stats || S0.stats, avatar: S1.avatarId ? '/api/img/' + S1.avatarId : '', theme: S1.theme || {accent: '#fb2f01', bg: '#02070d', grid: 'on'}};
 var NAME = SITE.name, ROLE = SITE.role;
 
+/* Santa hat: falls onto the logo on every load or refresh (switch it off in the admin under Logo and icons) */
+function santaHat(logo) {
+  if (S1.hatOn === false) return;
+  var h = document.createElement('span'); h.className = 'hat'; h.setAttribute('aria-hidden', 'true');
+  h.innerHTML = '<svg viewBox="0 0 100 78" focusable="false">'
+    + '<g class="tail"><path d="M58 9C40 7 24 20 12 42L22 48C30 37 39 33 50 36Z" fill="#c8141c"/><circle cx="14" cy="48" r="10" fill="#fff"/><circle cx="11" cy="51" r="6" fill="#e6e9ee"/></g>'
+    + '<path d="M29 60C31 30 44 8 60 8C76 8 86 32 89 56C70 50 48 52 29 60Z" fill="#e3212b"/>'
+    + '<path d="M62 9C76 14 84 34 87 55C81 53 76 53 72 53C76 34 72 18 62 9Z" fill="#b90f18"/>'
+    + '<path d="M28 57C46 47 72 46 91 52C97 54 97 66 90 67C72 62 48 63 31 72C24 74 22 61 28 57Z" fill="#fff"/>'
+    + '<path d="M31 70C48 62 72 61 92 65C91 67 90 67 89 67C72 63 48 64 31 72Z" fill="#dfe3ea"/></svg>';
+  logo.appendChild(h);
+  var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (framed) return;
+  h.classList.add('wait');
+  var drop = function () {
+    /* let the opening animation finish first, so the fall is seen */
+    if (document.documentElement.classList.contains('is-pre')) { setTimeout(drop, 100); return; }
+    setTimeout(function () { h.classList.remove('wait'); h.classList.add('drop'); }, 900);
+  };
+  drop();
+}
+
 /* built-in video section: shown only when a video is uploaded and not hidden in the admin */
 (function () {
   var box = document.getElementById('video'), V = S1.video;
@@ -680,7 +718,7 @@ if (FT.on) {
 var NAV0 = {on: true, links: [{l: 'Home', u: '#top'}, {l: 'Work', u: '#work'}, {l: 'Process', u: '#how'}, {l: 'About', u: '#about'}, {l: 'FAQ\u2019s', u: '#faq'}], cta: {l: 'Let\u2019s Work', u: '#about'}, slots: {on: true, t: '3 slots left this month'}, bg: '', name: '', a: 55, b: 18};
 var NV = S1.nav ? Object.assign({}, NAV0, S1.nav) : NAV0;
 if (S1.logoOn !== false && NV.on === false) {
-  var lg = $('logo'), li = mk('img'); li.src = S1.logoId ? '/api/img/' + S1.logoId : '/logo.png'; li.alt = ''; li.draggable = false; lg.appendChild(li); lg.style.display = '';
+  var lg = $('logo'), li = mk('img'); li.src = S1.logoId ? '/api/img/' + S1.logoId : '/logo.png'; li.alt = ''; li.draggable = false; lg.appendChild(li); santaHat(lg); lg.style.display = '';
   lg.addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({top: 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); });
 }
 /* hero + new sections */
@@ -922,7 +960,7 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
     return a;
   }
   if (S1.logoOn !== false) {
-    var lo = mk('a', 'nav-logo'), im = mk('img'); lo.href = '#top'; lo.setAttribute('aria-label', 'Back to top'); im.src = S1.logoId ? '/api/img/' + S1.logoId : '/logo.png'; im.alt = ''; im.draggable = false; lo.appendChild(im);
+    var lo = mk('a', 'nav-logo'), im = mk('img'); lo.href = '#top'; lo.setAttribute('aria-label', 'Back to top'); im.src = S1.logoId ? '/api/img/' + S1.logoId : '/logo.png'; im.alt = ''; im.draggable = false; lo.appendChild(im); santaHat(lo);
     lo.addEventListener('click', function (e) { e.preventDefault(); nv.classList.remove('open'); go('#top'); }); nv.appendChild(lo);
   }
   if (NV.name) { var nm = mk('a', 'nav-name', NV.name); nm.href = '#top'; nm.addEventListener('click', function (e) { e.preventDefault(); nv.classList.remove('open'); go('#top'); }); nv.appendChild(nm); }
