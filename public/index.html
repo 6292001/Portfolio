@@ -52,6 +52,8 @@ html,body{margin:0;font-family:var(--f-body);color:#fff}
 .vid-box{position:relative}
 .vid-btn{position:absolute;right:14px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
 .vid-btn svg{width:18px;height:18px;fill:currentColor}
+/* snow stays hidden until the admin setting is known */
+canvas.xmas-snow{visibility:hidden}html.snow-on canvas.xmas-snow{visibility:visible}
 /* Santa hat that drops onto the logo */
 .logo .hat,.nav-logo .hat{position:absolute;left:-30%;bottom:60%;width:112%;pointer-events:none;transform:rotate(-14deg);transform-origin:60% 90%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
 .nav-logo{position:relative}
@@ -426,6 +428,7 @@ var DATA = RAW || {}; window.__D = DATA;
 var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '50M+', l: 'Clicks generated', n: ''}, {v: '100+', l: 'Clients worked with globally', n: ''}, {v: '100%', l: 'Satisfied clients', n: 'every single time :)'}]}, S1 = DATA.site || {};
 var SITE = {name: S1.name || S0.name, role: S1.role || S0.role, stats: S1.stats || S0.stats, avatar: S1.avatarId ? '/api/img/' + S1.avatarId : '', theme: S1.theme || {accent: '#fb2f01', bg: '#02070d', grid: 'on'}};
 var NAME = SITE.name, ROLE = SITE.role;
+document.documentElement.classList.toggle('snow-on', S1.snowOn !== false); /* admin switch */
 
 /* Santa hat: falls onto the logo on every load or refresh (switch it off in the admin under Logo and icons) */
 function santaHat(logo) {
@@ -1137,6 +1140,7 @@ document.addEventListener('dragstart', function (e) { if (e.target && e.target.t
   var c = document.createElement('canvas'), x = c.getContext('2d');
   if (!x) return;
   c.setAttribute('aria-hidden', 'true');
+  c.className = 'xmas-snow';
   // pointer-events:none lets every click and tap pass straight through to your site.
   c.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:90';
   document.body.appendChild(c);

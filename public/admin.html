@@ -292,7 +292,8 @@ label.ghost{display:inline-block}
 <h2 class="pane-t" id="paneT"></h2>
 <section id="tab-stats" hidden><div id="admStats"></div></section>
 <section id="tab-appear" hidden>
-<details class="card" open><summary><b>Logo and icons</b><span>Website logo, browser tab icon (favicon) and admin panel icon</span></summary><div class="card-b" id="admBrand"><div id="admLogo"></div><div id="admIcons"></div></div></details>
+<details class="card" open><summary><b>Christmas</b><span>Falling snow and the Santa hat on your logo</span></summary><div class="card-b" id="admXmas"></div></details>
+<details class="card"><summary><b>Logo and icons</b><span>Website logo, browser tab icon (favicon) and admin panel icon</span></summary><div class="card-b" id="admBrand"><div id="admLogo"></div><div id="admIcons"></div></div></details>
 <details class="card"><summary><b>Website colors</b><span>Accent, background and the grid glow</span></summary><div class="card-b" id="admColors"></div></details>
 <details class="card"><summary><b>Text colors</b><span>The color of each heading and small text</span></summary><div class="card-b" id="admTcol"></div></details>
 <details class="card"><summary><b>Text and fonts</b><span>Your name, browser tab title and fonts</span></summary><div class="card-b" id="admText"></div></details>
@@ -379,7 +380,7 @@ function norm(d) {
   var lw = Array.isArray(s.work) ? cp(s.work) : (function () { var f = thumbs.filter(function (t) { return t.feat; }); if (!f.length) f = thumbs.slice(0, 10); return f.slice(0, 21).map(function (t) { return {id: t.id, title: t.title, stat: t.stat}; }); })();
   return {thumbs: thumbs,
     site: {name: name, role: s.role || S0.role, stats: st, avatarId: s.avatarId || '', iconId: s.iconId || '', adminIconId: s.adminIconId || '', work: lw, cats: s.cats && Array.isArray(s.cats.list) ? Object.assign({on: true, all: 'All', other: 'Other', list: []}, cp(s.cats)) : cp(CATS0), rows: Array.isArray(s.rows) ? cp(s.rows) : null, tabTitle: s.tabTitle || '',
-      legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), video: Object.assign({on: true, id: '', n: 0, name: '', t: ''}, cp(s.video || {})), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, hatOn: s.hatOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
+      legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), video: Object.assign({on: true, id: '', n: 0, name: '', t: ''}, cp(s.video || {})), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, hatOn: s.hatOn !== false, snowOn: s.snowOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
       compare: {beforeId: cm.beforeId || '', afterId: cm.afterId || '', color: cm.color || '#ffe14d', size: cm.size || 3, notes: Array.isArray(cm.notes) ? cp(cm.notes) : cp(NOTES0)},
       strips: strips,
       sections: {slides: sc(sec.slides), compare: sc(sec.compare), work: sec.work ? sc(sec.work) : {t: 'Selected work', s: 'A few of my favourites.'}},
@@ -566,7 +567,7 @@ async function addWork(fl) {
   for (var q = 0; q < files.length; q++) {
     if (siteDraft.work.length >= 60) { last = 'Selected work can hold up to 60.'; break; }
     flash('Uploading ' + (q + 1) + ' of ' + files.length + '\u2026');
-    try { var bm = await createImageBitmap(files[q]), id = await uploadBlob(await toJpeg(bm, 1280)); siteDraft.work.push({id: id, title: '', stat: '', sm: await makeSmall(id, bm)}); n++; renderSel(); }
+    try { var bm = await createImageBitmap(files[q]), id = await uploadBlob(await toJpeg(bm, 1280)); var sm = await makeSmall(id, bm); siteDraft.work.splice(n, 0, {id: id, title: '', stat: '', sm: sm}); n++; renderSel(); }
     catch (e) { last = e.message; if (last === 'Signed out') return; }
   }
   chg(); if (last) flash(n + ' added. ' + last); else if (n) flash(n + ' added to Selected work. Press Save changes to publish.');
@@ -595,7 +596,7 @@ function renderPicker() {
   draft.forEach(function (t, i) {
     var m = mk('div', 'mini' + (used[t.id] ? ' picked' : '')), im = mk('img'); im.src = '/api/img/' + t.id + (t.sm ? '?s=1' : ''); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; m.appendChild(im); m.appendChild(mk('span', 'num', '#' + (i + 1)));
     m.title = used[t.id] ? 'Already in Selected work' : 'Click to add to Selected work';
-    m.onclick = function () { if (used[t.id]) return; if (siteDraft.work.length >= 60) { flash('Selected work can hold up to 60.'); return; } siteDraft.work.push({id: t.id, title: t.title, stat: t.stat}); chg(); renderSel(); };
+    m.onclick = function () { if (used[t.id]) return; if (siteDraft.work.length >= 60) { flash('Selected work can hold up to 60.'); return; } siteDraft.work.unshift({id: t.id, title: t.title, stat: t.stat}); chg(); renderSel(); };
     P.appendChild(m);
   });
 }
@@ -628,7 +629,7 @@ function renderCats() {
 }
 function renderSel() {
   var L = $('admSel'); L.innerHTML = ''; renderCats();
-  $('selNote').textContent = siteDraft.work.length ? siteDraft.work.length + ' in Selected work (up to 60), shown in this order on your site. Upload new ones below, or add from your slides.' : 'Selected work is empty. Upload thumbnails below, or add some from your slides.';
+  $('selNote').textContent = siteDraft.work.length ? siteDraft.work.length + ' in Selected work (up to 60), shown in this order on your site, newest first. Upload new ones below, or add from your slides.' : 'Selected work is empty. Upload thumbnails below, or add some from your slides.';
   siteDraft.work.forEach(function (w, i) { L.appendChild(workCard(w, i)); });
   if (!$('picker').hidden) renderPicker();
 }
@@ -1034,8 +1035,6 @@ function renderLogo() {
   var L = $('admLogo'); L.innerHTML = '';
   var lgOn = mk('label', 'chk'), lgi = mk('input'); lgi.type = 'checkbox'; lgi.checked = siteDraft.logoOn !== false; lgi.onchange = function () { siteDraft.logoOn = lgi.checked; chg(); };
   lgOn.append(lgi, mk('span', 0, 'Show my logo on my website (inside the menu bar, or top-left if the menu bar is off)')); L.appendChild(lgOn);
-  var hl = mk('label', 'chk'), hi = mk('input'); hi.type = 'checkbox'; hi.checked = siteDraft.hatOn !== false; hi.onchange = function () { siteDraft.hatOn = hi.checked; chg(); };
-  hl.append(hi, mk('span', 0, 'Christmas: drop a Santa hat onto the logo (untick after the holidays)')); L.appendChild(hl);
   L.appendChild(iconRow('logoId', 'Logo image', 'Upload a square PNG with a transparent background for the best result (other images are cropped to a square in the middle). With none uploaded, your original logo is used.'));
 }
 function renderLoader() {
@@ -1345,7 +1344,15 @@ function headBox(id, key, title) {
   var f = mk('div', 'fset'), g = mk('div', 'fgrid'); f.style.margin = '0 0 22px'; f.appendChild(mk('b', 0, title));
   g.append(fld('Heading', siteDraft.sections[key], 't', ''), fld('Subtitle', siteDraft.sections[key], 's', '')); f.appendChild(g); L.appendChild(f);
 }
-function renderAppear() { renderLogo(); renderIcons(); renderColors(); renderTcol(); renderText(); renderLoader(); renderLook(); }
+function renderXmas() {
+  var L = $('admXmas'); L.innerHTML = '';
+  [['snowOn', 'Show falling snow'], ['hatOn', 'Show the Santa hat on the logo']].forEach(function (o) {
+    var l = mk('label', 'chk'), i = mk('input'); i.type = 'checkbox'; i.checked = siteDraft[o[0]] !== false; i.onchange = function () { siteDraft[o[0]] = i.checked; chg(); };
+    l.append(i, mk('span', 0, o[1])); L.appendChild(l);
+  });
+  L.appendChild(mk('p', 'pwnote', 'Untick either one to turn it off, then press Save changes.'));
+}
+function renderAppear() { renderXmas(); renderLogo(); renderIcons(); renderColors(); renderTcol(); renderText(); renderLoader(); renderLook(); }
 var PAGES = {
   stats: renderStats, appear: renderAppear, nav: renderNav, hero: function () { renderHero(); renderTopStats(); }, video: renderVideo,
   slides: function () { headBox('admHeadSlides', 'slides', 'Heading above the sliding rows (optional)'); renderSlides(); },
