@@ -442,10 +442,18 @@ async function addFiles(fl) {
   var files = [].filter.call(fl, function (f) { return /^image\//.test(f.type); }), n = 0, last = '';
   for (var q = 0; q < files.length; q++) {
     flash('Uploading ' + (q + 1) + ' of ' + files.length + '\u2026');
-    try { var bm = await createImageBitmap(files[q]), id = await uploadBlob(await toJpeg(bm, 1280)); draft.push({id: id, title: '', stat: '', feat: false, sm: await makeSmall(id, bm)}); n++; renderAdm(); }
+    try { var bm = await createImageBitmap(files[q]), id = await uploadBlob(await toJpeg(bm, 1280)); var sm = await makeSmall(id, bm); draft.splice(n, 0, {id: id, title: '', stat: '', feat: false, sm: sm}); n++; renderAdm(); }
     catch (e) { last = e.message; if (last === 'Signed out') return; }
   }
-  chg(); if (last) flash(n + ' added. Problem: ' + last); else if (n) flash(n + ' added. Press Save changes to publish.');
+  toFront(draft.slice(0, n).map(function (t) { return t.id; })); renderAdm();
+  chg(); if (last) flash(n + ' added. Problem: ' + last); else if (n) flash(n + ' added to the front of your slides. Press Save changes to publish.');
+}
+/* put these thumbnails first in the sliding rows, shared between the three rows, in the order given */
+function toFront(ids) {
+  if (!ids.length) return;
+  rowsSync();
+  siteDraft.rows = siteDraft.rows.map(function (r) { return r.filter(function (id) { return ids.indexOf(id) < 0; }); });
+  ids.forEach(function (id, i) { siteDraft.rows[i % 3].splice(Math.floor(i / 3), 0, id); });
 }
 
 /* ---------- Library / Slides / Selected work ---------- */
@@ -552,6 +560,20 @@ function renderSlides() {
   rowsSync(); var L = $('admSlides'); L.innerHTML = '';
   if (!draft.length) { L.appendChild(mk('p', 'hint', 'No thumbnails yet. Add some in Thumbnail library, then arrange them in rows here.')); return; }
   var byId = {}; draft.forEach(function (t) { byId[t.id] = t; });
+  var bar = mk('div', 'crow2'), up = mk('button', 'pub', 'Upload new thumbnails'), fi = mk('input'); bar.style.marginBottom = '16px';
+  up.type = 'button'; fi.type = 'file'; fi.accept = 'image/*'; fi.multiple = true; fi.hidden = true;
+  up.onclick = function () { fi.click(); }; fi.onchange = function () { var f = [].slice.call(fi.files); fi.value = ''; addFiles(f); };
+  bar.append(up, fi);
+  if (draft.length > 10) {
+    var mv = mk('button', 'ghost', 'Move my last 10 uploads to the front'); mv.type = 'button';
+    mv.onclick = function () {
+      /* uploads made before this update sit at the bottom of the library */
+      var last = draft.splice(draft.length - 10, 10); Array.prototype.unshift.apply(draft, last);
+      toFront(last.map(function (t) { return t.id; })); chg(); renderAdm(); flash('Moved to the front. Press Save changes to publish.');
+    };
+    bar.appendChild(mv);
+  }
+  L.appendChild(bar);
   ['moves left', 'moves right', 'moves left'].forEach(function (dir, r) {
     var row = mk('div', 'srow'), st = mk('div', 'strip');
     row.appendChild(mk('div', 'slab', 'Row ' + (r + 1) + ' \u00B7 ' + dir + ' \u00B7 ' + siteDraft.rows[r].length + ' thumbnails'));
