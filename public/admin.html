@@ -1074,6 +1074,20 @@ function renderContact() {
   L.appendChild(onBox('Show the contact section and enquiry form', C));
   var g = mk('div', 'fgrid'); g.append(fldIn('Heading', C, 't', '', 120, null, false, true), fldIn('Description', C, 'd', '', 400, null, true, true)); L.appendChild(g);
 }
+function delEnquiry(label, body) {
+  var b = mk('button', 'ghost', label); b.type = 'button';
+  b.onclick = async function () {
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Tap again to delete'; setTimeout(function () { delete b.dataset.sure; b.textContent = label; }, 3000); return; }
+    b.disabled = true;
+    try {
+      var r = await fetch('/api/enquiries/delete', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(body), credentials: 'same-origin'});
+      if (r.status === 401) { signedOut(); return; }
+      if (!r.ok) throw new Error('Request failed (' + r.status + ')');
+      renderEnquiries();
+    } catch (e) { b.disabled = false; delete b.dataset.sure; b.textContent = label; flash('Could not delete: ' + e.message); }
+  };
+  return b;
+}
 async function renderEnquiries() {
   var L = $('admEnquiries'); L.innerHTML = ''; L.appendChild(mk('p', 'hint', 'Loading enquiries…'));
   try {
@@ -1083,10 +1097,11 @@ async function renderEnquiries() {
     var j = await r.json(); L.innerHTML = '';
     L.appendChild(mk('p', 'hint', j.emailOn ? 'New enquiries are emailed to you and listed here (latest 200).' : 'Email alerts are off, so check this list for new enquiries (latest 200). To turn alerts on, add RESEND_API_KEY in your hosting settings.'));
     if (!j.list.length) L.appendChild(mk('p', 'pwnote', 'No enquiries yet.'));
+    if (j.list.length > 1) L.appendChild(delEnquiry('Delete all enquiries', {all: true}));
     j.list.forEach(function (e) {
       var f = mk('div', 'fset'), a = mk('a', 0, e.email), p = mk('p', 0, e.details); a.href = 'mailto:' + e.email; a.style.color = 'inherit'; p.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere';
       var meta = mk('p', 'pwnote', new Date(e.at).toLocaleString() + ' · ' + e.type + (e.budget ? ' · Budget: ' + e.budget : '') + ' · Channel: ' + e.channel);
-      f.append(mk('b', 0, e.name), meta, a, p); L.appendChild(f);
+      f.append(mk('b', 0, e.name), meta, a, p, delEnquiry('Delete', {id: e.id})); L.appendChild(f);
     });
   } catch (e) { L.innerHTML = ''; L.appendChild(mk('p', 'err', 'Could not load enquiries: ' + e.message)); }
 }
