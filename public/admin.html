@@ -287,7 +287,7 @@ label.ghost{display:inline-block}
 <div id="admPanel" hidden>
 <div class="chips" id="chips"></div>
 <div class="shell">
-<nav class="side" id="tabs" aria-label="Admin sections"><button type="button" class="side-tog" id="sideTog" aria-expanded="false"></button><div class="side-list"><div class="side-g"><p>Overview</p><button type="button" id="t-stats" data-t="stats">Visitors</button></div><div class="side-g"><p>Appearance</p><button type="button" id="t-appear" data-t="appear">Look and branding</button></div><div class="side-g"><p>Home page, top to bottom</p><button type="button" id="t-nav" data-t="nav">Menu bar</button><button type="button" id="t-hero" data-t="hero">Top section</button><button type="button" id="t-video" data-t="video">Video</button><button type="button" id="t-slides" data-t="slides">Sliding rows</button><button type="button" id="t-compare" data-t="compare">Before / After</button><button type="button" id="t-sel" data-t="sel">Selected work</button><button type="button" id="t-about" data-t="about">About me</button><button type="button" id="t-how" data-t="how">How to start</button><button type="button" id="t-strip" data-t="strip">Highlight strips</button><button type="button" id="t-faq" data-t="faq">FAQ</button><button type="button" id="t-footer" data-t="footer">Footer</button></div><div class="side-g"><p>Media</p><button type="button" id="t-lib" data-t="lib">Thumbnail library</button><button type="button" id="t-music" data-t="music">Music</button></div><div class="side-g"><p>Other pages</p><button type="button" id="t-legal" data-t="legal">Copyright page</button></div></div></nav>
+<nav class="side" id="tabs" aria-label="Admin sections"><button type="button" class="side-tog" id="sideTog" aria-expanded="false"></button><div class="side-list"><div class="side-g"><p>Overview</p><button type="button" id="t-stats" data-t="stats">Visitors</button><button type="button" id="t-enquiries" data-t="enquiries">Enquiries</button></div><div class="side-g"><p>Appearance</p><button type="button" id="t-appear" data-t="appear">Look and branding</button></div><div class="side-g"><p>Home page, top to bottom</p><button type="button" id="t-nav" data-t="nav">Menu bar</button><button type="button" id="t-hero" data-t="hero">Top section</button><button type="button" id="t-video" data-t="video">Video</button><button type="button" id="t-slides" data-t="slides">Sliding rows</button><button type="button" id="t-compare" data-t="compare">Before / After</button><button type="button" id="t-sel" data-t="sel">Selected work</button><button type="button" id="t-services" data-t="services">Services</button><button type="button" id="t-how" data-t="how">Process</button><button type="button" id="t-about" data-t="about">About me</button><button type="button" id="t-testimonials" data-t="testimonials">Testimonials</button><button type="button" id="t-strip" data-t="strip">Highlight strips</button><button type="button" id="t-faq" data-t="faq">FAQ</button><button type="button" id="t-contact" data-t="contact">Contact form</button><button type="button" id="t-footer" data-t="footer">Links and footer</button></div><div class="side-g"><p>Media</p><button type="button" id="t-lib" data-t="lib">Thumbnail library</button><button type="button" id="t-music" data-t="music">Music</button></div><div class="side-g"><p>Other pages</p><button type="button" id="t-legal" data-t="legal">Copyright page</button></div></div></nav>
 <main class="pane">
 <h2 class="pane-t" id="paneT"></h2>
 <section id="tab-stats" hidden><div id="admStats"></div></section>
@@ -297,7 +297,6 @@ label.ghost{display:inline-block}
 <details class="card"><summary><b>Website colors</b><span>Accent, background and the grid glow</span></summary><div class="card-b" id="admColors"></div></details>
 <details class="card"><summary><b>Text colors</b><span>The color of each heading and small text</span></summary><div class="card-b" id="admTcol"></div></details>
 <details class="card"><summary><b>Text and fonts</b><span>Your name, browser tab title and fonts</span></summary><div class="card-b" id="admText"></div></details>
-<details class="card"><summary><b>Refresh screen</b><span>The short intro animation when your website opens</span></summary><div class="card-b" id="admLoader"></div></details>
 <details class="card"><summary><b>Admin panel look</b><span>Background tint and blur of this panel, and your password</span></summary><div class="card-b" id="admLook"></div></details>
 </section>
 <section id="tab-nav" hidden><p class="hint">The menu bar at the top of your website. Add, rename, reorder or remove menu items, and set the orange button on the right. Press Save changes to make it live.</p><div id="admNav"></div></section>
@@ -313,7 +312,11 @@ label.ghost{display:inline-block}
 <div id="picker" hidden></div>
 <div class="admgrid" id="admSel"></div></section>
 <section id="tab-about" hidden><p class="hint">The About section that appears right after Selected work: a heading, a few lines about you, a button and your photo.</p><div id="admAbout"></div></section>
-<section id="tab-how" hidden><p class="hint">The “How to Get Started” section: a stack of steps that stays in view while visitors scroll, lighting up one step at a time. Each step has a name (shown on the orange pill) and a short text. Shown after the About section.</p><div id="admHow"></div></section>
+<section id="tab-enquiries" hidden><div id="admEnquiries"></div></section>
+<section id="tab-services" hidden><p class="hint">The services cards shown after Selected work.</p><div id="admServices"></div></section>
+<section id="tab-testimonials" hidden><p class="hint">Only add genuine reviews you have permission to publish. The section stays hidden on your website until at least one review has a name and a quote.</p><div id="admTestimonials"></div></section>
+<section id="tab-contact" hidden><p class="hint">The enquiry section. The email and social links shown beside the form come from “Links and footer”.</p><div id="admContact"></div></section>
+<section id="tab-how" hidden><p class="hint">The four-step process cards. Each step has a name and a short description.</p><div id="admHow"></div></section>
 <section id="tab-strip" hidden><p class="hint">Rows of highlights that sit under your Selected work. Add as many strips as you like (up to 5), each with up to 6 boxes. Give a strip a heading if you want one. Leave a strip empty to hide it.</p><div id="admStrip"></div></section>
 <section id="tab-faq" hidden><p class="hint">Frequently asked questions. They open and close on your site and appear just above the footer.</p><div id="admFaq"></div></section>
 <section id="tab-footer" hidden><p class="hint">An optional footer at the very bottom of your site: a title, a line of text, links (Instagram, YouTube, email) and a copyright line.</p><div id="admFooter"></div></section>
@@ -336,26 +339,50 @@ function $(i) { return document.getElementById(i); }
 function mk(t, c, tx) { var e = document.createElement(t); if (c) e.className = c; if (tx != null) e.textContent = tx; return e; }
 function cp(o) { return JSON.parse(JSON.stringify(o)); }
 var MAXF = 21, TH0 = {accent: '#fb2f01', bg: '#02070d', grid: 'on', fonts: {body: 'Inter', head: 'Poppins', hand: 'Caveat Brush'}};
-var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '50M+', l: 'Clicks generated', n: ''}, {v: '100+', l: 'Clients worked with globally', n: ''}, {v: '100%', l: 'Satisfied clients', n: 'every single time :)'}]};
-var STRIP0 = [{v: '6', t: 'Years active', d: 'Fiverr & Upwork since 2018', s: 'w'}, {v: '800+', t: 'Creators served', d: 'Every niche imaginable', s: 'w'}, {v: '12%', t: 'Avg CTR', d: 'Platform average is 2\u20134%', s: 'w'}, {v: '48H', t: 'Delivery', d: 'Fast. Never compromise.', s: 'w'}];
-var HERO0 = {tag: 'Thumbnails built to get clicked.', t: 'YouTube Thumbnail Designer', s: 'Scroll-stopping thumbnails for creators and brands who want more clicks and more views.'};
+var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '6+', l: 'Years of thumbnail design experience', n: ''}, {v: '100+', l: 'Clients worked with globally', n: ''}]};
+var STRIP0 = [];
+var HERO0 = {tag: 'Shehroz Khan · YouTube Thumbnail Designer', t: 'YouTube Thumbnails Designed to Get Clicked.', s: 'I design custom YouTube thumbnails for creators and agencies, combining compelling visual concepts, detailed Photoshop work, and strategic design tailored to your channel.', avail: 'Currently accepting new projects', b1: 'Let’s Work Together', b2: 'View My Work'};
 function about0(name) { return {on: true, t: 'About ' + name, body: 'I’m ' + name + ', a YouTube thumbnail designer. I help creators and brands stand out, capture attention and turn impressions into clicks.', btn: 'Let’s talk', url: '', photoId: ''}; }
-var NAV0 = {on: true, links: [{l: 'Home', u: '#top'}, {l: 'Work', u: '#work'}, {l: 'Process', u: '#how'}, {l: 'About', u: '#about'}, {l: 'FAQ\u2019s', u: '#faq'}], cta: {l: 'Let\u2019s Work', u: '#about'}, slots: {on: true, t: '3 slots left this month'}, bg: '', name: '', a: 55, b: 18};
+var NAV0 = {on: true, links: [{l: 'Home', u: '#top'}, {l: 'Work', u: '#work'}, {l: 'Process', u: '#how'}, {l: 'About', u: '#about'}, {l: 'FAQs', u: '#faq'}], cta: {l: 'Let’s Work', u: '#contact'}, slots: {on: false, t: ''}, bg: '', name: '', a: 72, b: 18};
 var CATS0 = {on: true, all: 'All', other: 'Other', list: [{n: 'Finance', k: 'finance, money, invest, stock, crypto, bitcoin, trading, trader, bank, budget, wealth, forex, rich, millionaire, income, tax, dollar, profit, passive'}, {n: 'Real Estate', k: 'real estate, house, home, property, mortgage, rent, apartment, realtor, landlord, airbnb, flip, land, condo, listing'}, {n: 'Entertainment', k: 'movie, film, music, celebrity, reaction, show, comedy, funny, prank, vlog, trailer, song, drama, tv, netflix, react'}, {n: 'Gaming', k: 'game, gaming, gamer, minecraft, fortnite, roblox, gta, valorant, stream, esports, console, ps5, xbox, playthrough'}, {n: 'Tech', k: 'tech, ai, phone, iphone, android, software, app, code, coding, gadget, review, pc, laptop, computer, chatgpt'}, {n: 'Business', k: 'business, marketing, startup, entrepreneur, ecommerce, agency, brand, sales, ads, shopify, freelance, side hustle, course, success'}, {n: 'Health & Fitness', k: 'fitness, workout, gym, health, diet, weight, fat, muscle, yoga, run, nutrition, wellness, body'}, {n: 'Education', k: 'learn, tutorial, how to, guide, lesson, study, school, explained, education, tips, beginner, facts, history, science'}]};
 var LEGAL0 = {on: true, link: true, t: 'Copyright Notice', upd: '', body: '\u00A9 {year} {name}. All rights reserved.\n\n## Ownership\nAll thumbnails, designs, graphics, images, text, logos and other content on this website were created by {name} and are protected by copyright and other intellectual property laws.\n\n## Using this content\nYou may not copy, download, reproduce, edit, distribute, sell, share or use any content from this website, in whole or in part, without written permission from {name}. This includes using the designs as your own, in your own videos or channels, or in any other project.\n\n## Client work\nDesigns shown in the portfolio were made for clients. Names, logos and channels shown in them belong to their respective owners. Rights to a design a client has paid for are handled as agreed between the client and {name}.\n\n## Permission and takedown\nTo ask for permission to use something, or to report a use of this content that you believe is not authorised, please get in touch through the contact details on the home page.'};
-var HOW0 = {on: true, v: 2, tag: 'Thumbnails, made simple and fast.', t: 'How to Get Started', s: 'Great thumbnails start with a clear process. Here\u2019s how we go from your video idea to a thumbnail built to get clicks.', items: [
-  {icon: 'list', t: 'Send message', d: 'Send over your video title, topic and any references, and we\u2019ll talk more from there.'},
-  {icon: 'chat', t: 'Onboarding', d: 'You\u2019ll get your private design board and chat channel, so everything stays in one place.'},
-  {icon: 'check-circle', t: 'Design Delivered', d: 'Your thumbnail is designed and delivered, ready for you to review.'},
-  {icon: 'check', t: 'Optimization', d: 'Revisions, fine-tuning, and a thumbnail built to perform.'}]};
-var FAQ0 = {on: true, tag: 'FAQs', t: 'We’ve got the answers', items: [
-  {q: 'What information do you need from me to create a thumbnail?', a: 'Your video title or topic, a short description or script, and any reference images, logos or brand colors you want included. The more context you share, the better the result.'},
-  {q: 'What is the turnaround time for a thumbnail?', a: 'Most thumbnails are delivered within 48 hours. If you’re on a tight deadline, let me know and we’ll work something out.'},
-  {q: 'What’s your step-by-step process when we work together?', a: '1. You send over the project info.\n2. You get a private design board and chat channel.\n3. Your thumbnail design is delivered.\n4. We refine it with revisions until it’s built to perform.'},
-  {q: 'How is A/B testing handled?', a: 'I can design multiple variations of a thumbnail so you can test them against each other on YouTube and keep the one that gets the most clicks.'},
-  {q: 'Do you offer revisions?', a: 'Yes. Revisions and fine-tuning are part of the process until you’re happy with the final thumbnail.'},
-  {q: 'Do you use AI in your process?', a: 'Message me and I’ll walk you through exactly how I work and which tools I use.'},
-  {q: 'What if I don’t like the thumbnail design?', a: 'Tell me what isn’t working and I’ll rework it. The goal is a thumbnail you’re confident publishing.'}]};
+var HOW0 = {
+  on: true, v: 2, tag: 'Process', t: 'From Brief to Final Delivery', s: 'Four clear steps, so you always know what happens next.',
+  items: [
+    { icon: 'list', t: 'Share Your Brief', d: 'Send your video idea, title, reference images, and deadline.' },
+    { icon: 'chat', t: 'Concept Development', d: 'Develop a compelling visual direction tailored to your video and audience.' },
+    { icon: 'check-circle', t: 'Design & Review', d: 'Receive your custom thumbnail and provide feedback.' },
+    { icon: 'check', t: 'Final Delivery', d: 'Receive the finalized thumbnail and any agreed variations.' },
+  ],
+};
+var FAQ0 = {
+  on: true, tag: 'FAQs', t: 'Questions, Answered',
+  items: [
+    { q: 'What do you need to design a thumbnail?', a: 'Your video title or idea, a short summary or script, and your deadline. Reference images, photos, logos and brand colours help a lot if you have them.' },
+    { q: 'How long does delivery take?', a: 'Most thumbnails are delivered within 48 hours. If your deadline is tighter, mention it in your enquiry and I’ll confirm whether it’s possible before we start.' },
+    { q: 'Do you offer revisions?', a: 'Yes. Review the design, tell me what isn’t working and I’ll refine it. We agree the scope of the project up front, so you know what is included.' },
+    { q: 'Can you make variations for A/B testing?', a: 'Yes. I can prepare alternative concepts or versions to test against each other on YouTube. Tell me how many you need so they’re included in your quote.' },
+    { q: 'Do you take on ongoing work?', a: 'Yes. For regular uploads we can set up long-term thumbnail support, so your channel keeps a consistent look and each brief gets quicker.' },
+    { q: 'Do you work with agencies?', a: 'Yes. I can work to your briefs, client brand guidelines and schedule. Share your expected volume and workflow and we’ll see how I fit in.' },
+    { q: 'Do you use Photoshop or AI tools?', a: 'Detailed Photoshop work is at the centre of my process. If your channel has rules about AI-assisted imagery, include them in your brief so we agree the approach before I start.' },
+    { q: 'How is pricing calculated?', a: 'Each quote depends on the complexity, number of thumbnails or variations, and timeline. Send your project details and I’ll reply with a quote. No fixed packages.' },
+  ],
+};
+var SERVICES0 = {
+  on: true,
+  t: 'Ways to Work Together',
+  s: 'YouTube thumbnail design services for single videos, growing channels and agency teams.',
+  items: [
+    { t: 'Custom YouTube Thumbnail Design', d: 'Custom YouTube thumbnails built around one video: a clear visual concept, careful Photoshop detail and readable composition at every size.' },
+    { t: 'Long-Term Thumbnail Design Support', d: 'Ongoing professional thumbnail design for channels that publish regularly, with consistent branding, reliable communication and less re-explaining each time.' },
+    { t: 'YouTube Agency Collaboration', d: 'A dependable thumbnail designer for your team or YouTube thumbnail design agency, working to your briefs, client guidelines and production schedule.' },
+  ],
+};
+var CONTACT0 = {
+  on: true,
+  t: 'Let’s Create Something Worth Clicking.',
+  d: 'Have a video coming up or looking for a reliable thumbnail designer for your channel? Tell me about your project, and let’s discuss how we can work together.',
+};
 var ICONS = {
   'list': '<rect x="5" y="10" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/><rect x="5" y="39" width="15" height="15" rx="2.5" fill="currentColor" stroke="none"/><path d="M28 14h30M28 22h22M28 43h30M28 51h22"/>',
   'chat': '<path d="M9 10h46a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H30L17 54V42H9a2 2 0 0 1-2-2V12a2 2 0 0 1 2-2z"/><path d="M19 22h26M19 31h16"/>',
@@ -380,10 +407,10 @@ function norm(d) {
   var lw = Array.isArray(s.work) ? cp(s.work) : (function () { var f = thumbs.filter(function (t) { return t.feat; }); if (!f.length) f = thumbs.slice(0, 10); return f.slice(0, 21).map(function (t) { return {id: t.id, title: t.title, stat: t.stat}; }); })();
   return {thumbs: thumbs,
     site: {name: name, role: s.role || S0.role, stats: st, avatarId: s.avatarId || '', iconId: s.iconId || '', adminIconId: s.adminIconId || '', work: lw, cats: s.cats && Array.isArray(s.cats.list) ? Object.assign({on: true, all: 'All', other: 'Other', list: []}, cp(s.cats)) : cp(CATS0), rows: Array.isArray(s.rows) ? cp(s.rows) : null, tabTitle: s.tabTitle || '',
-      legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), video: Object.assign({on: true, id: '', n: 0, name: '', t: ''}, cp(s.video || {})), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, hatOn: s.hatOn !== false, snowOn: s.snowOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
+      legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), video: Object.assign({on: true, id: '', n: 0, name: '', t: ''}, cp(s.video || {})), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, hatOn: s.hatOn !== false, snowOn: s.snowOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), services: s.services ? cp(s.services) : cp(SERVICES0), contact: Object.assign(cp(CONTACT0), s.contact || {}), testimonials: s.testimonials ? Object.assign({on: true, t: 'What Clients Say', items: []}, cp(s.testimonials)) : {on: true, t: 'What Clients Say', items: []}, about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
       compare: {beforeId: cm.beforeId || '', afterId: cm.afterId || '', color: cm.color || '#ffe14d', size: cm.size || 3, notes: Array.isArray(cm.notes) ? cp(cm.notes) : cp(NOTES0)},
       strips: strips,
-      sections: {slides: sc(sec.slides), compare: sc(sec.compare), work: sec.work ? sc(sec.work) : {t: 'Selected work', s: 'A few of my favourites.'}},
+      sections: {slides: sc(sec.slides), compare: sec.compare ? sc(sec.compare) : {t: 'From Concept to Final Thumbnail', s: ''}, work: sec.work ? sc(sec.work) : {t: 'Selected work', s: 'A few of my favourites.'}},
       footer: s.footer ? {on: !!f.on, t: f.t || '', s: f.s || '', c: f.c == null ? '\u00A9 ' + new Date().getFullYear() + ' ' + name + '. All rights reserved.' : f.c, btn: f.btn ? Object.assign({l: '', u: ''}, f.btn) : {l: 'Book a Free Call', u: '#about'}, st: f.st == null ? 'Currently accepting new projects' : f.st, em: f.em || '', bg: f.bg || '', btnBg: f.btnBg || '', btnC: f.btnC || '', arBg: f.arBg || '', links: cp(f.links || [])} : {on: true, t: 'Ready to Make Your Next Video Stand Out?', s: 'Let\u2019s Create Something That Gets Clicked.', c: '\u00A9 ' + new Date().getFullYear() + ' ' + name + '. All rights reserved.', btn: {l: 'Book a Free Call', u: '#about'}, st: 'Currently accepting new projects', em: '', bg: '', btnBg: '', btnC: '', arBg: '', links: []},
       theme: Object.assign(cp(TH0), th, {colors: Object.assign({}, th.colors || {}), fonts: Object.assign({}, TH0.fonts, th.fonts || {}, s.fv ? {} : {head: 'Poppins'})})}};
 }
@@ -882,43 +909,24 @@ function renderCompare() {
 }
 function renderFooter() {
   var L = $('admFooter'), F = siteDraft.footer; L.innerHTML = '';
-  var on = mk('label', 'chk'), oi = mk('input'), pv = mk('div', 'fprev');
-  function draw() {
-    pv.innerHTML = ''; pv.style.background = F.bg || '';
-    if (!F.on) { pv.appendChild(mk('p', 'pwnote', 'The footer is hidden. Tick the box above to show it on your site.')); return; }
-    if (F.t) pv.appendChild(mk('h3', 0, F.t)); if (F.s) pv.appendChild(mk('p', 'fsub', F.s));
-    if (F.btn && F.btn.l) { var pb = mk('div', 0, F.btn.l + '  \u2197'); pb.style.cssText = 'display:inline-block;margin-top:16px;padding:.7em 1.4em;border-radius:999px;font-weight:700;font-size:14px;background:' + (F.btnBg || '#f3f3ef') + ';color:' + (F.btnC || '#111') + ';'; pv.appendChild(pb); }
-    if (F.st) { var ps = mk('div', 0, '\u25CF  ' + F.st); ps.style.cssText = 'margin-top:14px;font-size:13px;color:rgba(255,255,255,.75)'; pv.appendChild(ps); }
-    var ls = F.links.filter(function (l) { return l.l; }); if (ls.length) { var ln = mk('div', 'flinks'); ls.forEach(function (l) { ln.appendChild(mk('span', 0, l.l)); }); pv.appendChild(ln); }
-    if (F.em) { var pe = mk('div', 0, F.em); pe.style.cssText = 'margin-top:14px;font-size:13px;color:rgba(255,255,255,.5)'; pv.appendChild(pe); }
-    if (F.c) pv.appendChild(mk('div', 'fcopy', F.c));
-    if (!pv.firstChild) pv.appendChild(mk('p', 'pwnote', 'The footer is empty. Add a title, a line, links or a copyright line.'));
-  }
-  oi.type = 'checkbox'; oi.checked = !!F.on; oi.onchange = function () { F.on = oi.checked; chg(); draw(); };
-  on.append(oi, mk('span', 0, 'Show a footer at the bottom of my website')); L.append(on, pv);
-  function ff(lb, k, ph) { var w = mk('label', 'fld'), inp = mk('input'); inp.value = F[k] || ''; inp.placeholder = ph; inp.oninput = function () { F[k] = inp.value; chg(); draw(); }; w.append(mk('span', 0, lb), inp); return w; }
-  var g = mk('div', 'fgrid'); g.append(ff('Big heading', 't', 'Ready to Make Your Next Video Stand Out?'), ff('Line under the heading', 's', 'Let\u2019s Create Something That Gets Clicked.')); L.appendChild(g);
-  var bx = mk('div', 'fset'); bx.appendChild(mk('b', 0, 'Big button (leave the text empty to hide it)'));
-  var bg2 = mk('div', 'fgrid'), bu = fldIn('Goes to', F.btn, 'u', '#about  or  https://\u2026', 300, draw); bu.querySelector('input').setAttribute('list', 'navAnchors');
-  bg2.append(fldIn('Button text', F.btn, 'l', 'Book a Free Call', 40, draw), bu); bx.appendChild(bg2); L.appendChild(bx);
-  var g3 = mk('div', 'fgrid'); g3.style.marginTop = '18px'; g3.append(ff('Status line with the green dot (leave empty to hide)', 'st', 'Currently accepting new projects'), ff('Email shown at the bottom of the card (optional)', 'em', 'you@gmail.com'), ff('Copyright line at the very bottom', 'c', '\u00A9 2026 Your Name. All rights reserved.')); L.appendChild(g3);
-  var fcx = mk('div', 'fset'); fcx.appendChild(mk('b', 0, 'Footer colors (text colors are under Look and branding)'));
-  var fcg = mk('div', 'fgrid'); fcg.append(cpick('Card color', F, 'bg', '#0d1117', draw), cpick('Button color', F, 'btnBg', '#f3f3ef', draw), cpick('Button text color', F, 'btnC', '#111111', draw), cpick('Arrow circle color', F, 'arBg', '#fb2f01', draw)); fcx.appendChild(fcg); L.appendChild(fcx);
-  var lh = mk('b', 0, 'Social icons'); lh.style.cssText = 'display:block;margin:22px 0 10px;color:var(--glow)'; L.appendChild(lh);
+  var on = mk('label', 'chk'), oi = mk('input'); oi.type = 'checkbox'; oi.checked = !!F.on; oi.onchange = function () { F.on = oi.checked; chg(); };
+  on.append(oi, mk('span', 0, 'Show my email and social links in the contact section')); L.appendChild(on);
+  var g = mk('div', 'fgrid'); g.append(fldIn('Email address', F, 'em', 'you@example.com', 100), fldIn('Copyright line (the year updates by itself)', F, 'c', '© 2027 Your Name. All rights reserved.', 160)); L.appendChild(g);
+  var lh = mk('b', 0, 'Social links'); lh.style.cssText = 'display:block;margin:22px 0 10px;color:var(--glow)'; L.appendChild(lh);
   var lst = mk('div');
   function rows() {
     lst.innerHTML = '';
     F.links.forEach(function (l, i) {
       var r = mk('div', 'lrow'), a1 = mk('input'), a2 = mk('input'), del = mk('button', 'ghost', 'Delete'); del.type = 'button';
-      a1.placeholder = 'Label, e.g. YouTube'; a1.value = l.l || ''; a1.oninput = function () { l.l = a1.value; chg(); draw(); };
+      a1.placeholder = 'Label, e.g. YouTube'; a1.value = l.l || ''; a1.oninput = function () { l.l = a1.value; chg(); };
       a2.placeholder = 'https://youtube.com/@you or mailto:you@mail.com'; a2.value = l.u || ''; a2.oninput = function () { l.u = a2.value; chg(); };
-      del.onclick = function () { F.links.splice(i, 1); chg(); rows(); draw(); };
+      del.onclick = function () { F.links.splice(i, 1); chg(); rows(); };
       r.append(a1, a2, del); lst.appendChild(r);
     });
   }
   rows(); L.appendChild(lst);
   var add = mk('button', 'ghost', 'Add a social link'); add.type = 'button'; add.onclick = function () { if (F.links.length >= 12) { flash('You can add up to 12 links.'); return; } F.links.push({l: '', u: ''}); chg(); rows(); };
-  L.append(add, mk('p', 'pwnote', 'Each link becomes an icon on your website, chosen automatically from the link or the name: Fiverr, Upwork, LinkedIn, Instagram, YouTube, X / Twitter, TikTok, Facebook, GitHub, Dribbble, Telegram, WhatsApp, email (mailto:), or \u201CWebsite\u201D for a globe. Any other name gets a round icon with its first letter. Every link needs a name and a link. Links must start with https://, mailto: or tel: to work.')); draw();
+  L.append(add, mk('p', 'pwnote', 'Every link needs a name and a link starting with https://, mailto: or tel:.'));
 }
 var FG = [['s', 'Clean sans-serif'], ['d', 'Bold display'], ['f', 'Serif'], ['h', 'Handwritten']];
 function fontSel(key) {
@@ -961,7 +969,7 @@ function renderHero() {
   }
   L.appendChild(pv); draw();
   var g = mk('div', 'fgrid');
-  g.append(fldIn('Small line above the headline (highlighted)', H, 'tag', 'Thumbnails built to get clicked.', 80, draw, false, true), fldIn('Big headline', H, 't', 'YouTube Thumbnail Designer', 120, draw, false, true), fldIn('Paragraph under the headline', H, 's', 'A short sentence about what you do', 300, draw, true, true));
+  g.append(fldIn('Small line above the headline (highlighted)', H, 'tag', 'Thumbnails built to get clicked.', 80, draw, false, true), fldIn('Big headline', H, 't', 'YouTube Thumbnail Designer', 120, draw, false, true), fldIn('Paragraph under the headline', H, 's', 'A short sentence about what you do', 300, draw, true, true), fldIn('Main button (goes to the enquiry form)', H, 'b1', 'Let’s Work Together', 40), fldIn('Second button (goes to Selected work)', H, 'b2', 'View My Work', 40), fldIn('Availability line with the green dot (empty = hidden)', H, 'avail', 'Currently accepting new projects', 80, null, false, true));
   L.appendChild(g);
   var rs = mk('button', 'ghost', 'Reset to the example text'); rs.type = 'button'; rs.style.marginTop = '16px'; rs.onclick = function () { siteDraft.hero = cp(HERO0); chg(); renderHero(); }; L.appendChild(rs);
   L.appendChild(mk('p', 'pwnote', 'The headline uses the Title font. Change it under Look and branding.'));
@@ -1000,8 +1008,6 @@ function renderHow() {
   W.items.forEach(function (it, i) {
     var f = mk('div', 'fset'), g2 = mk('div', 'fgrid'); f.appendChild(mk('b', 0, 'Step ' + (i + 1)));
     g2.append(fldIn('Step name (shown on the orange pill)', it, 't', 'Send message', 60), fldIn('Text', it, 'd', 'What happens in this step', 240, null, true, true)); f.appendChild(g2);
-    var cg2 = mk('div', 'fgrid'); cg2.style.marginTop = '8px';
-    cg2.append(cpick('Card color when this step is current', it, 'bg', '#f4f4f1'), cpick('Card color while waiting', it, 'off', '#0d1218'), cpick('Pill color', it, 'pill', siteDraft.theme.accent), cpick('Text color (current step)', it, 'txt', '#1b1b1b')); f.appendChild(cg2);
     var bar = mk('div', 'crow2'); bar.style.marginTop = '12px'; moveBtns(bar, W.items, i, renderHow);
     var del = mk('button', 'ghost', 'Remove step'); del.type = 'button'; del.onclick = function () { W.items.splice(i, 1); chg(); renderHow(); }; bar.appendChild(del); f.appendChild(bar); L.appendChild(f);
   });
@@ -1023,12 +1029,73 @@ function renderFaq() {
   var rs = mk('button', 'ghost', 'Reset to the example questions'); rs.type = 'button'; rs.style.cssText = 'margin:18px 0 0 10px'; rs.onclick = function () { siteDraft.faq = cp(FAQ0); chg(); renderFaq(); };
   L.append(add, rs, mk('p', 'pwnote', 'Questions left empty are dropped when you save. The example answers are placeholders: edit them so they match how you really work.'));
 }
+/* ---------- Services / Testimonials / Contact / Enquiries ---------- */
+function imgPick(o, key, max, note, rerender) {
+  var row = mk('div', 'crow2'), up = mk('label', 'ghost', o[key] ? 'Change image' : 'Upload image'), fi = mk('input'); row.style.cssText = 'margin-top:10px;align-items:center;flex-wrap:wrap';
+  if (o[key]) { var im = mk('img'); im.src = '/api/img/' + o[key]; im.alt = ''; im.style.cssText = 'width:96px;height:64px;object-fit:cover;border-radius:8px'; row.appendChild(im); }
+  fi.type = 'file'; fi.accept = 'image/*'; fi.hidden = true; up.appendChild(fi); row.appendChild(up);
+  fi.onchange = async function () {
+    var f = fi.files[0]; if (!f) return;
+    try { flash('Uploading…'); o[key] = await uploadBlob(await toJpeg(await createImageBitmap(f), max)); chg(); rerender(); flash('Image added. Press Save changes to publish.'); }
+    catch (e) { if (e.message !== 'Signed out') flash('Could not use that image: ' + e.message); }
+  };
+  if (o[key]) { var rm = mk('button', 'ghost', 'Remove'); rm.type = 'button'; rm.onclick = function () { o[key] = ''; chg(); rerender(); }; row.appendChild(rm); }
+  if (note) row.appendChild(mk('span', 'pwnote', note));
+  return row;
+}
+function listEditor(L, items, label, max, blank, fields, rerender) {
+  items.forEach(function (it, i) {
+    var f = mk('div', 'fset'), g = mk('div', 'fgrid'); f.appendChild(mk('b', 0, label + ' ' + (i + 1))); fields(it, g, f); f.insertBefore(g, f.children[1] || null);
+    var bar = mk('div', 'crow2'); bar.style.marginTop = '12px'; moveBtns(bar, items, i, rerender);
+    var del = mk('button', 'ghost', 'Delete'); del.type = 'button'; del.onclick = function () { items.splice(i, 1); chg(); rerender(); }; bar.appendChild(del); f.appendChild(bar); L.appendChild(f);
+  });
+  var add = mk('button', 'pub', 'Add a ' + label.toLowerCase()); add.type = 'button'; add.style.marginTop = '18px';
+  add.onclick = function () { if (items.length >= max) { flash('You can have up to ' + max + '.'); return; } items.push(blank()); chg(); rerender(); }; L.appendChild(add);
+}
+function renderServices() {
+  var L = $('admServices'), S = siteDraft.services; L.innerHTML = '';
+  L.appendChild(onBox('Show the Services section on my website', S));
+  var g = mk('div', 'fgrid'); g.append(fldIn('Heading', S, 't', 'Ways to Work Together', 80), fldIn('Line under the heading', S, 's', '', 200, null, true, true)); L.appendChild(g);
+  listEditor(L, S.items, 'Service', 6, function () { return {t: '', d: ''}; }, function (it, g2) { g2.append(fldIn('Name', it, 't', '', 80, null, false, true), fldIn('Description', it, 'd', '', 400, null, true, true)); }, renderServices);
+}
+function renderTestimonials() {
+  var L = $('admTestimonials'), T = siteDraft.testimonials; L.innerHTML = '';
+  L.appendChild(onBox('Show testimonials when there are reviews', T));
+  var g = mk('div', 'fgrid'); g.appendChild(fldIn('Heading', T, 't', 'What Clients Say', 80)); L.appendChild(g);
+  listEditor(L, T.items, 'Review', 12, function () { return {name: '', channel: '', quote: '', rating: 0, url: '', photoId: ''}; }, function (it, g2, f) {
+    var rw = mk('label', 'fld'), sel = mk('select'); [['0', 'No star rating'], ['1', '1 star'], ['2', '2 stars'], ['3', '3 stars'], ['4', '4 stars'], ['5', '5 stars']].forEach(function (o) { var op = mk('option', 0, o[1]); op.value = o[0]; sel.appendChild(op); });
+    sel.value = String(it.rating || 0); sel.onchange = function () { it.rating = +sel.value; chg(); }; rw.append(mk('span', 0, 'Rating the client gave'), sel);
+    g2.append(fldIn('Client name', it, 'name', '', 80), fldIn('Channel name', it, 'channel', '', 80), rw, fldIn('Link to the original review', it, 'url', 'https://…', 300), fldIn('Their words', it, 'quote', '', 800, null, true, true));
+    f.appendChild(imgPick(it, 'photoId', 400, 'Photo (optional, square works best)', renderTestimonials));
+  }, renderTestimonials);
+}
+function renderContact() {
+  var L = $('admContact'), C = siteDraft.contact; L.innerHTML = '';
+  L.appendChild(onBox('Show the contact section and enquiry form', C));
+  var g = mk('div', 'fgrid'); g.append(fldIn('Heading', C, 't', '', 120, null, false, true), fldIn('Description', C, 'd', '', 400, null, true, true)); L.appendChild(g);
+}
+async function renderEnquiries() {
+  var L = $('admEnquiries'); L.innerHTML = ''; L.appendChild(mk('p', 'hint', 'Loading enquiries…'));
+  try {
+    var r = await fetch('/api/enquiries', {cache: 'no-store', credentials: 'same-origin'});
+    if (r.status === 401) { signedOut(); return; }
+    if (!r.ok) throw new Error('Request failed (' + r.status + ')');
+    var j = await r.json(); L.innerHTML = '';
+    L.appendChild(mk('p', 'hint', j.emailOn ? 'New enquiries are emailed to you and listed here (latest 200).' : 'Email alerts are off, so check this list for new enquiries (latest 200). To turn alerts on, add RESEND_API_KEY in your hosting settings.'));
+    if (!j.list.length) L.appendChild(mk('p', 'pwnote', 'No enquiries yet.'));
+    j.list.forEach(function (e) {
+      var f = mk('div', 'fset'), a = mk('a', 0, e.email), p = mk('p', 0, e.details); a.href = 'mailto:' + e.email; a.style.color = 'inherit'; p.style.cssText = 'white-space:pre-wrap;overflow-wrap:anywhere';
+      var meta = mk('p', 'pwnote', new Date(e.at).toLocaleString() + ' · ' + e.type + (e.budget ? ' · Budget: ' + e.budget : '') + ' · Channel: ' + e.channel);
+      f.append(mk('b', 0, e.name), meta, a, p); L.appendChild(f);
+    });
+  } catch (e) { L.innerHTML = ''; L.appendChild(mk('p', 'err', 'Could not load enquiries: ' + e.message)); }
+}
 /* ---------- Text colors ---------- */
 var TCOL = [
   ['Top of the page (Hero)', [['heroTag', 'Small line above the headline', 'accent'], ['heroT', 'Big headline', '#ffffff'], ['heroS', 'Paragraph under the headline', '#d1d1d1'], ['statN', 'Stat numbers', '#ffffff'], ['statL', 'Stat labels', '#a6a6a6']]],
   ['Selected work', [['workT', 'Heading', '#ffffff'], ['workS', 'Subtitle', '#999999']]],
   ['About me', [['aboutT', 'Heading', 'accent'], ['aboutB', 'About text', '#9e9e9e'], ['aboutBtn', 'Button text (Let’s talk)', '#b3b3b3']]],
-  ['How to Get Started', [['howTag', 'Small line above the heading', 'accent'], ['howT', 'Heading', '#ffffff'], ['howS', 'Paragraph under the heading', '#8c8c8c'], ['stepIcon', 'Step pill color', 'accent'], ['stepT', 'Step pill text', '#ffffff'], ['stepD', 'Step text (current step)', '#1b1b1b'], ['stepBg', 'Card color (current step)', '#f4f4f1'], ['stepBgOff', 'Card color (other steps)', '#0d1218']]],
+  ['How to Get Started', [['howTag', 'Small line above the heading', 'accent'], ['howT', 'Heading', '#ffffff'], ['howS', 'Paragraph under the heading', '#8c8c8c'], ['stepIcon', 'Step pill color', 'accent'], ['stepT', 'Step pill text', '#ffffff'], ['stepD', 'Step text', '#b8b8b8'], ['stepBgOff', 'Card color', '#0d0d0f']]],
   ['Other section headings (above slides, slider and strips)', [['secT', 'Heading', '#ffffff'], ['secS', 'Subtitle', '#999999']]],
   ['FAQ', [['faqTag', 'Small line above the heading', 'accent'], ['faqT', 'Heading', '#ffffff'], ['faqQ', 'Questions', '#e0e0e0'], ['faqA', 'Answers', '#949494']]],
   ['Footer', [['footT', 'Title', '#ffffff'], ['footS', 'Line under the title', '#a6a6a6'], ['footSt', 'Status line (green dot)', '#d1d1d1'], ['footEm', 'Email', '#808080'], ['footC', 'Copyright line', '#737373']]]
@@ -1287,6 +1354,8 @@ function renderVideo() {
   if (V.id) { var rm = mk('button', 'ghost', 'Remove video'); rm.type = 'button'; rm.onclick = function () { V.id = ''; V.n = 0; V.name = ''; chg(); renderVideo(); }; row.appendChild(rm); }
   tb.appendChild(row);
   tb.appendChild(mk('p', 'pwnote', 'MP4 (H.264) works best, up to 50 MB. Under 10 MB starts much faster. The video plays muted, by itself, in a loop.')); L.appendChild(tb);
+  var pr = mk('div', 'fset'); pr.appendChild(mk('b', 0, 'Poster image (shown before the video plays)'));
+  pr.appendChild(imgPick(V, 'posterId', 1280, 'A simple branded poster is used until you upload your own 16:9 image.', renderVideo)); L.appendChild(pr);
   var g = mk('div', 'fgrid'); g.style.marginTop = '14px'; g.appendChild(fldIn('Heading above the video (optional)', V, 't', 'Watch my work', 80)); L.appendChild(g);
 }
 
@@ -1374,13 +1443,13 @@ function renderXmas() {
   });
   L.appendChild(mk('p', 'pwnote', 'Untick either one to turn it off, then press Save changes.'));
 }
-function renderAppear() { renderXmas(); renderLogo(); renderIcons(); renderColors(); renderTcol(); renderText(); renderLoader(); renderLook(); }
+function renderAppear() { renderXmas(); renderLogo(); renderIcons(); renderColors(); renderTcol(); renderText(); renderLook(); }
 var PAGES = {
   stats: renderStats, appear: renderAppear, nav: renderNav, hero: function () { renderHero(); renderTopStats(); }, video: renderVideo,
   slides: function () { headBox('admHeadSlides', 'slides', 'Heading above the sliding rows (optional)'); renderSlides(); },
   compare: function () { headBox('admHeadCompare', 'compare', 'Heading above the slider (optional)'); renderCompare(); },
   sel: function () { headBox('admHeadSel', 'work', 'Section heading'); renderSel(); },
-  about: renderAbout, how: renderHow, strip: renderStrip, faq: renderFaq, footer: renderFooter, lib: renderLib, music: renderMusic, legal: renderLegal
+  about: renderAbout, services: renderServices, testimonials: renderTestimonials, contact: renderContact, enquiries: renderEnquiries, how: renderHow, strip: renderStrip, faq: renderFaq, footer: renderFooter, lib: renderLib, music: renderMusic, legal: renderLegal
 };
 function renderAdm() {
   rowsSync(); applyAdminBg();

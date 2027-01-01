@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shehrozkhanthumbnails.vercel.app/sitemap.xml

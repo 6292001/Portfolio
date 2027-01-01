@@ -47,3 +47,23 @@ Then open http://localhost:8787 and http://localhost:8787/admin. (Data is saved 
 - **Security:** the password lives only on the server (never in the website's code). Sign-in sets a private cookie for 7 days; 5 wrong tries lock that device out for 15 minutes; uploads are checked to be real JPEG images and are limited in size. Use a long, unique password. You can also add a `SESSION_SECRET` variable (any long random text) for extra strength.
 - **Images** are shrunk in your browser before upload, so pages stay fast. Up to 200 thumbnails.
 - If the admin page says **"Storage isn't connected yet"** on Vercel, step 2 above is missing. If it says **"Set your admin password"**, steps 3-4 are missing.
+
+---
+
+## Updating an existing site (2027 refresh)
+
+1. Replace the files in your GitHub repository with this folder. Vercel redeploys by itself. Your images and saved content stay in storage.
+2. Open `/admin`, check the text, then press **Save changes** when a change is needed. Until then your stored content is left as it was. On the first save, a copy of the old content is kept in storage under `data-before-v3`.
+3. In **Links and footer**, check your email address and social links. They appear next to the enquiry form.
+
+### Enquiries
+Every enquiry is saved and listed under **Enquiries** in the admin. For email alerts, create a free account at resend.com and add these in Vercel > Settings > Environment Variables, then redeploy:
+
+- `RESEND_API_KEY` (required for email)
+- `ENQUIRY_EMAIL` (optional; defaults to the email in Links and footer)
+- `ENQUIRY_FROM` (optional; use an address on a domain you verified in Resend. Without a verified domain, Resend only delivers to your own Resend account address.)
+
+Send yourself a test enquiry after deploying.
+
+### Google Search Console
+Add your site, paste the verification tag into `public/index.html` where the comment says, redeploy, then submit `sitemap.xml`. If you move to your own domain, replace `shehrozkhanthumbnails.vercel.app` in `public/index.html`, `copyright.html`, `robots.txt` and `sitemap.xml`.

@@ -3,11 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#02070d">
+<meta name="theme-color" content="#000000">
 <meta name="color-scheme" content="dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<title>Thumbnails</title>
+<title>Shehroz Khan | Professional YouTube Thumbnail Designer</title>
+<meta name="description" content="Custom YouTube thumbnail design for creators and agencies. Work with Shehroz Khan, an experienced thumbnail designer specializing in compelling visual concepts and detailed Photoshop design.">
+<link rel="canonical" href="https://shehrozkhanthumbnails.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Shehroz Khan">
+<meta property="og:title" content="Shehroz Khan | Professional YouTube Thumbnail Designer">
+<meta property="og:description" content="Custom YouTube thumbnail design for creators and agencies. Work with Shehroz Khan, an experienced thumbnail designer specializing in compelling visual concepts and detailed Photoshop design.">
+<meta property="og:url" content="https://shehrozkhanthumbnails.vercel.app/">
+<meta property="og:image" content="https://shehrozkhanthumbnails.vercel.app/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shehroz Khan, YouTube thumbnail designer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Shehroz Khan | Professional YouTube Thumbnail Designer">
+<meta name="twitter:description" content="Custom YouTube thumbnail design for creators and agencies. Work with Shehroz Khan, an experienced thumbnail designer specializing in compelling visual concepts and detailed Photoshop design.">
+<meta name="twitter:image" content="https://shehrozkhanthumbnails.vercel.app/og.jpg">
+<!-- Google Search Console: paste your <meta name="google-site-verification" ...> tag on the next line -->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Shehroz Khan","url":"https://shehrozkhanthumbnails.vercel.app/"},{"@type":"Person","@id":"https://shehrozkhanthumbnails.vercel.app/#person","name":"Shehroz Khan","jobTitle":"YouTube Thumbnail Designer","url":"https://shehrozkhanthumbnails.vercel.app/"},{"@type":"Service","serviceType":"YouTube thumbnail design","name":"Custom YouTube thumbnail design","provider":{"@id":"https://shehrozkhanthumbnails.vercel.app/#person"},"audience":{"@type":"Audience","audienceType":"YouTube creators and agencies"},"areaServed":"Worldwide"}]}</script>
+<script type="application/ld+json" id="ld-faq">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do you need to design a thumbnail?","acceptedAnswer":{"@type":"Answer","text":"Your video title or idea, a short summary or script, and your deadline. Reference images, photos, logos and brand colours help a lot if you have them."}},{"@type":"Question","name":"How long does delivery take?","acceptedAnswer":{"@type":"Answer","text":"Most thumbnails are delivered within 48 hours. If your deadline is tighter, mention it in your enquiry and I’ll confirm whether it’s possible before we start."}},{"@type":"Question","name":"Do you offer revisions?","acceptedAnswer":{"@type":"Answer","text":"Yes. Review the design, tell me what isn’t working and I’ll refine it. We agree the scope of the project up front, so you know what is included."}},{"@type":"Question","name":"Can you make variations for A/B testing?","acceptedAnswer":{"@type":"Answer","text":"Yes. I can prepare alternative concepts or versions to test against each other on YouTube. Tell me how many you need so they’re included in your quote."}},{"@type":"Question","name":"Do you take on ongoing work?","acceptedAnswer":{"@type":"Answer","text":"Yes. For regular uploads we can set up long-term thumbnail support, so your channel keeps a consistent look and each brief gets quicker."}},{"@type":"Question","name":"Do you work with agencies?","acceptedAnswer":{"@type":"Answer","text":"Yes. I can work to your briefs, client brand guidelines and schedule. Share your expected volume and workflow and we’ll see how I fit in."}},{"@type":"Question","name":"Do you use Photoshop or AI tools?","acceptedAnswer":{"@type":"Answer","text":"Detailed Photoshop work is at the centre of my process. If your channel has rules about AI-assisted imagery, include them in your brief so we agree the approach before I start."}},{"@type":"Question","name":"How is pricing calculated?","acceptedAnswer":{"@type":"Answer","text":"Each quote depends on the complexity, number of thumbnails or variations, and timeline. Send your project details and I’ll reply with a quote. No fixed packages."}}]}</script>
 <link rel="icon" href="/api/favicon">
 <link rel="apple-touch-icon" href="/api/favicon?apple=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Inter:wght@400;500;600;800&family=Poppins:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
@@ -200,27 +218,12 @@ a,button,.cmp{touch-action:manipulation}
 
 .h1{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 
-/* loading screen: logo drops in, squashes to a line, a rounded panel grows to fill the screen, then fades away */
-.pre{position:fixed;inset:0;z-index:100;background:var(--pre-bg,#fff);overflow:hidden;transition:opacity .35s ease,visibility .35s}
-.pre.out{opacity:0;visibility:hidden}
-.pre img,.pre-line,.pre-panel{position:absolute;inset:0;margin:auto}
-.pre img{width:clamp(56px,6.2vw,112px);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:16%;display:block;z-index:2;-webkit-user-select:none;user-select:none;animation:preDrop .34s cubic-bezier(.45,.05,.35,1) .35s backwards,preGone .08s linear .88s forwards}
-.pre-line{width:clamp(56px,6.2vw,112px);height:3px;border-radius:3px;background:var(--glow);z-index:3;opacity:0;animation:preLine .5s ease-in .88s forwards}
-.pre-panel{width:100vw;height:100vh;height:100dvh;background:var(--pre-panel,#111);border-radius:28px;z-index:1;opacity:0;animation:prePanelS .24s cubic-bezier(.2,.7,.25,1) .88s forwards,prePanelO .24s linear .88s forwards}
-/* returning visitors: no intro, no entrance animations, everything just there */
+/* returning visitors: no entrance animations */
 html.seen .rv,html.seen .rv.in{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
 html.seen .notes .an{opacity:1!important;animation:none!important}
 html.seen .notes .an path{stroke-dashoffset:0!important;animation:none!important}
 html.seen .nav,html.seen .slots span,html.seen .logo,html.seen .mus{animation:none!important}
 html.seen .hero *{animation:none!important}
-html.is-pre,html.is-pre body{overflow:hidden}
-html.is-pre .rv.in{animation-play-state:paused}
-@keyframes preDrop{from{transform:translateY(-62vh)}}
-@keyframes preGone{to{transform:scale(1.04,.03);opacity:0}}
-@keyframes preLine{0%{opacity:1;transform:scaleX(1)}60%{opacity:1}100%{opacity:0;transform:scaleX(.04)}}
-@keyframes prePanelS{from{transform:scale(.16,.2)}to{transform:scale(1.03)}}
-@keyframes prePanelO{from{opacity:.05}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.pre img,.pre-line,.pre-panel{animation:none}.pre-line,.pre-panel{display:none}}
 /* music button (bottom-left) */
 .mus{position:fixed;left:18px;bottom:calc(env(safe-area-inset-bottom,0px) + 18px);z-index:8;animation:musIn .7s cubic-bezier(.2,.8,.2,1) .5s backwards}
 @keyframes musIn{from{opacity:0;transform:translateX(-30px) scale(.8)}}
@@ -336,27 +339,8 @@ html.has-slots .hero{padding-top:calc(env(safe-area-inset-top,0px) + 7vh)}
 .fq-a p{margin:0;padding:0 40px 24px 4px;color:var(--c-faqA,rgba(255,255,255,.58));font:400 15.5px/1.7 Inter,system-ui,sans-serif;white-space:pre-line}
 @media (prefers-reduced-motion:reduce){.fq-a,.fq-q .pm{transition:none}}
 
-/* how to get started: a stack of steps that is pinned while you scroll; the current step lights up, finished ones fold away */
-.how-s{margin:18px auto 0;max-width:46em;color:var(--c-howS,rgba(255,255,255,.55));font:400 clamp(14px,1.5vw,17px)/1.6 Inter,system-ui,sans-serif}
-.how-track{position:relative;max-width:760px;margin:clamp(30px,6vh,60px) auto 0;text-align:left}
-.how-stack{position:sticky;top:calc(env(safe-area-inset-top,0px) + 104px)}
-.step{display:grid;grid-template-rows:1fr;margin-bottom:14px;border-radius:24px;background:var(--sOff,var(--c-stepBgOff,rgba(255,255,255,.035)));--pill:var(--sPill,var(--c-stepIcon,var(--glow)));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:grid-template-rows .7s cubic-bezier(.22,1,.36,1),margin .7s cubic-bezier(.22,1,.36,1),background .55s,box-shadow .55s,opacity .45s}
-.step:last-child{margin-bottom:0}
-.step-in{min-height:0;overflow:hidden}
-.step-pad{padding:22px 26px 28px}
-.step-lab{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;color:rgba(255,255,255,.4);font:600 16px var(--f-head);letter-spacing:.01em;background:transparent;transition:background .5s,color .5s,box-shadow .6s}
-.step-lab .ttl{display:inline-block;max-width:0;margin-left:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .7s cubic-bezier(.22,1,.36,1),margin .6s,opacity .45s}
-.step p{margin:16px 0 0;max-width:30em;color:rgba(255,255,255,.34);font:400 clamp(17px,2vw,22px)/1.45 Inter,system-ui,sans-serif;transition:color .5s}
-.step.is-active,.step.is-past{background:var(--sBg,var(--c-stepBg,#f4f4f1));box-shadow:0 18px 50px -22px rgba(0,0,0,.7)}
-.step.is-active .step-lab,.step.is-past .step-lab{color:var(--c-stepT,#fff);background:linear-gradient(90deg,color-mix(in srgb,var(--pill) 88%,#fff),var(--pill));box-shadow:0 10px 26px -8px color-mix(in srgb,var(--pill) 60%,transparent)}
-.step.is-active .ttl,.step.is-past .ttl{max-width:22em;margin-left:12px;opacity:1}
-.step.is-active p,.step.is-past p{color:var(--sTxt,var(--c-stepD,#1b1b1b))}
-.step.is-past{grid-template-rows:0fr;margin-bottom:0;opacity:0;transition-delay:0s,0s,0s,0s,.25s}
-.how.static .how-stack{position:static}
-@media (max-width:640px){.step-pad{padding:18px 18px 22px}.step-lab{height:38px;padding:0 16px;font-size:15px}}
-@media (prefers-reduced-motion:reduce){.step,.step-lab,.step-lab .ttl,.step p{transition:none}}
 .legal{animation:lgIn .4s cubic-bezier(.2,.8,.2,1) backwards;position:relative;z-index:2;max-width:820px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 132px) 6vw 40px}
-.legal h1{margin:0;font:600 clamp(34px,6vw,60px)/1.1 var(--f-head);letter-spacing:-.02em;color:var(--c-secT,#fff)}
+.legal>#lt{margin:0;font:600 clamp(34px,6vw,60px)/1.1 var(--f-head);letter-spacing:-.02em;color:var(--c-secT,#fff)}
 .legal .upd{margin:14px 0 0;color:rgba(255,255,255,.5);font-size:14px}
 .lbody{margin-top:34px;color:var(--c-secS,rgba(255,255,255,.72));font:400 17px/1.75 var(--f-body)}
 .lbody p{margin:0 0 1.15em}
@@ -372,51 +356,188 @@ html.lgmode #homeview{display:none}
 html:not(.lgmode) #lgview,html:not(.lgmode) #lf{display:none}
 @media (prefers-reduced-motion:reduce){.legal{animation:none}}
 html.framed *,html.framed *::before,html.framed *::after{animation:none!important;transition:none!important}
+/* ---------- 2027 refresh: hero, sections, contact (Selected work styles above are unchanged) ---------- */
+.skip{position:fixed;left:12px;top:-60px;z-index:120;padding:12px 18px;border-radius:10px;background:#fff;color:#000;font:600 14px var(--f-body);text-decoration:none}
+.skip:focus{top:12px}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.bglow{animation:none;opacity:.7}
+#wall:empty{min-height:calc(93svh + 3.6vh)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;border:1px solid transparent;font:600 15.5px/1 var(--f-body);text-decoration:none;cursor:pointer;transition:background .2s,border-color .2s,transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--glow);color:#0a0a0a}.btn-p:hover{filter:brightness(1.1)}
+.btn-s{color:#fff;border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.03)}.btn-s:hover{border-color:rgba(255,255,255,.6)}
+.btn[disabled]{opacity:.6;cursor:progress;transform:none}
+.hero,html.has-nav .hero,html.has-slots .hero{gap:0;padding:calc(env(safe-area-inset-top,0px) + 116px) max(20px,4vw) clamp(36px,6vh,60px)}
+html.has-slots .hero{padding-top:28px}
+.eyebrow{margin:0 0 16px;color:var(--c-heroTag,var(--glow));font:600 13px/1.4 var(--f-body);letter-spacing:.14em;text-transform:uppercase}
+.h1{max-width:15.5em;font-size:clamp(36px,5.6vw,68px);line-height:1.08;text-wrap:balance}
+.h1 span{color:var(--glow)}
+.hsub{margin-top:18px;max-width:39em;font:400 clamp(15.5px,1.4vw,18px)/1.65 var(--f-body);color:var(--c-heroS,rgba(255,255,255,.76));text-wrap:pretty}
+.hbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:28px}
+.trust{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 0;margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}
+.trust>*{padding:0 26px}
+.trust>*+*,.stats .stat+.stat{border-left:1px solid rgba(255,255,255,.14)}
+.avail{display:inline-flex;align-items:center;gap:10px;margin:0;color:rgba(255,255,255,.82);font:500 14px var(--f-body)}
+.avail i{width:8px;height:8px;border-radius:50%;background:#2fd463;box-shadow:0 0 0 4px rgba(47,212,99,.16)}
+.trust .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 0;width:auto;margin:0;padding:0;text-align:left}
+.stats .stat{display:flex;align-items:center;gap:10px;padding:0 24px}
+.stats:empty{display:none}
+.stat b{border:0;padding:0;font:600 26px/1 var(--f-head);letter-spacing:-.02em}
+.stat span{margin:0;padding:0;max-width:13em;font-size:13px;line-height:1.35;color:var(--c-statL,rgba(255,255,255,.68))}
+.stat em{font-size:1.15em}
+@media (max-width:720px){.trust{flex-direction:column;width:100%;max-width:360px}.trust>*+*,.stats .stat+.stat{border-left:0}.trust>*{padding:0}.stats .stat{padding:0 14px}.stats .stat+.stat{border-left:1px solid rgba(255,255,255,.14)}.stats{flex-wrap:nowrap!important}.stat span{max-width:9.5em;font-size:12px}.stat b{font-size:22px}}
+@media (max-width:420px){.hbtns{width:100%;flex-direction:column}.btn{width:100%}}
+/* section headings */
+.sec{max-width:1180px;margin:0 auto;padding:clamp(56px,9vh,104px) max(20px,4vw)}
+.sh{margin:0 0 clamp(28px,4.5vh,46px);max-width:40em}
+.sh .eyebrow{margin-bottom:12px;color:var(--glow)}
+.sh h2,.sechd h2,.contact h2{margin:0;font:500 clamp(30px,4.2vw,46px)/1.15 var(--f-head);letter-spacing:-.015em;color:var(--c-secT,#fff);text-wrap:balance}
+.sh>p:last-child:not(.eyebrow){margin:14px 0 0;color:rgba(255,255,255,.68);font:400 16.5px/1.65 var(--f-body)}
+/* before / after */
+.sechd{text-align:center}
+.compare{padding-top:3vh}
+.cmp-l{position:absolute;top:12px;z-index:2;padding:7px 12px;border-radius:999px;background:rgba(0,0,0,.72);color:#fff;font:600 12px/1 var(--f-body);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;transition:opacity .2s}
+.cmp-l.b{left:12px}.cmp-l.a{right:12px}
+.cmp-hint{margin:10px 0 0;text-align:center;color:rgba(255,255,255,.62);font:400 14px/1.5 var(--f-body)}
+@media (max-width:600px){.cmp-l{top:7px;padding:5px 8px;font-size:10px}.cmp-l.b{left:7px}.cmp-l.a{right:7px}.cmp .hd{width:38px;height:38px;margin:-19px 0 0 -19px}}
+/* services */
+.svc-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.svc{display:flex;flex-direction:column;padding:30px 28px 26px;border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.028);transition:border-color .2s}
+.svc:hover{border-color:rgba(var(--ar),.65)}
+.svc:before{content:"";width:32px;height:3px;margin-bottom:22px;background:var(--glow)}
+.svc h3{margin:0 0 12px;font:600 20px/1.35 var(--f-head);text-wrap:balance}
+.svc p{margin:0 0 22px;color:rgba(255,255,255,.7);font:400 15.5px/1.7 var(--f-body)}
+.svc a{margin-top:auto;align-self:flex-start;padding:6px 0;color:#fff;font:600 14.5px var(--f-body);text-decoration:none;border-bottom:1px solid var(--glow)}
+/* process */
+.how{max-width:1180px;padding:clamp(56px,9vh,104px) max(20px,4vw);text-align:left}
+.how-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin:0;padding:0;list-style:none}
+@media (min-width:640px) and (max-width:1060px){.how-g{grid-template-columns:repeat(2,1fr)}}
+.pstep{padding:26px 24px 28px;border:1px solid rgba(255,255,255,.11);border-top:2px solid var(--c-stepIcon,var(--glow));border-radius:16px;background:var(--c-stepBgOff,rgba(255,255,255,.045))}
+.pstep b{display:block;margin-bottom:26px;color:var(--c-stepIcon,var(--glow));font:600 14px var(--f-head);letter-spacing:.06em}
+.pstep h3{margin:0 0 10px;font:600 18px/1.35 var(--f-head);color:var(--c-stepT,#fff)}
+.pstep p{margin:0;color:var(--c-stepD,rgba(255,255,255,.72));font:400 15px/1.65 var(--f-body)}
+/* about */
+.about{padding-left:max(20px,4vw);padding-right:max(20px,4vw)}
+.about h2{color:var(--c-aboutT,#fff);font:500 clamp(30px,4.2vw,46px)/1.15 var(--f-head)}
+.about p{color:var(--c-aboutB,rgba(255,255,255,.72))}
+.about .talk{color:var(--c-aboutBtn,#fff)}
+.about-ph{border-radius:20px}
+/* testimonials */
+.tm-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.tcard{display:flex;flex-direction:column;gap:18px;margin:0;padding:28px;border:1px solid rgba(255,255,255,.11);border-radius:20px;background:rgba(255,255,255,.028)}
+.tcard .stars{color:var(--glow);letter-spacing:3px}
+.tcard blockquote{margin:0;color:rgba(255,255,255,.85);font:400 16px/1.7 var(--f-body);white-space:pre-line}
+.tcard figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;font:600 15px var(--f-body)}
+.tcard figcaption img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.tcard figcaption span{display:block;color:rgba(255,255,255,.6);font-weight:400;font-size:13.5px}
+.tcard a{color:#fff;font:500 13.5px var(--f-body);text-underline-offset:3px;text-decoration-color:var(--glow)}
+/* faq */
+.faq{max-width:1180px;padding:clamp(56px,9vh,104px) max(20px,4vw);text-align:left;display:grid;grid-template-columns:.75fr 1.25fr;gap:0 clamp(28px,5vw,72px);align-items:start}
+.faq .faqs{margin:0}
+.faq .sh{margin:0}
+.fq-q{font:500 16.5px/1.45 var(--f-body)}
+.fq-a p{color:var(--c-faqA,rgba(255,255,255,.7))}
+@media (max-width:860px){.faq{grid-template-columns:1fr}.faq .sh{margin-bottom:26px}}
+/* contact */
+.contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,5vw,72px);align-items:start;border-top:1px solid rgba(255,255,255,.1)}
+.contact-d{margin:18px 0 0;color:rgba(255,255,255,.72);font:400 16.5px/1.7 var(--f-body)}
+.c-mail{margin:32px 0 0}.c-mail span,.c-soc-t{display:block;margin-bottom:8px;color:rgba(255,255,255,.58);font:600 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.c-mail a{color:#fff;font:600 clamp(17px,2vw,21px) var(--f-body);text-decoration:underline;text-decoration-color:var(--glow);text-underline-offset:6px;overflow-wrap:anywhere}
+.c-soc{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.c-soc-t{margin:30px 0 0}
+.c-soc a{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.16);border-radius:999px;color:#fff;text-decoration:none;font:500 14px var(--f-body)}
+.c-soc a:hover{border-color:var(--glow)}
+.c-soc svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;padding:clamp(22px,3.5vw,36px);border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.03)}
+.ff{display:flex;flex-direction:column;gap:7px;min-width:0}.ff.w,.form .w{grid-column:1/-1}
+.ff label{color:rgba(255,255,255,.86);font:600 13.5px var(--f-body)}.ff label small{color:rgba(255,255,255,.55);font-weight:400}
+.ff input,.ff select,.ff textarea{width:100%;min-height:50px;padding:12px 14px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:#0b0b0c;color:#fff;font:400 16px/1.5 var(--f-body)}
+.ff textarea{min-height:140px;resize:vertical}
+.ff input:focus,.ff select:focus,.ff textarea:focus{border-color:var(--glow);outline:2px solid rgba(var(--ar),.45);outline-offset:0}
+.ff [aria-invalid=true]{border-color:#ff8a75}
+.ff .err{color:#ff9c8a;font:500 13px var(--f-body)}.ff .err:empty{display:none}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form .btn{width:100%}
+.f-msg{margin:0;font:500 14.5px/1.6 var(--f-body);color:rgba(255,255,255,.75)}.f-msg:empty{display:none}
+.f-msg.bad{color:#ff9c8a}.f-msg.good{color:#6be795}.f-msg a{color:#fff}
+@media (max-width:900px){.contact{grid-template-columns:1fr}}
+@media (max-width:560px){.form{grid-template-columns:1fr}.ff{grid-column:1/-1}}
+/* footer */
+.foot{padding:28px 20px calc(env(safe-area-inset-bottom,0px) + 96px);border-top:1px solid rgba(255,255,255,.08)}
+.foot .fcopy{margin:0}
+/* navigation */
+.nav{gap:10px;border-color:rgba(255,255,255,.11);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.nav-links a{position:relative;font-weight:500;font-size:14.5px}
+.nav-links a.on{background:rgba(255,255,255,.1)}
+.nav-links a.on:after{content:"";position:absolute;left:50%;bottom:3px;width:14px;height:2px;margin-left:-7px;border-radius:2px;background:var(--glow)}
+.nav.compact .nav-links a.on:after{left:6px;top:50%;bottom:auto;width:2px;height:16px;margin:-8px 0 0}
+.nav.compact .nav-links{background:#141414}
+.nav-cta{color:#0a0a0a;font-weight:700;box-shadow:none;padding:13px 22px}.nav-cta:hover,.nav-cta:focus-visible{transform:translateY(-1px)}
+.nav-cta:focus-visible{outline:2px solid #fff}
+.vid video{box-shadow:0 24px 60px rgba(0,0,0,.5)}
+@media (prefers-reduced-motion:reduce){.btn,.svc{transition:none}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
-<div class="pre" id="pre" aria-hidden="true"><div class="pre-panel"></div><img id="preimg" alt="" draggable="false"><div class="pre-line"></div></div>
 <script>try { var fr = false; try { fr = window.top !== window.self; } catch (e) { fr = true; } window.__du = fr ? '/api/data?adm=1' : '/api/data'; window.__dp = fetch(window.__du, {cache: 'no-cache'}); window.__dp.catch(function () {}); } catch (e) {}</script>
 <script>
 (function () {
-  var on = true, src = '/api/loader', p = document.getElementById('pre');
   var seen = false; try { seen = localStorage.getItem('pf-seen') === '1'; } catch (e) {}
-  try { var d = JSON.parse(localStorage.getItem('pf-data') || 'null'), s = d && d.site; if (s) { if (s.loaderOn === false) on = false; if (s.introOnce === false) seen = false; var id = s.loaderId || s.logoId; src = '/api/loader?v=' + (id || 'd'); if (s.loaderBg) document.documentElement.style.setProperty('--pre-bg', s.loaderBg); if (s.loaderPanel) document.documentElement.style.setProperty('--pre-panel', s.loaderPanel); } } catch (e) {}
   var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
   if (framed) { seen = true; document.documentElement.classList.add('framed'); }
   if (seen) document.documentElement.classList.add('seen');
-  if (!on || seen) { p.parentNode.removeChild(p); return; }
-  document.getElementById('preimg').src = src; document.documentElement.classList.add('is-pre');
+  setTimeout(function () { try { localStorage.setItem('pf-seen', '1'); } catch (e) {} }, 3500);
 })();
 </script>
+<a class="skip" href="#contact">Skip to enquiry form</a>
 <div class="bglow" aria-hidden="true"></div><div class="bgrid" aria-hidden="true"></div>
 <a class="logo" id="logo" href="#" aria-label="Back to top" style="display:none"></a>
 <nav class="nav" id="nav" aria-label="Main" style="display:none"></nav>
 <div id="homeview">
 <div class="slots" id="slots" style="display:none"></div>
 <header class="hero">
-<div id="h-tag"></div>
-<h1 class="h1" id="h-t"></h1>
-<p class="hsub" id="h-s"></p>
-<div class="stats" id="stats"></div>
+<p class="eyebrow" id="h-tag">Shehroz Khan · YouTube Thumbnail Designer</p>
+<h1 class="h1" id="h-t">YouTube Thumbnails Designed to <span>Get Clicked.</span></h1>
+<p class="hsub" id="h-s">I design custom YouTube thumbnails for creators and agencies, combining compelling visual concepts, detailed Photoshop work, and strategic design tailored to your channel.</p>
+<div class="hbtns"><a class="btn btn-p" id="h-b1" href="#contact">Let’s Work Together</a><a class="btn btn-s" id="h-b2" href="#work">View My Work</a></div>
+<div class="trust"><p class="avail" id="h-av"><i aria-hidden="true"></i><span>Currently accepting new projects</span></p><div class="stats" id="stats"><div class="stat"><b>6+</b><span>Years of thumbnail design experience</span></div><div class="stat"><b>100+</b><span>Clients worked with globally</span></div></div></div>
 </header>
 <section class="vid" id="video" aria-label="Video" hidden></section>
 <div id="hd-slides"></div>
 <main class="wall" id="wall" aria-label="Thumbnail designs"></main>
 <div id="hd-compare"></div>
-<section class="compare" id="compare"><div class="cmpstage" id="cmp"></div></section>
+<section class="compare" id="compare"><div class="cmpstage" id="cmp"></div><p class="cmp-hint">Drag the handle to compare, or select it and use the arrow keys.</p></section>
 <section class="work" id="work">
 <h2 id="wk-t">Selected work</h2>
 <p id="wk-s">A few of my favourites.</p>
 <div class="grid" id="grid"></div>
 </section>
+<section class="sec" id="services"><div class="sh"><p class="eyebrow">Services</p><h2>Ways to Work Together</h2><p>YouTube thumbnail design services for single videos, growing channels and agency teams.</p></div><div class="svc-g"><article class="svc"><h3>Custom YouTube Thumbnail Design</h3><p>Custom YouTube thumbnails built around one video: a clear visual concept, careful Photoshop detail and readable composition at every size.</p><a href="#contact">Enquire about this</a></article><article class="svc"><h3>Long-Term Thumbnail Design Support</h3><p>Ongoing professional thumbnail design for channels that publish regularly, with consistent branding, reliable communication and less re-explaining each time.</p><a href="#contact">Enquire about this</a></article><article class="svc"><h3>YouTube Agency Collaboration</h3><p>A dependable thumbnail designer for your team or YouTube thumbnail design agency, working to your briefs, client guidelines and production schedule.</p><a href="#contact">Enquire about this</a></article></div></section>
+<section class="how" id="how"><div class="sh"><p class="eyebrow">Process</p><h2>From Brief to Final Delivery</h2><p>Four clear steps, so you always know what happens next.</p></div><ol class="how-g"><li class="pstep"><b>01</b><h3>Share Your Brief</h3><p>Send your video idea, title, reference images, and deadline.</p></li><li class="pstep"><b>02</b><h3>Concept Development</h3><p>Develop a compelling visual direction tailored to your video and audience.</p></li><li class="pstep"><b>03</b><h3>Design &amp; Review</h3><p>Receive your custom thumbnail and provide feedback.</p></li><li class="pstep"><b>04</b><h3>Final Delivery</h3><p>Receive the finalized thumbnail and any agreed variations.</p></li></ol></section>
 <section class="about" id="about" style="display:none"></section>
-<section class="how" id="how" style="display:none"></section>
+<section class="sec" id="testimonials" hidden></section>
 <div id="strips"></div>
-<section class="faq" id="faq" style="display:none"></section>
+<section class="faq" id="faq"><div class="sh"><p class="eyebrow">FAQs</p><h2>Questions, Answered</h2></div><div class="faqs"><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">What do you need to design a thumbnail?</span></h3><div class="fq-a"><div><p>Your video title or idea, a short summary or script, and your deadline. Reference images, photos, logos and brand colours help a lot if you have them.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">How long does delivery take?</span></h3><div class="fq-a"><div><p>Most thumbnails are delivered within 48 hours. If your deadline is tighter, mention it in your enquiry and I’ll confirm whether it’s possible before we start.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">Do you offer revisions?</span></h3><div class="fq-a"><div><p>Yes. Review the design, tell me what isn’t working and I’ll refine it. We agree the scope of the project up front, so you know what is included.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">Can you make variations for A/B testing?</span></h3><div class="fq-a"><div><p>Yes. I can prepare alternative concepts or versions to test against each other on YouTube. Tell me how many you need so they’re included in your quote.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">Do you take on ongoing work?</span></h3><div class="fq-a"><div><p>Yes. For regular uploads we can set up long-term thumbnail support, so your channel keeps a consistent look and each brief gets quicker.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">Do you work with agencies?</span></h3><div class="fq-a"><div><p>Yes. I can work to your briefs, client brand guidelines and schedule. Share your expected volume and workflow and we’ll see how I fit in.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">Do you use Photoshop or AI tools?</span></h3><div class="fq-a"><div><p>Detailed Photoshop work is at the centre of my process. If your channel has rules about AI-assisted imagery, include them in your brief so we agree the approach before I start.</p></div></div></div><div class="fq open"><h3 style="margin:0;font:inherit"><span class="fq-q">How is pricing calculated?</span></h3><div class="fq-a"><div><p>Each quote depends on the complexity, number of thumbnails or variations, and timeline. Send your project details and I’ll reply with a quote. No fixed packages.</p></div></div></div></div></section>
+<section class="sec contact" id="contact">
+<div>
+<p class="eyebrow">Contact</p><h2 id="ct-t">Let’s Create Something Worth Clicking.</h2><p class="contact-d" id="ct-d">Have a video coming up or looking for a reliable thumbnail designer for your channel? Tell me about your project, and let’s discuss how we can work together.</p>
+<div id="ct-links"></div>
+</div>
+<form class="form" id="cform" novalidate>
+<div class="ff"><label for="cf-name">Full name</label><input id="cf-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="cf-name-e"><span class="err" id="cf-name-e"></span></div>
+<div class="ff"><label for="cf-email">Email address</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-e"><span class="err" id="cf-email-e"></span></div>
+<div class="ff w"><label for="cf-channel">YouTube channel link</label><input id="cf-channel" name="channel" type="text" inputmode="url" placeholder="youtube.com/@yourchannel" maxlength="200" required aria-describedby="cf-channel-e"><span class="err" id="cf-channel-e"></span></div>
+<div class="ff"><label for="cf-type">Type of project</label><select id="cf-type" name="type" required aria-describedby="cf-type-e"><option value="">Choose one</option><option>Custom thumbnail design</option><option>Long-term thumbnail support</option><option>YouTube agency collaboration</option><option>Something else</option></select><span class="err" id="cf-type-e"></span></div>
+<div class="ff"><label for="cf-budget">Estimated budget <small>(optional)</small></label><input id="cf-budget" name="budget" type="text" maxlength="60" aria-describedby="cf-budget-e"><span class="err" id="cf-budget-e"></span></div>
+<div class="ff w"><label for="cf-details">Project details</label><textarea id="cf-details" name="details" maxlength="3000" required aria-describedby="cf-details-e" placeholder="Your video topic, how many thumbnails, and your deadline"></textarea><span class="err" id="cf-details-e"></span></div>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+<div class="w"><button class="btn btn-p" type="submit">Send Project Enquiry</button></div>
+<p class="f-msg w" id="cf-msg" role="status" aria-live="polite"></p>
+<noscript><p class="f-msg w">Please turn on JavaScript to send this form.</p></noscript>
+</form>
+</section>
 <footer class="foot" id="foot" style="display:none"></footer>
 </div>
-<main class="legal" id="lgview" hidden><h1 id="lt"></h1><p class="upd" id="lu"></p><div class="lbody" id="lb"></div><a class="back" href="/">← Back to home</a></main>
+<main class="legal" id="lgview" hidden><div id="lt" role="heading" aria-level="1"></div><p class="upd" id="lu"></p><div class="lbody" id="lb"></div><a class="back" href="/">← Back to home</a></main>
 <footer class="lfoot" id="lf" hidden></footer>
 <script>
 function $(i) { return document.getElementById(i); }
@@ -425,7 +546,7 @@ function boot(RAW) {
 
 function x(v) { return String(v).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
 var DATA = RAW || {}; window.__D = DATA;
-var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '50M+', l: 'Clicks generated', n: ''}, {v: '100+', l: 'Clients worked with globally', n: ''}, {v: '100%', l: 'Satisfied clients', n: 'every single time :)'}]}, S1 = DATA.site || {};
+var S0 = {name: 'Shehroz Khan', role: 'Thumbnail designer', stats: [{v: '6+', l: 'Years of thumbnail design experience', n: ''}, {v: '100+', l: 'Clients worked with globally', n: ''}]}, S1 = DATA.site || {};
 var SITE = {name: S1.name || S0.name, role: S1.role || S0.role, stats: S1.stats || S0.stats, avatar: S1.avatarId ? '/api/img/' + S1.avatarId : '', theme: S1.theme || {accent: '#fb2f01', bg: '#02070d', grid: 'on'}};
 var NAME = SITE.name, ROLE = SITE.role;
 document.documentElement.classList.toggle('snow-on', S1.snowOn !== false); /* admin switch */
@@ -457,7 +578,7 @@ function santaHat(logo) {
   var box = document.getElementById('video'), V = S1.video;
   if (!box) return;
   if (!V || V.on === false || !V.id) { box.remove(); return; }
-  box.innerHTML = (V.t ? '<h2>' + x(V.t) + '</h2>' : '') + '<div class="vid-box"><video muted autoplay loop playsinline preload="auto" disablepictureinpicture></video><button type="button" class="vid-btn"></button></div>';
+  box.innerHTML = (V.t ? '<h2>' + x(V.t) + '</h2>' : '') + '<div class="vid-box"><video muted loop playsinline preload="none" disablepictureinpicture aria-label="Showreel"></video><button type="button" class="vid-btn"></button></div>';
   var v = box.querySelector('video'), b = box.querySelector('.vid-btn'), framed = false;
   try { framed = window.top !== window.self; } catch (e) { framed = true; }
   function paint() {
@@ -468,18 +589,24 @@ function santaHat(logo) {
   v.addEventListener('play', paint); v.addEventListener('pause', paint);
   /* browsers only let a video start by itself when it is muted */
   v.muted = v.defaultMuted = true;
-  if (framed) v.autoplay = false; /* the admin preview stays still */
+  v.poster = V.posterId ? '/api/img/' + V.posterId : '/showreel-poster.jpg';
   v.src = '/api/video?id=' + encodeURIComponent(V.id);
   box.hidden = false;
   paint();
-  if (!framed) v.play().catch(paint);
+  /* the poster shows until the video is on screen; nothing downloads before that */
+  var still = framed || matchMedia('(prefers-reduced-motion:reduce)').matches || (navigator.connection && navigator.connection.saveData);
+  var stopped = false; b.addEventListener('click', function () { stopped = v.paused ? false : true; }, true);
+  if (!still && 'IntersectionObserver' in window) {
+    var watch = function () { new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { if (!stopped) v.play().catch(paint); } else v.pause(); }); }, {threshold: .25}).observe(v); };
+    if (document.readyState === 'complete') watch(); else addEventListener('load', watch);
+  }
 })();
 var AVATAR = SITE.avatar || '';
 var THUMBS = (DATA.thumbs || []).map(function (t) { return {src: '/api/img/' + t.id + (t.sm ? '?s=1' : ''), title: t.title, stat: t.stat, feat: t.feat}; });
 if (!S1.fv) SITE.theme = Object.assign({}, SITE.theme, {fonts: Object.assign({}, SITE.theme.fonts || {}, {head: 'Poppins'})});
 applyTheme(SITE.theme); try { localStorage.setItem('pf-theme', JSON.stringify(SITE.theme)); } catch (e) {}
 /* ====================== */
-document.title = S1.tabTitle || (NAME + ' | Thumbnail designs');
+document.title = S1.tabTitle || 'Shehroz Khan | Professional YouTube Thumbnail Designer';
 var N = THUMBS.length || 12, items = [], cur = 0;
 for (var i = 0; i < N; i++) {
   var t = THUMBS[i] || {}; if (typeof t === 'string') t = {src: t};
@@ -561,13 +688,12 @@ if (catOn) {
     setCat('');
   }
 }
-var STRIP0 = [{v: '6', t: 'Years active', d: 'Fiverr & Upwork since 2018', s: 'w'}, {v: '800+', t: 'Creators served', d: 'Every niche imaginable', s: 'w'}, {v: '12%', t: 'Avg CTR', d: 'Platform average is 2\u20134%', s: 'w'}, {v: '48H', t: 'Delivery', d: 'Fast. Never compromise.', s: 'w'}];
 function heading(host, c) {
   host.innerHTML = ''; host.className = ''; host.style.display = '';
   if (!c || (!c.t && !c.s)) { host.style.display = 'none'; return; }
   host.className = 'sechd'; if (c.t) host.appendChild(mk('h2', 0, c.t)); if (c.s) host.appendChild(mk('p', 0, c.s));
 }
-var STRIPS = Array.isArray(S1.strips) ? S1.strips : (Array.isArray(S1.strip) ? [{t: '', s: '', items: S1.strip}] : [{t: '', s: '', items: STRIP0}]);
+var STRIPS = Array.isArray(S1.strips) ? S1.strips : (Array.isArray(S1.strip) ? [{t: '', s: '', items: S1.strip}] : []);
 STRIPS.forEach(function (z) {
   var cells = (z.items || []).filter(function (c) { return c && (c.v || c.t || c.d); });
   if (!cells.length && !z.t && !z.s) return;
@@ -587,12 +713,12 @@ STRIPS.forEach(function (z) {
 });
 function makeCompare(box, before, after) {
   var af = mk('img'), bf = mk('img', 'bf'), ln = mk('div', 'ln'), hd = mk('div', 'hd'), cur = 50, dragging = false, anim = 0;
-  af.src = after; bf.src = before; af.alt = bf.alt = ''; af.draggable = bf.draggable = false; af.loading = bf.loading = 'lazy'; af.decoding = bf.decoding = 'async';
+  af.src = after; bf.src = before; af.alt = 'Final thumbnail design (after)'; bf.alt = 'Starting concept (before)'; af.draggable = bf.draggable = false; af.loading = bf.loading = 'lazy'; af.decoding = bf.decoding = 'async';
   hd.tabIndex = 0; hd.setAttribute('role', 'slider'); hd.setAttribute('aria-label', 'Before and after comparison');
   hd.setAttribute('aria-valuemin', '0'); hd.setAttribute('aria-valuemax', '100');
   hd.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>';
-  box.innerHTML = ''; box.append(af, bf, ln, hd);
-  function set(p) { cur = Math.max(0, Math.min(100, p)); box.style.setProperty('--p', cur + '%'); hd.setAttribute('aria-valuenow', Math.round(cur)); }
+  var lb = mk('span', 'cmp-l b', 'Before'), la = mk('span', 'cmp-l a', 'After'); box.innerHTML = ''; box.append(af, bf, ln, lb, la, hd);
+  function set(p) { cur = Math.max(0, Math.min(100, p)); box.style.setProperty('--p', cur + '%'); hd.setAttribute('aria-valuenow', Math.round(cur)); lb.style.opacity = cur < 16 ? 0 : 1; la.style.opacity = cur > 84 ? 0 : 1; }
   function fromX(x) { var r = box.getBoundingClientRect(); if (r.width) set((x - r.left) / r.width * 100); }
   box.addEventListener('pointerdown', function (e) { cancelAnimationFrame(anim); dragging = true; try { box.setPointerCapture(e.pointerId); } catch (x) {} fromX(e.clientX); });
   box.addEventListener('pointermove', function (e) { if (dragging) fromX(e.clientX); });
@@ -600,6 +726,7 @@ function makeCompare(box, before, after) {
   hd.addEventListener('keydown', function (e) {
     var d = e.key === 'ArrowLeft' ? -4 : e.key === 'ArrowRight' ? 4 : 0;
     if (d) { e.preventDefault(); set(cur + d); }
+    else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); set(e.key === 'Home' ? 0 : 100); }
   });
   box.sweep = function () {
     if (document.documentElement.classList.contains('seen')) return;
@@ -609,6 +736,7 @@ function makeCompare(box, before, after) {
   set(50);
 }
 var cmpd = S1.compare || {};
+$('compare').style.display = '';
 var NOTES0 = [{t: 'High Curiosity', x: 19, y: 9, a: 'se'}, {t: 'Strong Contrast', x: 80, y: 7, a: 'sw'}, {t: 'Trust Factor', x: 17, y: 76, a: 'ne'}, {t: 'Clear Value', x: 41, y: 93, a: 'ne'}, {t: 'Bold Text', x: 82, y: 90, a: 'nw'}];
 var DIRV = {n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1]}, TILT = [-6, 4, -4, 5, -5, 3, -3, 6];
 function svgEl(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
@@ -651,7 +779,7 @@ function makeStage(stage, cfg, urls, opt) {
   if (!opt.edit && !('IntersectionObserver' in window)) layer.classList.add('on');
 }
 if (cmpd.beforeId && cmpd.afterId) makeStage($('cmp'), {color: cmpd.color, size: cmpd.size, notes: Array.isArray(cmpd.notes) ? cmpd.notes : NOTES0}, {before: '/api/img/' + cmpd.beforeId, after: '/api/img/' + cmpd.afterId}); else $('compare').style.display = 'none';
-var SEC = S1.sections || {slides: {t: '', s: ''}, compare: {t: '', s: ''}, work: {t: 'Selected work', s: 'A few of my favourites.'}};
+var SEC = S1.sections || {slides: {t: '', s: ''}, compare: {t: 'From Concept to Final Thumbnail', s: ''}, work: {t: 'Selected work', s: 'A few of my favourites.'}};
 heading($('hd-slides'), SEC.slides); heading($('hd-compare'), cmpd.beforeId && cmpd.afterId ? SEC.compare : null);
 $('wk-t').textContent = (SEC.work || {}).t || ''; $('wk-t').style.display = $('wk-t').textContent ? '' : 'none';
 $('wk-s').textContent = (SEC.work || {}).s || ''; $('wk-s').style.display = $('wk-s').textContent ? '' : 'none';
@@ -679,38 +807,14 @@ function socKind(l) {
   var t = (l.l || host.replace(/^www\./, '') || '?').replace(/[^a-z0-9À-ɏ]/gi, '').charAt(0).toUpperCase() || '•';
   return {b: t};
 }
-if (FT.on) {
-  var ft = $('foot'); ft.style.display = '';
-  var card = mk('div', 'fcard'), has = false;
-  if (FT.t) { card.appendChild(mk('h3', 0, FT.t)); has = true; } if (FT.s) { card.appendChild(mk('p', 'fsub', FT.s)); has = true; }
-  if (FT.btn && FT.btn.l && FT.btn.u) {
-    var bt = mk('a', 'fbtn'), u = FT.btn.u; bt.href = u; bt.appendChild(document.createTextNode(FT.btn.l));
-    var ar = mk('i'); ar.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'; bt.appendChild(ar);
-    if (u.charAt(0) === '#') bt.addEventListener('click', function (e) { e.preventDefault(); var id = u.slice(1), el = id && id !== 'top' ? $(id) : null; window.scrollTo({top: el ? Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 96) : 0, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); });
-    else if (/^https?:/i.test(u)) { bt.target = '_blank'; bt.rel = 'noopener noreferrer'; }
-    card.appendChild(mk('div')).appendChild(bt); has = true;
-  }
-  if (FT.st) { var sd = mk('div', 'fstat'); sd.append(mk('i'), document.createTextNode(FT.st)); card.appendChild(sd); has = true; }
-  if (FT.links && FT.links.length) {
-    var sc = mk('div', 'fsoc'); has = true;
-    FT.links.forEach(function (l) {
-      var a = mk('a'), k = socKind(l); a.href = l.u; a.setAttribute('aria-label', l.l); a.title = l.l; if (!/^mailto:|^tel:/i.test(l.u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-      var ic = k.k && SI[k.k]; if (ic) a.className = 'br' + (k.k === 'fiverr' || k.k === 'zoom' ? ' wm' : ''); a.innerHTML = '<svg viewBox="' + (ic ? ic[0] : '0 0 24 24') + '" aria-hidden="true">' + (ic ? '<path stroke="none" fill="currentColor" d="' + ic[1] + '"/>' : k.k ? SOC[k.k] : '<circle cx="12" cy="12" r="9.5"/><text x="12" y="' + (k.b.length > 1 ? 15.6 : 16) + '" text-anchor="middle" font-size="' + (k.b.length > 1 ? 9 : 11.5) + '" font-weight="700" font-family="Poppins,Inter,sans-serif" fill="currentColor" stroke="none">' + k.b.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</text>') + '</svg>';
-      sc.appendChild(a);
-    }); card.appendChild(sc);
-  }
-  if (FT.em) { var em = mk('a', 'fmail', FT.em); em.href = 'mailto:' + FT.em; card.appendChild(mk('div')).appendChild(em); has = true; }
-  if (FT.bg) { card.style.background = FT.bg; card.style.borderColor = 'rgba(255,255,255,.14)'; }
-  var fb = card.querySelector('.fbtn'); if (fb) { if (FT.btnBg) fb.style.background = FT.btnBg; if (FT.btnC) fb.style.color = FT.btnC; if (FT.arBg) fb.querySelector('i').style.background = FT.arBg; }
-  if (has) ft.appendChild(card);
-  var LG = S1.legal || {}, showLg = LG.on !== false && LG.link !== false;
-  if (FT.c || showLg) {
-    var fc = mk('div', 'fcopy'); if (FT.c) fc.appendChild(document.createTextNode(FT.c));
-    if (showLg) { if (FT.c) fc.appendChild(document.createTextNode(' \u00B7 ')); var la = mk('a', 0, 'Copyright'); la.href = '/copyright'; fc.appendChild(la); }
-    ft.appendChild(fc);
-  }
-  if (!has && !FT.c && !showLg) ft.style.display = 'none';
-}
+var YEAR = new Date().getFullYear();
+function curYear(t) { return String(t || '').replace(/\{year\}/g, YEAR).replace(/(©|\(c\)|copyright)(\s*)\d{4}/i, '$1$2' + YEAR); }
+(function () {
+  var ft = $('foot'), LG = S1.legal || {}, showLg = LG.on !== false && LG.link !== false;
+  var line = curYear(FT.c || '© ' + YEAR + ' ' + NAME + '. All rights reserved.'), fc = mk('div', 'fcopy', line);
+  if (showLg) { fc.appendChild(document.createTextNode(' \u00B7 ')); var la = mk('a', 0, 'Copyright'); la.href = '/copyright'; fc.appendChild(la); }
+  ft.appendChild(fc); ft.style.display = '';
+})();
 /* tab icon address: new address whenever the icon changes, so browsers never show an old one */
 (function () {
   var v = S1.iconId || ('auto-' + (NAME.charAt(0) || '') + '-' + (SITE.theme.accent || '')), l = document.querySelector('link[rel=icon]'), u = '/api/favicon?v=' + encodeURIComponent(v);
@@ -718,7 +822,7 @@ if (FT.on) {
   try { localStorage.setItem('pf-icv', v); } catch (e) {}
 })();
 /* logo */
-var NAV0 = {on: true, links: [{l: 'Home', u: '#top'}, {l: 'Work', u: '#work'}, {l: 'Process', u: '#how'}, {l: 'About', u: '#about'}, {l: 'FAQ\u2019s', u: '#faq'}], cta: {l: 'Let\u2019s Work', u: '#about'}, slots: {on: true, t: '3 slots left this month'}, bg: '', name: '', a: 55, b: 18};
+var NAV0 = {on: true, links: [{l: 'Home', u: '#top'}, {l: 'Work', u: '#work'}, {l: 'Process', u: '#how'}, {l: 'About', u: '#about'}, {l: 'FAQs', u: '#faq'}], cta: {l: 'Let\u2019s Work', u: '#contact'}, slots: {on: false, t: ''}, bg: '', name: '', a: 72, b: 18};
 var NV = S1.nav ? Object.assign({}, NAV0, S1.nav) : NAV0;
 if (S1.logoOn !== false && NV.on === false) {
   var lg = $('logo'), li = mk('img'); li.src = S1.logoId ? '/api/img/' + S1.logoId : '/logo.png'; li.alt = ''; li.draggable = false; lg.appendChild(li); santaHat(lg); lg.style.display = '';
@@ -736,12 +840,17 @@ var ICONS = {
   'play': '<rect x="5" y="12" width="54" height="40" rx="11"/><path d="M26 23l17 9-17 9z" fill="currentColor"/>'
 };
 function icon(n) { return '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[n] || ICONS.check).replace(/<(path|circle) /g, '<$1 pathLength="1" ') + '</svg>'; }
-var H0 = {tag: 'Thumbnails built to get clicked.', t: 'YouTube Thumbnail Designer', s: 'Scroll-stopping thumbnails for creators and brands who want more clicks and more views.'}, HR = S1.hero || H0;
-function tagEl(txt) { var d = mk('div', 'tag'); d.appendChild(document.createTextNode(txt)); return d; }
-if (HR.tag) $('h-tag').appendChild(tagEl(HR.tag));
-$('h-t').textContent = HR.t || ''; if (!HR.t) $('h-t').style.display = 'none';
-$('h-s').textContent = HR.s || ''; if (!HR.s) $('h-s').style.display = 'none';
-if (!HR.tag) $('h-tag').style.display = 'none';
+var H0 = {tag: 'Shehroz Khan · YouTube Thumbnail Designer', t: 'YouTube Thumbnails Designed to Get Clicked.', s: 'I design custom YouTube thumbnails for creators and agencies, combining compelling visual concepts, detailed Photoshop work, and strategic design tailored to your channel.', avail: 'Currently accepting new projects', b1: 'Let’s Work Together', b2: 'View My Work'}, HR = Object.assign({}, H0, S1.hero || {});
+function tagEl(txt) { return mk('p', 'eyebrow', txt); }
+function headEl(tag, t, s) { var d = mk('div', 'sh'); if (tag) d.appendChild(tagEl(tag)); if (t) d.appendChild(mk('h2', 0, t)); if (s) d.appendChild(mk('p', 0, s)); return d; }
+function show(id, val) { var el = $(id); el.textContent = val || ''; el.style.display = val ? '' : 'none'; return el; }
+show('h-tag', HR.tag); show('h-s', HR.s); show('h-b1', HR.b1); show('h-b2', HR.b2);
+(function () {
+  var h = $('h-t'), w = (HR.t || '').trim().split(/\s+/); h.textContent = '';
+  if (!HR.t) { h.style.display = 'none'; return; }
+  if (w.length > 3) { h.appendChild(document.createTextNode(w.slice(0, -2).join(' ') + ' ')); h.appendChild(mk('span', 0, w.slice(-2).join(' '))); } else h.textContent = HR.t;
+})();
+$('h-av').style.display = HR.avail ? '' : 'none'; $('h-av').lastChild.textContent = HR.avail || '';
 /* About */
 var AB0 = {on: true, t: 'About ' + NAME, body: 'I’m ' + NAME + ', a YouTube thumbnail designer. I help creators and brands stand out, capture attention and turn impressions into clicks.', btn: 'Let’s talk', url: '', photoId: ''}, AB = S1.about || AB0;
 var abPhoto = AB.photoId ? '/api/img/' + AB.photoId : AVATAR;
@@ -751,7 +860,7 @@ if (AB.on && (AB.t || AB.body)) {
   if (AB.t) { var h2 = mk('h2'); h2.appendChild(document.createTextNode(AB.t)); tx.appendChild(h2); }
   (AB.body || '').split(/\n+/).forEach(function (l) { if (l.trim()) tx.appendChild(mk('p', 0, l.trim())); });
   if (AB.btn) {
-    var tk = mk('a', 'talk'); tk.href = AB.url || '#foot';
+    var tk = mk('a', 'talk'); tk.href = AB.url || '#contact';
     if (AB.url && !/^mailto:|^tel:/i.test(AB.url)) { tk.target = '_blank'; tk.rel = 'noopener noreferrer'; }
     tk.appendChild(document.createTextNode(AB.btn));
     tk.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="M10 16h12M17 11l5 5-5 5"/></svg>');
@@ -761,74 +870,117 @@ if (AB.on && (AB.t || AB.body)) {
   if (abPhoto) { var fg = mk('figure', 'about-ph'), im = mk('img'); im.src = abPhoto; im.alt = ''; im.draggable = false; im.loading = 'lazy'; im.decoding = 'async'; fg.appendChild(im); inn.appendChild(fg); }
   ae.appendChild(inn);
 }
-/* How to get started */
-var HW0 = {on: true, v: 2, tag: 'Thumbnails, made simple and fast.', t: 'How to Get Started', s: 'Great thumbnails start with a clear process. Here\u2019s how we go from your video idea to a thumbnail built to get clicks.', items: [
-  {icon: 'list', t: 'Send message', d: 'Send over your video title, topic and any references, and we\u2019ll talk more from there.'},
-  {icon: 'chat', t: 'Onboarding', d: 'You\u2019ll get your private design board and chat channel, so everything stays in one place.'},
-  {icon: 'check-circle', t: 'Design Delivered', d: 'Your thumbnail is designed and delivered, ready for you to review.'},
-  {icon: 'check', t: 'Optimization', d: 'Revisions, fine-tuning, and a thumbnail built to perform.'}]};
+/* Services */
+var SV0 = {on: true, t: 'Ways to Work Together', s: 'YouTube thumbnail design services for single videos, growing channels and agency teams.', items: [
+  {t: 'Custom YouTube Thumbnail Design', d: 'Custom YouTube thumbnails built around one video: a clear visual concept, careful Photoshop detail and readable composition at every size.'},
+  {t: 'Long-Term Thumbnail Design Support', d: 'Ongoing professional thumbnail design for channels that publish regularly, with consistent branding, reliable communication and less re-explaining each time.'},
+  {t: 'YouTube Agency Collaboration', d: 'A dependable thumbnail designer for your team or YouTube thumbnail design agency, working to your briefs, client guidelines and production schedule.'}]}, SV = S1.services || SV0;
+(function () {
+  var se = $('services'), TY = ['Custom thumbnail design', 'Long-term thumbnail support', 'YouTube agency collaboration']; se.innerHTML = '';
+  if (!SV.on || !(SV.items || []).length) { se.style.display = 'none'; return; }
+  se.appendChild(headEl('Services', SV.t, SV.s));
+  var g = mk('div', 'svc-g');
+  SV.items.forEach(function (it, i) {
+    var c = mk('article', 'svc'), a = mk('a', 0, 'Enquire about this'); a.href = '#contact'; a.setAttribute('aria-label', 'Enquire about ' + it.t);
+    a.addEventListener('click', function () { $('cf-type').value = TY[i] || 'Something else'; });
+    c.append(mk('h3', 0, it.t), mk('p', 0, it.d || ''), a); g.appendChild(c);
+  });
+  se.appendChild(g);
+})();
+/* Process */
+var HW0 = {on: true, v: 2, tag: 'Process', t: 'From Brief to Final Delivery', s: 'Four clear steps, so you always know what happens next.', items: [
+  {t: 'Share Your Brief', d: 'Send your video idea, title, reference images, and deadline.'},
+  {t: 'Concept Development', d: 'Develop a compelling visual direction tailored to your video and audience.'},
+  {t: 'Design & Review', d: 'Receive your custom thumbnail and provide feedback.'},
+  {t: 'Final Delivery', d: 'Receive the finalized thumbnail and any agreed variations.'}]};
 var HW = (S1.how && S1.how.v === 2) ? S1.how : Object.assign({}, HW0, {on: S1.how ? S1.how.on !== false : true});
-if (HW.on && ((HW.items || []).length || HW.t)) {
-  var he = $('how'); he.style.display = '';
-  if (HW.tag) he.appendChild(tagEl(HW.tag));
-  if (HW.t) he.appendChild(mk('h2', 'shd', HW.t));
-  if (HW.s) he.appendChild(mk('p', 'how-s', HW.s));
-  var hItems = HW.items || [];
-  if (hItems.length) {
-    var track = mk('div', 'how-track'), stack = mk('div', 'how-stack'), cards = [];
-    hItems.forEach(function (it, i) {
-      var c = mk('div', 'step'), inn = mk('div', 'step-in'), pad = mk('div', 'step-pad'), lab = mk('div', 'step-lab');
-      lab.append(mk('span', 'num', (i < 9 ? '0' : '') + (i + 1) + '—'), mk('span', 'ttl', (it.t || '').replace(/^\s*\d+\s*[.)]\s*/, '')));
-      if (it.bg) c.style.setProperty('--sBg', it.bg); if (it.off) c.style.setProperty('--sOff', it.off); if (it.pill) c.style.setProperty('--sPill', it.pill); if (it.txt) c.style.setProperty('--sTxt', it.txt);
-      pad.append(lab, mk('p', 0, it.d || '')); inn.appendChild(pad); c.appendChild(inn); stack.appendChild(c); cards.push(c);
-    });
-    track.appendChild(stack); he.appendChild(track);
-    (function () {
-      var n = cards.length, cur = -1, tk = 0, T = 1, still = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      function pads() { return cards.map(function (c) { return c.firstChild.firstChild.offsetHeight; }); }
-      function set(i) { if (i === cur) return; cur = i; cards.forEach(function (c, k) { c.className = 'step ' + (k < i ? 'is-past' : k === i ? 'is-active' : 'is-next'); }); }
-      function size() {
-        var h = pads(), full = 0; h.forEach(function (x) { full += x + 14; }); full -= 14;
-        var step = Math.max(innerHeight * .5, h[n - 1] + 30); T = Math.max(1, (n - 1) * step);
-        track.style.height = Math.max(full, T + h[n - 1]) + 'px';
-      }
-      function upd() {
-        tk = 0; var top = parseFloat(getComputedStyle(stack).top) || 0, p = (top - track.getBoundingClientRect().top) / T;
-        set(Math.min(n - 1, Math.floor(Math.min(1, Math.max(0, p)) * n)));
-      }
-      if (still || n < 2) { he.classList.add('static'); cards.forEach(function (c) { c.className = 'step is-active'; }); return; }
-      size(); set(0); upd();
-      addEventListener('scroll', function () { if (!tk) tk = requestAnimationFrame(upd); }, {passive: true});
-      addEventListener('resize', function () { size(); upd(); });
-      addEventListener('load', function () { size(); upd(); });
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { size(); upd(); });
-    })();
-  }
-}
+(function () {
+  var he = $('how'); he.innerHTML = '';
+  if (!HW.on || !((HW.items || []).length || HW.t)) { he.style.display = 'none'; return; }
+  he.appendChild(headEl(HW.tag, HW.t, HW.s));
+  var ol = mk('ol', 'how-g');
+  (HW.items || []).forEach(function (it, i) {
+    var c = mk('li', 'pstep');
+    c.append(mk('b', 0, (i < 9 ? '0' : '') + (i + 1)), mk('h3', 0, (it.t || '').replace(/^\s*\d+\s*[.)]\s*/, '')), mk('p', 0, it.d || '')); ol.appendChild(c);
+  });
+  he.appendChild(ol);
+})();
 /* FAQ */
-var FQ0 = {on: true, tag: 'FAQs', t: 'We’ve got the answers', items: [
-  {q: 'What information do you need from me to create a thumbnail?', a: 'Your video title or topic, a short description or script, and any reference images, logos or brand colors you want included. The more context you share, the better the result.'},
-  {q: 'What is the turnaround time for a thumbnail?', a: 'Most thumbnails are delivered within 48 hours. If you’re on a tight deadline, let me know and we’ll work something out.'},
-  {q: 'What’s your step-by-step process when we work together?', a: '1. You send over the project info.\n2. You get a private design board and chat channel.\n3. Your thumbnail design is delivered.\n4. We refine it with revisions until it’s built to perform.'},
-  {q: 'How is A/B testing handled?', a: 'I can design multiple variations of a thumbnail so you can test them against each other on YouTube and keep the one that gets the most clicks.'},
-  {q: 'Do you offer revisions?', a: 'Yes. Revisions and fine-tuning are part of the process until you’re happy with the final thumbnail.'},
-  {q: 'Do you use AI in your process?', a: 'Message me and I’ll walk you through exactly how I work and which tools I use.'},
-  {q: 'What if I don’t like the thumbnail design?', a: 'Tell me what isn’t working and I’ll rework it. The goal is a thumbnail you’re confident publishing.'}]}, FQ = S1.faq || FQ0;
-if (FQ.on && ((FQ.items || []).length || FQ.t)) {
-  var fe = $('faq'); fe.style.display = '';
-  if (FQ.tag) fe.appendChild(tagEl(FQ.tag));
-  if (FQ.t) fe.appendChild(mk('h2', 'shd', FQ.t));
+var FQ0 = {
+  on: true, tag: 'FAQs', t: 'Questions, Answered',
+  items: [
+    { q: 'What do you need to design a thumbnail?', a: 'Your video title or idea, a short summary or script, and your deadline. Reference images, photos, logos and brand colours help a lot if you have them.' },
+    { q: 'How long does delivery take?', a: 'Most thumbnails are delivered within 48 hours. If your deadline is tighter, mention it in your enquiry and I’ll confirm whether it’s possible before we start.' },
+    { q: 'Do you offer revisions?', a: 'Yes. Review the design, tell me what isn’t working and I’ll refine it. We agree the scope of the project up front, so you know what is included.' },
+    { q: 'Can you make variations for A/B testing?', a: 'Yes. I can prepare alternative concepts or versions to test against each other on YouTube. Tell me how many you need so they’re included in your quote.' },
+    { q: 'Do you take on ongoing work?', a: 'Yes. For regular uploads we can set up long-term thumbnail support, so your channel keeps a consistent look and each brief gets quicker.' },
+    { q: 'Do you work with agencies?', a: 'Yes. I can work to your briefs, client brand guidelines and schedule. Share your expected volume and workflow and we’ll see how I fit in.' },
+    { q: 'Do you use Photoshop or AI tools?', a: 'Detailed Photoshop work is at the centre of my process. If your channel has rules about AI-assisted imagery, include them in your brief so we agree the approach before I start.' },
+    { q: 'How is pricing calculated?', a: 'Each quote depends on the complexity, number of thumbnails or variations, and timeline. Send your project details and I’ll reply with a quote. No fixed packages.' },
+  ],
+}, FQ = S1.faq || FQ0;
+(function () {
+  var fe = $('faq'), ld = $('ld-faq'); fe.innerHTML = '';
+  var list = (FQ.items || []).filter(function (i) { return i.q && i.a; });
+  if (!FQ.on || !list.length) { fe.style.display = 'none'; if (ld) ld.remove(); return; }
+  fe.appendChild(headEl(FQ.tag, FQ.t));
   var fl = mk('div', 'faqs');
-  (FQ.items || []).forEach(function (it, i) {
-    var row = mk('div', 'fq'), q = mk('button', 'fq-q'), a = mk('div', 'fq-a'), ai = mk('div'), id = 'fqa' + i;
-    q.type = 'button'; q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-controls', id);
+  list.forEach(function (it, i) {
+    var row = mk('div', 'fq'), h = mk('h3'), q = mk('button', 'fq-q'), a = mk('div', 'fq-a'), ai = mk('div'), id = 'fqa' + i;
+    h.style.cssText = 'margin:0;font:inherit';
+    q.type = 'button'; q.id = 'fqq' + i; q.setAttribute('aria-expanded', 'false'); q.setAttribute('aria-controls', id);
     q.append(mk('span', 0, it.q), mk('span', 'pm')); q.lastChild.setAttribute('aria-hidden', 'true');
-    a.id = id; a.setAttribute('role', 'region'); ai.appendChild(mk('p', 0, it.a || '')); a.appendChild(ai);
-    q.onclick = function () { var o = row.classList.toggle('open'); q.setAttribute('aria-expanded', o ? 'true' : 'false'); };
-    row.append(q, a); fl.appendChild(row);
+    a.id = id; a.setAttribute('role', 'region'); a.setAttribute('aria-labelledby', q.id); a.inert = true; ai.appendChild(mk('p', 0, it.a)); a.appendChild(ai);
+    q.onclick = function () { var o = row.classList.toggle('open'); a.inert = !o; q.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    h.appendChild(q); row.append(h, a); fl.appendChild(row);
   });
   fe.appendChild(fl);
-}
+  if (ld) ld.textContent = JSON.stringify({'@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: list.map(function (i) { return {'@type': 'Question', name: i.q, acceptedAnswer: {'@type': 'Answer', text: i.a}}; })});
+})();
+/* Testimonials: shown only when you have added real reviews in the admin */
+(function () {
+  var T = S1.testimonials || {}, te = $('testimonials'), list = (T.items || []).filter(function (r) { return r.name && r.quote; });
+  te.innerHTML = '';
+  if (T.on === false || !list.length) { te.hidden = true; return; }
+  te.appendChild(headEl('Testimonials', T.t || 'What Clients Say'));
+  var g = mk('div', 'tm-g');
+  list.forEach(function (r) {
+    var c = mk('figure', 'tcard');
+    if (r.rating > 0) { var st = mk('div', 'stars', '★★★★★'.slice(0, r.rating)); st.setAttribute('role', 'img'); st.setAttribute('aria-label', r.rating + ' out of 5'); c.appendChild(st); }
+    c.appendChild(mk('blockquote', 0, r.quote));
+    var cap = mk('figcaption'), who = mk('div', 0, r.name);
+    if (r.photoId) { var im = mk('img'); im.src = '/api/img/' + r.photoId; im.alt = ''; im.loading = 'lazy'; im.width = im.height = 46; cap.appendChild(im); }
+    if (r.channel) who.appendChild(mk('span', 0, r.channel));
+    cap.appendChild(who); c.appendChild(cap);
+    if (r.url) { var a = mk('a', 0, 'View the original review'); a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; c.appendChild(a); }
+    g.appendChild(c);
+  });
+  te.appendChild(g); te.hidden = false;
+})();
+/* Contact: text, email and social links */
+var MAILTO = '';
+(function () {
+  var C = S1.contact || {}, sec = $('contact'), host = $('ct-links'); host.innerHTML = '';
+  if (C.on === false) { sec.style.display = 'none'; return; }
+  if (C.t) $('ct-t').textContent = C.t; if (C.d) $('ct-d').textContent = C.d;
+  var links = FT.on === false ? [] : (FT.links || []);
+  var ml = links.filter(function (l) { return /^mailto:/i.test(l.u || ''); })[0];
+  MAILTO = FT.on === false ? '' : (FT.em || (ml ? ml.u.slice(7).split('?')[0] : ''));
+  if (MAILTO) { var p = mk('p', 'c-mail'), a = mk('a', 0, MAILTO); a.href = 'mailto:' + MAILTO; p.append(mk('span', 0, 'Email'), a); host.appendChild(p); }
+  var soc = links.filter(function (l) { return l.u && !/^mailto:/i.test(l.u); });
+  if (soc.length) {
+    host.appendChild(mk('p', 'c-soc-t', 'Find me on'));
+    var box = mk('div', 'c-soc');
+    soc.forEach(function (l) {
+      var a = mk('a'), k = socKind(l), ic = k.k && SI[k.k]; a.href = l.u; if (!/^tel:/i.test(l.u)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      if (ic && (k.k === 'fiverr' || k.k === 'zoom')) ic = null;
+      var svg = ic ? '<svg viewBox="' + ic[0] + '" aria-hidden="true"><path stroke="none" fill="currentColor" d="' + ic[1] + '"/></svg>' : (k.k && SOC[k.k] ? '<svg viewBox="0 0 24 24" aria-hidden="true">' + SOC[k.k] + '</svg>' : '');
+      a.innerHTML = svg; a.appendChild(document.createTextNode(l.l)); box.appendChild(a);
+    });
+    host.appendChild(box);
+  }
+})();
+$('stats').innerHTML = '';
 SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div', 'stat'), p = mk('span', 0, st.l || ''); if (st.n) { p.appendChild(document.createTextNode(' ')); p.appendChild(mk('em', 0, st.n)); } d.append(mk('b', 0, st.v || ''), p); $('stats').appendChild(d); });
 /* motion: replays every time an element scrolls back into view */
 (function () {
@@ -848,12 +1000,11 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
       if (on && e.target.sweep) e.target.sweep();
       if (e.target.reveal) e.target.reveal(on); }); }, {threshold: .1});
   function rv(el, d) { el.classList.add('rv'); el.style.setProperty('--d', d + 's'); io.observe(el); }
-  [].forEach.call(document.querySelectorAll('.hero .tag, .hero .h1, .hero .hsub'), function (el, i) { rv(el, .05 + i * .15); });
-  [].forEach.call(document.querySelectorAll('.about-tx, .about-ph, .how .tag, .how .shd, .how-s, .faq .tag, .faq .shd, .fq'), function (el, i) { rv(el, (i % 4) * .08); });
-  [].forEach.call(document.querySelectorAll('.stat'), function (el, i) { el.dataset.i = i; rv(el, .5 + i * .15); });
+  
+  [].forEach.call(document.querySelectorAll('.about-tx, .about-ph, .sec .sh, .how .sh, .faq .sh, .svc, .pstep, .tcard'), function (el, i) { rv(el, (i % 4) * .08); });
   [].forEach.call(document.querySelectorAll('.row'), function (el, i) { rv(el, i * .15); });
   [].forEach.call(document.querySelectorAll('.cmpstage'), function (el) { rv(el, 0); });
-  [].forEach.call(document.querySelectorAll('.sechd, #foot > *'), function (el) { rv(el, 0); });
+  [].forEach.call(document.querySelectorAll('.sechd'), function (el) { rv(el, 0); });
   [].forEach.call(document.querySelectorAll('.cell'), function (el, i) { el.dataset.i = i; rv(el, i * .12); });
   [].forEach.call(document.querySelectorAll('.work h2, .work p'), function (el, i) { rv(el, i * .12); });
   [].forEach.call(document.querySelectorAll('.gcard'), function (el, i) { rv(el, (i % 4) * .1); });
@@ -978,7 +1129,9 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
   var cta = NV.cta || {}; if (cta.l && cta.u) nv.appendChild(link('nav-cta', cta.l, cta.u));
   if (hasLinks) {
     var bg = mk('button', 'nav-burger'); bg.type = 'button'; bg.setAttribute('aria-label', 'Menu'); bg.appendChild(mk('i'));
-    bg.onclick = function () { nv.classList.toggle('open'); }; nv.insertBefore(bg, nv.querySelector('.nav-cta') || null);
+    bg.setAttribute('aria-expanded', 'false'); bg.onclick = function () { nv.classList.toggle('open'); };
+    new MutationObserver(function () { bg.setAttribute('aria-expanded', nv.classList.contains('open') ? 'true' : 'false'); }).observe(nv, {attributes: true, attributeFilter: ['class']});
+    addEventListener('keydown', function (e) { if (e.key === 'Escape' && nv.classList.contains('open')) { nv.classList.remove('open'); bg.focus(); } }); nv.insertBefore(bg, nv.querySelector('.nav-cta') || null);
     document.addEventListener('click', function (e) { if (!nv.contains(e.target)) nv.classList.remove('open'); });
   }
   if (!nv.children.length) { nv.style.display = 'none'; html.classList.remove('has-nav'); }
@@ -989,7 +1142,9 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
   var tk = 0;
   function spy() {
     tk = 0; if (html.classList.contains('lgmode')) { targets.forEach(function (t) { t.a.classList.remove('on'); }); return; } var cur = null, y = window.pageYOffset;
-    targets.forEach(function (t) { var el = t.id && t.id !== 'top' ? $(t.id) : null; if (!el) { if (y < 200) cur = t; return; } if (el.getBoundingClientRect().top <= window.innerHeight * .35 && y >= 200) cur = t; });
+    var best = -Infinity;
+    targets.forEach(function (t) { var el = t.id && t.id !== 'top' ? $(t.id) : null; if (!el) { if (best === -Infinity) cur = t; return; } var top = el.getBoundingClientRect().top; if (top <= window.innerHeight * .35 && top > best && y >= 200) { best = top; cur = t; } });
+    var ct = $('contact'); if (ct && ct.getBoundingClientRect().top <= window.innerHeight * .35) cur = null;
     targets.forEach(function (t) { t.a.classList.toggle('on', t === cur); });
   }
   addEventListener('scroll', function () { if (!tk) tk = requestAnimationFrame(spy); }, {passive: true}); spy();
@@ -997,26 +1152,8 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
   var sl = NV.slots || {}; if (sl.on && sl.t) { var se = $('slots'), sp = mk('span'); sp.append(mk('i'), document.createTextNode(sl.t)); se.appendChild(sp); se.style.display = ''; html.classList.add('has-slots'); }
 })();
 if (window.__route) window.__route();
-window.__booted = 1; if (window.__preHide) window.__preHide();
+if (location.hash.length > 1) { var hz = $(location.hash.slice(1)); if (hz) setTimeout(function () { hz.scrollIntoView(); }, 60); }
 }
-/* loading screen: runs about 2 seconds (longer only if the site is slow), then fades away */
-(function () {
-  var p = document.getElementById('pre');
-  if (!p) { setTimeout(function () { try { localStorage.setItem('pf-seen', '1'); } catch (e) {} }, 3500); return; }
-  var done = false, reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
-  function hide() {
-    if (done) return; done = true;
-    setTimeout(function () {
-      p.classList.add('out'); document.documentElement.classList.remove('is-pre');
-      setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 600);
-      try { localStorage.setItem('pf-seen', '1'); } catch (e) {}
-    }, Math.max(0, (reduced ? 400 : 2050) - performance.now()));
-  }
-  /* leave as soon as the page is drawn and the pictures at the top are in, not after every last picture */
-  window.__preHide = function () { var im = [].slice.call(document.querySelectorAll('.wall img')).slice(0, 6), n = 0; if (!im.length) return hide(); im.forEach(function (i) { if (i.complete) { if (++n === im.length) hide(); } else { var f = function () { if (++n === im.length) hide(); }; i.addEventListener('load', f); i.addEventListener('error', f); } }); };
-  if (window.__booted) window.__preHide();
-  setTimeout(hide, 2800);
-})();
 /* refresh: come back to the exact spot, even while pictures and fonts are still settling */
 (function () {
   var K = 'pf-y', nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
@@ -1037,6 +1174,46 @@ window.__booted = 1; if (window.__preHide) window.__preHide();
   var n = 0, iv = setInterval(function () { go(); if (++n > 30 || stop) clearInterval(iv); }, 100);
   addEventListener('load', function () { go(); setTimeout(go, 400); setTimeout(function () { stop = true; }, 3000); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+})();
+/* in-page buttons scroll smoothly and clear the menu bar */
+document.addEventListener('click', function (e) {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+  var el = document.getElementById(a.getAttribute('href').slice(1)); if (!el) return;
+  e.preventDefault();
+  window.scrollTo({top: Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 90), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+  if (el.id === 'contact') { var f = a.classList.contains('skip') ? $('cf-name') : null; if (f) f.focus({preventScroll: true}); }
+});
+/* project enquiry form: success is shown only after the server has really accepted the message */
+(function () {
+  var f = $('cform'), msg = $('cf-msg'), btn = f.querySelector('button[type=submit]'), KEYS = ['name', 'email', 'channel', 'type', 'budget', 'details'];
+  var RULES = {name: function (v) { return v.length < 2 && 'Please enter your full name.'; }, email: function (v) { return !/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/.test(v) && 'Please enter a valid email address.'; }, channel: function (v) { return v.length < 3 && 'Please add your channel link or handle.'; }, type: function (v) { return !v && 'Please choose a type of project.'; }, details: function (v) { return v.length < 10 && 'Please tell me a little more (at least 10 characters).'; }};
+  function mark(k, t) { var el = $('cf-' + k); $('cf-' + k + '-e').textContent = t || ''; if (t) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid'); }
+  KEYS.forEach(function (k) { $('cf-' + k).addEventListener('input', function () { mark(k, ''); }); });
+  function say(text, cls) { msg.textContent = text; msg.className = 'f-msg w ' + (cls || ''); }
+  function fail(text, d) {
+    say(text, 'bad');
+    var m = document.querySelector('.c-mail a'); if (!m) return;
+    var a = mk('a', 0, 'Send it by email instead'); a.href = m.getAttribute('href') + '?subject=' + encodeURIComponent('Project enquiry: ' + d.type) + '&body=' + encodeURIComponent(d.details + '\n\n' + d.name + '\n' + d.channel);
+    msg.appendChild(document.createTextNode(' ')); msg.appendChild(a);
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault(); if (btn.disabled) return;
+    var d = {website: f.elements.website.value}, first = null;
+    KEYS.forEach(function (k) { d[k] = $('cf-' + k).value.trim(); var bad = RULES[k] && RULES[k](d[k]); mark(k, bad); if (bad && !first) first = $('cf-' + k); });
+    if (first) { say('Please check the highlighted fields.', 'bad'); first.focus(); return; }
+    btn.disabled = true; btn.textContent = 'Sending…'; say('');
+    var ctl = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 20000);
+    fetch('/api/enquiry', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify(d), signal: ctl && ctl.signal})
+      .then(function (r) { return r.json().then(function (j) { return {ok: r.ok, j: j}; }); })
+      .then(function (r) {
+        if (r.ok && r.j.ok) { f.reset(); say('Thank you. Your enquiry has been received, and I’ll reply to ' + d.email + '.', 'good'); return; }
+        if (r.j.fields) Object.keys(r.j.fields).forEach(function (k) { mark(k, r.j.fields[k]); });
+        fail(r.j.error || 'Your message was not sent.', d);
+      })
+      .catch(function () { fail('Your message was not sent. Please check your connection and try again.', d); })
+      .then(function () { clearTimeout(tm); btn.disabled = false; btn.textContent = 'Send Project Enquiry'; });
+  });
 })();
 /* image protection: no right-click menu or drag on pictures */
 document.addEventListener('contextmenu', function (e) { if (e.target.closest && e.target.closest('img,.card,.gcard,.cmpstage,.about-ph,.logo')) e.preventDefault(); });
@@ -1092,7 +1269,7 @@ document.addEventListener('dragstart', function (e) { if (e.target && e.target.t
       else { ul = null; p.push(t); }
     });
     flush();
-    $('lf').textContent = (S.footer && S.footer.c) ? S.footer.c : '© ' + year + ' ' + name + '. All rights reserved.';
+    $('lf').textContent = (S.footer && S.footer.c) ? S.footer.c.replace(/\{year\}/g, year).replace(/(©|\(c\)|copyright)(\s*)\d{4}/i, '$1$2' + year) : '© ' + year + ' ' + name + '. All rights reserved.';
     $('lt').parentNode.hidden = false; $('lf').hidden = false;
   }
   var base = null, wasLg = false;
