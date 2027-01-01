@@ -136,20 +136,21 @@ label.ghost{display:inline-block}
 .cmp .hd:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 .cmpstage{position:relative;padding:8% 9%;font-size:var(--fs,18px);--nc:#ffe14d;max-width:900px;margin-bottom:18px;border:1px solid rgba(255,255,255,.1);border-radius:14px}
 .notes{position:absolute;inset:0;pointer-events:none;z-index:3}
-.an{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));font:400 1em/1.1 var(--f-hand);color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.75);opacity:0}
-.an .ul{position:absolute;left:-3%;bottom:-.3em;width:106%;height:.45em;overflow:visible}
-.an .ar{position:absolute;width:2.5em;height:2.5em;left:calc(50% + var(--dx) * (50% + 1.4em));top:calc(50% + var(--dy) * (50% + .95em));margin:-1.25em 0 0 -1.25em;transform:rotate(var(--rot));overflow:visible}
-.an path{fill:none;stroke:var(--nc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
-.an .ul path{stroke-width:3}
-.notes.on .an{animation:anin .55s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .3s) both}
-.notes.on .an .ul path{animation:draw .6s ease calc(var(--i) * .3s + .35s) both}
-.notes.on .an .ar path{animation:draw .55s ease calc(var(--i) * .3s + .6s) both}
-.notes.edit .an{opacity:1;pointer-events:auto;cursor:grab;outline:1px dashed rgba(255,255,255,.4);outline-offset:6px;touch-action:none;user-select:none}
-.notes.edit .an:active{cursor:grabbing}
-.notes.edit .an path{stroke-dashoffset:0}
-@keyframes anin{from{opacity:0;transform:translate(-50%,-20%) rotate(var(--r)) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}}
+/* callouts: a small label, a thin leader line and a dot on the detail it describes */
+.an{position:absolute;inset:0;opacity:0}
+.an svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.an line{stroke:var(--nc);stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.an-l{position:absolute;left:var(--x);top:var(--y);transform:translate(calc(var(--xn) * -1%),-50%);padding:.6em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#121214;color:#fff;font:600 max(10px,calc(var(--fs,27px) * .5))/1.2 var(--f-body,Inter,sans-serif);letter-spacing:.01em;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.an-d{position:absolute;left:var(--tx);top:var(--ty);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--nc);border:2px solid #fff;box-shadow:0 0 0 4px rgba(0,0,0,.35)}
+.notes.on .an{animation:anin .45s ease calc(var(--i) * .12s) both}
+.notes.edit .an{opacity:1}
+.notes.edit .an-l,.notes.edit .an-d{pointer-events:auto;cursor:grab;touch-action:none;user-select:none}
+.notes.edit .an-l{outline:1px dashed rgba(255,255,255,.5);outline-offset:4px}
+.notes.edit .an-d{width:16px;height:16px;margin:-8px 0 0 -8px}
+@media (max-width:600px){.an-l{padding:.45em .55em;letter-spacing:0}.an-d{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1px}.an line{stroke-width:1}}
+@keyframes anin{from{opacity:0}to{opacity:1}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.notes .an{opacity:1!important;animation:none!important}.notes .an path{stroke-dashoffset:0!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.notes .an{opacity:1!important;animation:none!important}}
 .nrow{display:grid;grid-template-columns:1fr 150px auto;gap:8px;margin-bottom:8px}
 .nrow input,.nrow select{padding:.6em .8em;border-radius:8px;border:1px solid rgba(255,255,255,.15);background:rgba(var(--br),.8);color:#fff;font:500 14px Inter,sans-serif;min-width:0}
 .nbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:14px 0 22px}
@@ -294,16 +295,16 @@ label.ghost{display:inline-block}
 <section id="tab-appear" hidden>
 <details class="card" open><summary><b>Christmas</b><span>Falling snow and the Santa hat on your logo</span></summary><div class="card-b" id="admXmas"></div></details>
 <details class="card"><summary><b>Logo and icons</b><span>Website logo, browser tab icon (favicon) and admin panel icon</span></summary><div class="card-b" id="admBrand"><div id="admLogo"></div><div id="admIcons"></div></div></details>
-<details class="card"><summary><b>Website colors</b><span>Accent, background and the grid glow</span></summary><div class="card-b" id="admColors"></div></details>
-<details class="card"><summary><b>Text colors</b><span>The color of each heading and small text</span></summary><div class="card-b" id="admTcol"></div></details>
-<details class="card"><summary><b>Text and fonts</b><span>Your name, browser tab title and fonts</span></summary><div class="card-b" id="admText"></div></details>
+<details class="card" open><summary><b>Colors and fonts</b><span>Pick a ready-made style, or choose your own in one place</span></summary><div class="card-b" id="admColors"></div></details>
+<details class="card"><summary><b>Name and browser tab</b><span>Your name and the title shown in the browser tab</span></summary><div class="card-b" id="admName"></div></details>
+<details class="card"><summary><b>Advanced</b><span>Individual fonts and the color of single headings. You do not need this for a normal change.</span></summary><div class="card-b"><div id="admText"></div><div id="admTcol"></div></div></details>
 <details class="card"><summary><b>Admin panel look</b><span>Background tint and blur of this panel, and your password</span></summary><div class="card-b" id="admLook"></div></details>
 </section>
 <section id="tab-nav" hidden><p class="hint">The menu bar at the top of your website. Add, rename, reorder or remove menu items, and set the orange button on the right. Press Save changes to make it live.</p><div id="admNav"></div></section>
 <section id="tab-hero" hidden><p class="hint">The first thing visitors see, above the sliding rows: a small highlighted line, a big headline and a short paragraph. Leave a field empty to hide it. Your three number stats sit just below them.</p><div id="admHero"></div><div id="admTopStats"></div></section>
 <section id="tab-video" hidden><p class="hint">A video that plays on your website, between your headline and the sliding thumbnails. Press Save changes to make any change live.</p><div id="admVideo"></div></section>
-<section id="tab-slides" hidden><p class="hint">The three rows that slide across the top of your site. Drag any thumbnail to another row, or to a new place in its row. Changes go live when you press Save changes.</p><div id="admHeadSlides"></div><div id="admSlides"></div></section>
-<section id="tab-compare" hidden><p class="hint">The before and after slider that sits between your slides and Selected work. Choose the two images, then add the handwritten texts that pop up around it. Drag the handle in the preview to try the slider. Leave either image empty to hide the slider.</p><div id="admHeadCompare"></div><div id="admCompare"></div></section>
+<section id="tab-slides" hidden><p class="hint">The three rows that slide across the top of your site. Drag any thumbnail to another row, or to a new place in its row. Changes go live when you press Save changes.</p><div id="admHeadSlides"></div><div id="admSpeed"></div><div id="admSlides"></div></section>
+<section id="tab-compare" hidden><p class="hint">The before and after slider that sits between your slides and Selected work. Choose the two images, then add short labels that point to details. Drag a label to move it, and drag its dot onto the detail. Drag the handle in the preview to try the slider. Leave either image empty to hide the slider.</p><div id="admHeadCompare"></div><div id="admCompare"></div></section>
 <section id="tab-sel" hidden><p class="hint" id="selNote"></p>
 <div id="admHeadSel"></div>
 <div id="catBox"></div>
@@ -406,7 +407,7 @@ function norm(d) {
   var thumbs = (d.thumbs || []).map(function (t) { return {id: t.id, title: t.title || '', stat: t.stat || '', feat: !!t.feat, sm: !!t.sm}; });
   var lw = Array.isArray(s.work) ? cp(s.work) : (function () { var f = thumbs.filter(function (t) { return t.feat; }); if (!f.length) f = thumbs.slice(0, 10); return f.slice(0, 21).map(function (t) { return {id: t.id, title: t.title, stat: t.stat}; }); })();
   return {thumbs: thumbs,
-    site: {name: name, role: s.role || S0.role, stats: st, avatarId: s.avatarId || '', iconId: s.iconId || '', adminIconId: s.adminIconId || '', work: lw, cats: s.cats && Array.isArray(s.cats.list) ? Object.assign({on: true, all: 'All', other: 'Other', list: []}, cp(s.cats)) : cp(CATS0), rows: Array.isArray(s.rows) ? cp(s.rows) : null, tabTitle: s.tabTitle || '',
+    site: {name: name, role: s.role || S0.role, stats: st, slideSpeed: [0, 1, 2].map(function (i) { return +(s.slideSpeed || [])[i] || 100; }), avatarId: s.avatarId || '', iconId: s.iconId || '', adminIconId: s.adminIconId || '', work: lw, cats: s.cats && Array.isArray(s.cats.list) ? Object.assign({on: true, all: 'All', other: 'Other', list: []}, cp(s.cats)) : cp(CATS0), rows: Array.isArray(s.rows) ? cp(s.rows) : null, tabTitle: s.tabTitle || '',
       legal: s.legal ? Object.assign({on: true, link: true, t: '', upd: '', body: ''}, cp(s.legal)) : cp(LEGAL0), video: Object.assign({on: true, id: '', n: 0, name: '', t: ''}, cp(s.video || {})), music: Object.assign({on: true, auto: true, id: '', n: 0, name: '', url: '', vol: 35}, cp(s.music || {})), nav: s.nav ? {on: s.nav.on !== false, links: cp(s.nav.links || []), cta: Object.assign({l: '', u: ''}, s.nav.cta || {}), slots: Object.assign({on: false, t: ''}, s.nav.slots || {}), bg: s.nav.bg || '', name: s.nav.name || '', a: s.nav.a == null ? 55 : s.nav.a, b: s.nav.b == null ? 18 : s.nav.b} : cp(NAV0), logoId: s.logoId || '', logoOn: s.logoOn !== false, hatOn: s.hatOn !== false, snowOn: s.snowOn !== false, adminBg: Object.assign({c: '', a: 58, b: 20}, s.adminBg || {}), loaderId: s.loaderId || '', loaderOn: s.loaderOn !== false, loaderBg: s.loaderBg || '', loaderPanel: s.loaderPanel || '', hero: Object.assign({}, HERO0, s.hero || {}), services: s.services ? cp(s.services) : cp(SERVICES0), contact: Object.assign(cp(CONTACT0), s.contact || {}), testimonials: s.testimonials ? Object.assign({on: true, t: 'What Clients Say', items: []}, cp(s.testimonials)) : {on: true, t: 'What Clients Say', items: []}, about: Object.assign(about0(name), s.about || {}), how: (s.how && s.how.v === 2) ? Object.assign({on: true, tag: '', t: '', s: ''}, cp(s.how), {items: cp(s.how.items || []), v: 2}) : Object.assign(cp(HOW0), {on: s.how ? s.how.on !== false : true}), faq: s.faq ? Object.assign({on: true, tag: '', t: ''}, cp(s.faq), {items: cp(s.faq.items || [])}) : cp(FAQ0), fv: 2,
       compare: {beforeId: cm.beforeId || '', afterId: cm.afterId || '', color: cm.color || '#ffe14d', size: cm.size || 3, notes: Array.isArray(cm.notes) ? cp(cm.notes) : cp(NOTES0)},
       strips: strips,
@@ -583,7 +584,23 @@ function dmini(it) {
   m.appendChild(mk('span', 'num', '#' + (draft.indexOf(it) + 1))); m.title = 'Drag to another row or another position';
   dragMini(m, it.id); return m;
 }
+function renderSpeed() {
+  var L = $('admSpeed'), v = siteDraft.slideSpeed; L.innerHTML = '';
+  var box = mk('div', 'fset'); box.appendChild(mk('b', 0, 'Sliding speed'));
+  box.appendChild(mk('p', 'pwnote', '100% is the normal speed. Lower is slower, higher is faster. Press Save changes to publish.'));
+  ['Top row', 'Middle row', 'Bottom row'].forEach(function (name, i) {
+    var row = mk('label', 'crow2'), r = mk('input'), out = mk('span', 0, v[i] + '%'); row.style.cssText = 'align-items:center;margin-top:10px;gap:12px';
+    var n = mk('span', 0, name); n.style.minWidth = '96px'; out.style.minWidth = '48px';
+    r.type = 'range'; r.min = 25; r.max = 300; r.step = 5; r.value = v[i]; r.style.cssText = 'flex:1;max-width:360px;accent-color:var(--glow)';
+    r.oninput = function () { v[i] = +r.value; out.textContent = v[i] + '%'; chg(); };
+    row.append(n, r, out); box.appendChild(row);
+  });
+  var rs = mk('button', 'ghost', 'Reset to normal speed'); rs.type = 'button'; rs.style.marginTop = '12px';
+  rs.onclick = function () { siteDraft.slideSpeed = [100, 100, 100]; chg(); renderSpeed(); };
+  box.appendChild(rs); L.appendChild(box);
+}
 function renderSlides() {
+  renderSpeed();
   rowsSync(); var L = $('admSlides'); L.innerHTML = '';
   if (!draft.length) { L.appendChild(mk('p', 'hint', 'No thumbnails yet. Add some in Thumbnail library, then arrange them in rows here.')); return; }
   var byId = {}; draft.forEach(function (t) { byId[t.id] = t; });
@@ -701,17 +718,53 @@ function note() {
   var c = hexRgb(siteDraft.theme.bg) || [2, 7, 13], lum = (c[0] * .299 + c[1] * .587 + c[2] * .114) / 255;
   n.textContent = lum > .45 ? 'This background is quite light. Your text is white, so it may be hard to read. A darker background works best.' : '';
 }
+var STYLES = [['Original', '#fb2f01', '#02070d', 'Poppins', 'Inter'], ['Pure Black', '#fb2f01', '#000000', 'Poppins', 'Inter'], ['Gold Studio', '#fbbf24', '#111114', 'Montserrat', 'Inter'], ['Ocean', '#38bdf8', '#050b1f', 'Space Grotesk', 'Inter'], ['Violet Night', '#8b5cf6', '#12060f', 'Outfit', 'DM Sans'], ['Lime Edge', '#a3e635', '#04100a', 'Manrope', 'Manrope']];
+var PAIRS = [['Classic', 'Poppins', 'Inter'], ['Modern', 'Space Grotesk', 'Inter'], ['Clean', 'Manrope', 'Manrope'], ['Friendly', 'Outfit', 'DM Sans'], ['Bold', 'Montserrat', 'Inter'], ['Elegant', 'Playfair Display', 'Inter']];
+function themeChanged() { applyTheme(siteDraft.theme); chg(); renderColors(); renderText(); renderTcol(); }
 function renderColors() {
-  var L = $('admColors'); L.innerHTML = '';
-  var pv = mk('div', 'cprev'); pv.append(mk('div', 'cname', siteDraft.name || 'Your name'), mk('div', 'cstat', '50M+'));
-  L.append(pv, colorRow('Accent color (your name, stat bars, glow and highlights)', 'accent', PA), colorRow('Background color', 'bg', PB));
-  var gl = mk('label', 'chk'), gi = mk('input'); gi.type = 'checkbox'; gi.checked = siteDraft.theme.grid !== 'off';
-  gi.onchange = function () { siteDraft.theme.grid = gi.checked ? 'on' : 'off'; applyTheme(siteDraft.theme); chg(); };
-  gl.append(gi, mk('span', 0, 'Show the soft grid and glow in the background')); L.appendChild(gl);
+  var L = $('admColors'), T = siteDraft.theme; L.innerHTML = '';
+  /* live preview */
+  var pv = mk('div'); pv.style.cssText = 'background:var(--bg);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:22px;margin-bottom:18px';
+  var ph = mk('div', 0, 'YouTube Thumbnails That '), hi = mk('span', 0, 'Get Clicked.'), pp = mk('div', 0, 'This is how your headline, text and button will look.'), pb = mk('span', 0, 'Let’s Work Together');
+  ph.style.cssText = 'font:600 26px/1.25 var(--f-head);color:#fff'; hi.style.color = 'var(--glow)'; ph.appendChild(hi);
+  pp.style.cssText = 'font:400 14px/1.6 var(--f-body);color:rgba(255,255,255,.72);margin:8px 0 14px';
+  pb.style.cssText = 'display:inline-block;background:var(--glow);color:#0a0a0a;font:600 13px var(--f-body);padding:11px 20px;border-radius:999px';
+  pv.append(ph, pp, pb); L.appendChild(pv);
+  /* one-click styles */
+  L.appendChild(mk('b', 0, '1. Ready-made styles (one click)'));
+  var g = mk('div'); g.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:10px 0 20px';
+  STYLES.forEach(function (x) {
+    var on = T.accent.toLowerCase() === x[1] && T.bg.toLowerCase() === x[2] && T.fonts.head === x[3] && T.fonts.body === x[4];
+    var bt = mk('button'), d = mk('span'), n = mk('span', 0, x[0]); bt.type = 'button'; bt.setAttribute('aria-pressed', on);
+    loadFont(x[3]);
+    bt.style.cssText = 'display:flex;align-items:center;gap:10px;padding:14px 12px;border-radius:12px;cursor:pointer;color:#fff;font:600 14px \'' + x[3] + '\',sans-serif;background:' + x[2] + ';border:2px solid ' + (on ? x[1] : 'rgba(255,255,255,.14)');
+    d.style.cssText = 'flex:none;width:18px;height:18px;border-radius:50%;background:' + x[1];
+    bt.append(d, n); bt.onclick = function () { T.accent = x[1]; T.bg = x[2]; T.fonts.head = x[3]; T.fonts.body = x[4]; themeChanged(); };
+    g.appendChild(bt);
+  });
+  L.appendChild(g);
+  /* own choices */
+  L.appendChild(mk('b', 0, '2. Or choose your own'));
+  L.append(colorRow('Main color (buttons and highlights)', 'accent', PA), colorRow('Background color', 'bg', PB));
+  var fs = mk('div', 'fset'), sel = mk('select'); fs.appendChild(mk('b', 0, 'Font style'));
+  var match = PAIRS.filter(function (p) { return p[1] === T.fonts.head && p[2] === T.fonts.body; })[0];
+  if (!match) { var c = mk('option', 0, 'Custom (' + T.fonts.head + ' + ' + T.fonts.body + ')'); c.value = ''; sel.appendChild(c); }
+  PAIRS.forEach(function (p) { var o = mk('option', 0, p[0] + '  (' + (p[1] === p[2] ? p[1] : p[1] + ' + ' + p[2]) + ')'); o.value = p[0]; sel.appendChild(o); });
+  sel.value = match ? match[0] : ''; sel.setAttribute('aria-label', 'Font style'); sel.style.width = '100%';
+  sel.onchange = function () { var p = PAIRS.filter(function (q) { return q[0] === sel.value; })[0]; if (!p) return; T.fonts.head = p[1]; T.fonts.body = p[2]; themeChanged(); };
+  sel.style.cssText = 'display:block;width:100%;margin-top:10px;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:#0b0b0c;color:#fff;font-size:15px'; fs.appendChild(sel); L.appendChild(fs);
   L.appendChild(mk('p', 'err', '')).id = 'cnote';
-  var rs = mk('button', 'ghost', 'Reset to original colors'); rs.type = 'button';
-  rs.onclick = function () { siteDraft.theme = Object.assign(cp(TH0), {fonts: siteDraft.theme.fonts, colors: siteDraft.theme.colors}); applyTheme(siteDraft.theme); chg(); renderColors(); };
-  L.appendChild(rs); note();
+  var custom = Object.keys(T.colors || {}).length;
+  if (custom) {
+    var w = mk('p', 'pwnote', custom + ' single heading or text color' + (custom > 1 ? 's are' : ' is') + ' set by hand and will not follow the style. '), cl = mk('button', 'ghost', 'Clear them'); cl.type = 'button';
+    cl.onclick = function () { T.colors = {}; themeChanged(); }; w.appendChild(cl); L.appendChild(w);
+  }
+  var gl = mk('label', 'chk'), gi = mk('input'); gi.type = 'checkbox'; gi.checked = T.grid !== 'off';
+  gi.onchange = function () { T.grid = gi.checked ? 'on' : 'off'; applyTheme(T); chg(); };
+  gl.append(gi, mk('span', 0, 'Show the soft grid and glow in the background')); L.appendChild(gl);
+  var rs = mk('button', 'ghost', 'Reset to original colors and fonts'); rs.type = 'button';
+  rs.onclick = function () { siteDraft.theme = Object.assign(cp(TH0), {colors: {}}); themeChanged(); };
+  L.appendChild(rs); L.appendChild(mk('p', 'pwnote', 'Press Save changes to publish.')); note();
 }
 
 /* ---------- Site details ---------- */
@@ -823,19 +876,27 @@ function makeCompare(box, before, after) {
   set(50);
 }
 var NOTES0 = [{t: 'High Curiosity', x: 19, y: 9, a: 'se'}, {t: 'Strong Contrast', x: 80, y: 7, a: 'sw'}, {t: 'Trust Factor', x: 17, y: 76, a: 'ne'}, {t: 'Clear Value', x: 41, y: 93, a: 'ne'}, {t: 'Bold Text', x: 82, y: 90, a: 'nw'}];
-var DIRV = {n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1]}, TILT = [-6, 4, -4, 5, -5, 3, -3, 6];
+var DIRV = {n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1]};
 function svgEl(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+/* where a label and its dot go. Texts saved before callouts existed keep what they pointed at, and the label moves to the clear space above or below the image. */
+function spot(n) {
+  var d = DIRV[n.a], has = n.tx != null && n.ty != null;
+  function c(v) { return Math.round(Math.min(100, Math.max(0, v)) * 10) / 10; }
+  if (has) return {x: n.x, y: n.y, tx: n.tx, ty: n.ty};
+  if (!d) return {x: n.x, y: n.y, tx: n.x, ty: n.y};
+  return {x: n.x, y: n.y < 50 ? 6 : 94, tx: c(n.x + d[0] * 14), ty: c(Math.min(82, Math.max(18, n.y + d[1] * 14)))};
+}
 function noteEl(n, i) {
-  var el = mk('div', 'an'); el.style.setProperty('--x', n.x + '%'); el.style.setProperty('--y', n.y + '%'); el.style.setProperty('--r', TILT[i % 8] + 'deg'); el.style.setProperty('--i', i);
-  el.appendChild(mk('span', 0, n.t));
-  var u = svgEl('svg', {'class': 'ul', viewBox: '0 0 100 10', preserveAspectRatio: 'none'}); u.appendChild(svgEl('path', {d: 'M2 6 C 18 2, 34 9, 52 4 S 86 6, 98 3', pathLength: '1'})); el.appendChild(u);
-  var d = DIRV[n.a];
-  if (d) {
-    var a = svgEl('svg', {'class': 'ar', viewBox: '0 0 50 50'});
-    a.style.setProperty('--dx', d[0]); a.style.setProperty('--dy', d[1]); a.style.setProperty('--rot', (Math.atan2(d[1], d[0]) * 180 / Math.PI - 45) + 'deg');
-    a.append(svgEl('path', {d: 'M6 8 C 2 28, 24 24, 40 40', pathLength: '1'}), svgEl('path', {d: 'M37.7 27.2 L40 40 L27.2 37.7', pathLength: '1', 'class': 'hd2'}));
-    el.appendChild(a);
-  }
+  var el = mk('div', 'an'); el.style.setProperty('--i', i);
+  var svg = svgEl('svg', {}), ln = svgEl('line', {}), dot = mk('span', 'an-d'), lab = mk('span', 'an-l', n.t);
+  svg.appendChild(ln); if (DIRV[n.a]) el.append(svg, dot); el.appendChild(lab);
+  el.place = function () {
+    var p = spot(n);
+    ['x', 'y', 'tx', 'ty'].forEach(function (k) { el.style.setProperty('--' + k, p[k] + '%'); });
+    el.style.setProperty('--xn', p.x); /* labels near an edge grow inwards, so they are never cut off */
+    ln.setAttribute('x1', p.x + '%'); ln.setAttribute('y1', p.y + '%'); ln.setAttribute('x2', p.tx + '%'); ln.setAttribute('y2', p.ty + '%');
+  };
+  el.place(); el.label = lab; el.dot = dot;
   return el;
 }
 function makeStage(stage, cfg, urls, opt) {
@@ -850,13 +911,17 @@ function makeStage(stage, cfg, urls, opt) {
   stage.fit(); if (stage._ro) stage._ro.disconnect();
   if (window.ResizeObserver) { stage._ro = new ResizeObserver(stage.fit); stage._ro.observe(stage); } else addEventListener('resize', stage.fit);
   function dragify(el, n) {
-    el.addEventListener('pointerdown', function (e) { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.dataset.d = 1; });
-    el.addEventListener('pointermove', function (e) {
-      if (!el.dataset.d) return; var r = stage.getBoundingClientRect(); if (!r.width) return;
-      n.x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10; n.y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
-      el.style.setProperty('--x', n.x + '%'); el.style.setProperty('--y', n.y + '%');
+    [[el.label, 'x', 'y'], [el.dot, 'tx', 'ty']].forEach(function (h) {
+      var knob = h[0];
+      knob.addEventListener('pointerdown', function (e) { e.preventDefault(); try { knob.setPointerCapture(e.pointerId); } catch (x) {} knob.dataset.d = 1; });
+      knob.addEventListener('pointermove', function (e) {
+        if (!knob.dataset.d) return; var r = stage.getBoundingClientRect(); if (!r.width) return;
+        var p = spot(n); n.x = p.x; n.y = p.y; if (DIRV[n.a]) { n.tx = p.tx; n.ty = p.ty; }
+        n[h[1]] = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10; n[h[2]] = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
+        el.place();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (ev) { knob.addEventListener(ev, function () { if (knob.dataset.d) { delete knob.dataset.d; if (opt.onChange) opt.onChange(); } }); });
     });
-    ['pointerup', 'pointercancel'].forEach(function (ev) { el.addEventListener(ev, function () { if (el.dataset.d) { delete el.dataset.d; if (opt.onChange) opt.onChange(); } }); });
   }
   stage.drawNotes = function () { layer.innerHTML = ''; (cfg.notes || []).forEach(function (n, i) { var el = noteEl(n, i); if (opt.edit) dragify(el, n); layer.appendChild(el); }); };
   stage.reveal = function (on) { clearTimeout(tm); if (on) tm = setTimeout(function () { layer.classList.add('on'); }, 1300); else layer.classList.remove('on'); };
@@ -868,22 +933,22 @@ function renderCompare() {
   var stage = mk('div', 'cmpstage');
   function draw() { makeStage(stage, c, {before: c.beforeId ? '/api/img/' + c.beforeId : '', after: c.afterId ? '/api/img/' + c.afterId : ''}, {edit: true, onChange: chg}); }
   L.appendChild(stage); draw();
-  L.appendChild(mk('p', 'hint', 'Drag a text with your mouse to place it. On your live site the texts appear one by one a moment after visitors see the thumbnail.'));
+  L.appendChild(mk('p', 'hint', 'Drag a label to move it. Drag its round dot onto the detail it describes. Then press Save changes.'));
   var nl = mk('div', 'nlist');
   function rows() {
     nl.innerHTML = '';
     c.notes.forEach(function (n, i) {
       var r = mk('div', 'nrow'), ti = mk('input'), sel = mk('select'), del = mk('button', 'ghost', 'Delete'); del.type = 'button';
       ti.value = n.t; ti.placeholder = 'Text'; ti.maxLength = 40; ti.oninput = function () { n.t = ti.value; stage.drawNotes(); chg(); };
-      [['', 'No arrow'], ['n', 'Arrow \u2191 up'], ['ne', 'Arrow \u2197 up-right'], ['e', 'Arrow \u2192 right'], ['se', 'Arrow \u2198 down-right'], ['s', 'Arrow \u2193 down'], ['sw', 'Arrow \u2199 down-left'], ['w', 'Arrow \u2190 left'], ['nw', 'Arrow \u2196 up-left']].forEach(function (o) { var op = mk('option', 0, o[1]); op.value = o[0]; sel.appendChild(op); });
-      sel.value = n.a || ''; sel.onchange = function () { n.a = sel.value; stage.drawNotes(); chg(); };
+      [['on', 'With pointer line'], ['', 'Label only']].forEach(function (o) { var op = mk('option', 0, o[1]); op.value = o[0]; sel.appendChild(op); });
+      sel.value = n.a ? 'on' : ''; sel.onchange = function () { n.a = sel.value ? (n.a || 'n') : ''; if (n.a && n.tx == null) { n.tx = n.x; n.ty = 50; } stage.drawNotes(); chg(); };
       del.onclick = function () { c.notes.splice(i, 1); rows(); stage.drawNotes(); chg(); };
       r.append(ti, sel, del); nl.appendChild(r);
     });
   }
   rows(); L.appendChild(nl);
   var bar = mk('div', 'nbar'), add = mk('button', 'ghost', 'Add text'); add.type = 'button';
-  add.onclick = function () { if (c.notes.length >= 8) { flash('You can add up to 8 texts.'); return; } c.notes.push({t: 'New text', x: 50, y: 50, a: ''}); rows(); stage.drawNotes(); chg(); };
+  add.onclick = function () { if (c.notes.length >= 8) { flash('You can add up to 8 texts.'); return; } c.notes.push({t: 'New text', x: 50, y: 94, tx: 50, ty: 60, a: 'n'}); rows(); stage.drawNotes(); chg(); };
   var cl = mk('label', 0, 'Color '), ci = mk('input'); ci.type = 'color'; ci.value = c.color; ci.oninput = function () { c.color = ci.value; stage.style.setProperty('--nc', c.color); chg(); }; cl.appendChild(ci);
   var sl = mk('label', 0, 'Size '), si = mk('input'); si.type = 'range'; si.min = 1.5; si.max = 5; si.step = .1; si.value = c.size; si.oninput = function () { c.size = +si.value; stage.fit(); chg(); }; sl.appendChild(si);
   var rs = mk('button', 'ghost', 'Reset to the example texts'); rs.type = 'button'; rs.onclick = function () { c.notes = cp(NOTES0); rows(); stage.drawNotes(); chg(); };
@@ -940,10 +1005,10 @@ function renderText() {
   var L = $('admText'); L.innerHTML = '';
   var t0 = mk('div', 'fset'), g0 = mk('div', 'fgrid'); t0.appendChild(mk('b', 0, 'Name and browser tab'));
   g0.append(fld('Your name (browser tab, footer and About heading)', siteDraft, 'name', 'Shehroz Khan'), fld('Title shown in the browser tab', siteDraft, 'tabTitle', siteDraft.name + ' | Thumbnail designs'));
-  t0.appendChild(g0); L.appendChild(t0);
+  t0.appendChild(g0); $('admName').innerHTML = ''; $('admName').appendChild(t0);
   var ff = mk('div', 'fset'), g = mk('div', 'fgrid'); ff.appendChild(mk('b', 0, 'Fonts'));
   function fw(lb, key) { var w = mk('label', 'fld'); w.append(mk('span', 0, lb), fontSel(key)); return w; }
-  g.append(fw('Main font (all text and numbers)', 'body'), fw('Title font (top headline and big headings)', 'head'), fw('Handwritten font (notes and slider texts)', 'hand')); ff.appendChild(g);
+  g.append(fw('Main font (all text and numbers)', 'body'), fw('Title font (top headline and big headings)', 'head'), fw('Handwritten font (small side notes)', 'hand')); ff.appendChild(g);
   var pv = mk('div', 'fontprev'); pv.append(mk('div', 'fp1', siteDraft.name || 'Your name'), mk('div', 'fp2', '50M+ Clicks generated'), mk('div', 'fp3', 'every single time :)')); ff.appendChild(pv);
   var rs = mk('button', 'ghost', 'Reset fonts'); rs.type = 'button'; rs.onclick = function () { siteDraft.theme.fonts = cp(TH0.fonts); applyTheme(siteDraft.theme); chg(); renderText(); }; ff.appendChild(rs);
   ff.appendChild(mk('p', 'pwnote', 'Fonts load from Google Fonts. After you save, your site loads the fonts you picked.')); L.appendChild(ff);
@@ -1110,10 +1175,10 @@ var TCOL = [
   ['Top of the page (Hero)', [['heroTag', 'Small line above the headline', 'accent'], ['heroT', 'Big headline', '#ffffff'], ['heroS', 'Paragraph under the headline', '#d1d1d1'], ['statN', 'Stat numbers', '#ffffff'], ['statL', 'Stat labels', '#a6a6a6']]],
   ['Selected work', [['workT', 'Heading', '#ffffff'], ['workS', 'Subtitle', '#999999']]],
   ['About me', [['aboutT', 'Heading', 'accent'], ['aboutB', 'About text', '#9e9e9e'], ['aboutBtn', 'Button text (Let’s talk)', '#b3b3b3']]],
-  ['How to Get Started', [['howTag', 'Small line above the heading', 'accent'], ['howT', 'Heading', '#ffffff'], ['howS', 'Paragraph under the heading', '#8c8c8c'], ['stepIcon', 'Step pill color', 'accent'], ['stepT', 'Step pill text', '#ffffff'], ['stepD', 'Step text', '#b8b8b8'], ['stepBgOff', 'Card color', '#0d0d0f']]],
+  ['Process', [['howTag', 'Small line above the heading', 'accent'], ['howT', 'Heading', '#ffffff'], ['howS', 'Paragraph under the heading', '#adadad'], ['stepIcon', 'Step number color', 'accent'], ['stepT', 'Step name', '#ffffff'], ['stepD', 'Step text', '#b8b8b8'], ['stepBgOff', 'Card color', '#0d0d0f']]],
   ['Other section headings (above slides, slider and strips)', [['secT', 'Heading', '#ffffff'], ['secS', 'Subtitle', '#999999']]],
   ['FAQ', [['faqTag', 'Small line above the heading', 'accent'], ['faqT', 'Heading', '#ffffff'], ['faqQ', 'Questions', '#e0e0e0'], ['faqA', 'Answers', '#949494']]],
-  ['Footer', [['footT', 'Title', '#ffffff'], ['footS', 'Line under the title', '#a6a6a6'], ['footSt', 'Status line (green dot)', '#d1d1d1'], ['footEm', 'Email', '#808080'], ['footC', 'Copyright line', '#737373']]]
+  ['Footer', [['footC', 'Copyright line', '#737373']]]
 ];
 function renderTcol() {
   var L = $('admTcol'), C = siteDraft.theme.colors; L.innerHTML = '';

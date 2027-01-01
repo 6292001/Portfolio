@@ -151,18 +151,19 @@ canvas.xmas-snow{visibility:hidden}html.snow-on canvas.xmas-snow{visibility:visi
 .compare .cmp{box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .cmpstage{position:relative;padding:8% 9%;font-size:var(--fs,18px);--nc:#ffe14d}
 .notes{position:absolute;inset:0;pointer-events:none;z-index:3}
-.an{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%) rotate(var(--r));font:400 1em/1.1 var(--f-hand);color:#fff;white-space:nowrap;text-shadow:0 2px 12px rgba(0,0,0,.75);opacity:0}
-.an .ul{position:absolute;left:-3%;bottom:-.3em;width:106%;height:.45em;overflow:visible}
-.an .ar{position:absolute;width:2.5em;height:2.5em;left:calc(50% + var(--dx) * (50% + 1.4em));top:calc(50% + var(--dy) * (50% + .95em));margin:-1.25em 0 0 -1.25em;transform:rotate(var(--rot));overflow:visible}
-.an path{fill:none;stroke:var(--nc);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
-.an .ul path{stroke-width:3}
-.notes.on .an{animation:anin .55s cubic-bezier(.2,.8,.2,1) calc(var(--i) * .3s) both}
-.notes.on .an .ul path{animation:draw .6s ease calc(var(--i) * .3s + .35s) both}
-.notes.on .an .ar path{animation:draw .55s ease calc(var(--i) * .3s + .6s) both}
-.notes.edit .an{opacity:1;pointer-events:auto;cursor:grab;outline:1px dashed rgba(255,255,255,.4);outline-offset:6px;touch-action:none;user-select:none}
-.notes.edit .an:active{cursor:grabbing}
-.notes.edit .an path{stroke-dashoffset:0}
-@keyframes anin{from{opacity:0;transform:translate(-50%,-20%) rotate(var(--r)) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) rotate(var(--r))}}
+/* callouts: a small label, a thin leader line and a dot on the detail it describes */
+.an{position:absolute;inset:0;opacity:0}
+.an svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.an line{stroke:var(--nc);stroke-width:1.5;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.an-l{position:absolute;left:var(--x);top:var(--y);transform:translate(calc(var(--xn) * -1%),-50%);padding:.6em 1em;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:#121214;color:#fff;font:600 max(10px,calc(var(--fs,27px) * .5))/1.2 var(--f-body,Inter,sans-serif);letter-spacing:.01em;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.an-d{position:absolute;left:var(--tx);top:var(--ty);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--nc);border:2px solid #fff;box-shadow:0 0 0 4px rgba(0,0,0,.35)}
+.notes.on .an{animation:anin .45s ease calc(var(--i) * .12s) both}
+.notes.edit .an{opacity:1}
+.notes.edit .an-l,.notes.edit .an-d{pointer-events:auto;cursor:grab;touch-action:none;user-select:none}
+.notes.edit .an-l{outline:1px dashed rgba(255,255,255,.5);outline-offset:4px}
+.notes.edit .an-d{width:16px;height:16px;margin:-8px 0 0 -8px}
+@media (max-width:600px){.an-l{padding:.45em .55em;letter-spacing:0}.an-d{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-width:1px}.an line{stroke-width:1}}
+@keyframes anin{from{opacity:0}to{opacity:1}}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .compare img,.cmp img,img{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .card img,.gcard img{pointer-events:none}
@@ -206,7 +207,7 @@ a,button,.cmp{touch-action:manipulation}
 @media (max-width:640px){.hero{gap:14px;padding-top:calc(env(safe-area-inset-top,0px) + 12vh)}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.cap{padding:22px 9px 8px}.cap b{font-size:12px}.cap i{font-size:11px}.compare{padding-top:6vh}.sechd{padding-top:6vh}}
 @media (min-width:1600px){.wall{max-width:2400px;margin:0 auto}}
 @media (prefers-reduced-motion:reduce){.bgrid,.bglow{animation:none}}
-@media (prefers-reduced-motion:reduce){.notes .an{opacity:1!important;animation:none!important}.notes .an path{stroke-dashoffset:0!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.notes .an{opacity:1!important;animation:none!important}}
 .cmp{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;--p:50%}
 .cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
 .cmp .bf{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
@@ -221,7 +222,6 @@ a,button,.cmp{touch-action:manipulation}
 /* returning visitors: no entrance animations */
 html.seen .rv,html.seen .rv.in{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
 html.seen .notes .an{opacity:1!important;animation:none!important}
-html.seen .notes .an path{stroke-dashoffset:0!important;animation:none!important}
 html.seen .nav,html.seen .slots span,html.seen .logo,html.seen .mus{animation:none!important}
 html.seen .hero *{animation:none!important}
 /* music button (bottom-left) */
@@ -475,6 +475,8 @@ html.has-slots .hero{padding-top:28px}
 .nav-cta:focus-visible{outline:2px solid #fff}
 .vid video{box-shadow:0 24px 60px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){.btn,.svc{transition:none}.btn:hover{transform:none}}
+.how .sh h2{color:var(--c-howT,var(--c-secT,#fff))}.how .sh .eyebrow{color:var(--c-howTag,var(--glow))}.how .sh>p:last-child:not(.eyebrow){color:var(--c-howS,rgba(255,255,255,.68))}
+.faq .sh h2{color:var(--c-faqT,var(--c-secT,#fff))}.faq .sh .eyebrow{color:var(--c-faqTag,var(--glow))}
 </style>
 </head>
 <body>
@@ -640,7 +642,8 @@ for (var r = 0; r < 3; r++) {
   var reps = Math.max(1, Math.ceil(innerWidth * 1.2 / (g.length * cw)));
   for (var d = 0; d < 2; d++) for (var p = 0; p < reps; p++) g.forEach(function (ix) { track.appendChild(tile(ix, 'card')); });
   cover = Math.min(cover, reps * g.length * cw);
-  track.style.animationDuration = Math.round(reps * g.length * cw / speeds[r]) + 's';
+  var sp = Math.min(300, Math.max(25, +(S1.slideSpeed || [])[r] || 100)) / 100; /* set in admin > Sliding rows */
+  track.style.animationDuration = (reps * g.length * cw / (speeds[r] * sp)).toFixed(1) + 's';
   row.appendChild(track); wall.appendChild(row);
 }
 /* hovering a row slows it down smoothly instead of stopping it */
@@ -738,19 +741,27 @@ function makeCompare(box, before, after) {
 var cmpd = S1.compare || {};
 $('compare').style.display = '';
 var NOTES0 = [{t: 'High Curiosity', x: 19, y: 9, a: 'se'}, {t: 'Strong Contrast', x: 80, y: 7, a: 'sw'}, {t: 'Trust Factor', x: 17, y: 76, a: 'ne'}, {t: 'Clear Value', x: 41, y: 93, a: 'ne'}, {t: 'Bold Text', x: 82, y: 90, a: 'nw'}];
-var DIRV = {n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1]}, TILT = [-6, 4, -4, 5, -5, 3, -3, 6];
+var DIRV = {n: [0, -1], ne: [1, -1], e: [1, 0], se: [1, 1], s: [0, 1], sw: [-1, 1], w: [-1, 0], nw: [-1, -1]};
 function svgEl(tag, attrs) { var e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (var k in attrs) e.setAttribute(k, attrs[k]); return e; }
+/* where a label and its dot go. Texts saved before callouts existed keep what they pointed at, and the label moves to the clear space above or below the image. */
+function spot(n) {
+  var d = DIRV[n.a], has = n.tx != null && n.ty != null;
+  function c(v) { return Math.round(Math.min(100, Math.max(0, v)) * 10) / 10; }
+  if (has) return {x: n.x, y: n.y, tx: n.tx, ty: n.ty};
+  if (!d) return {x: n.x, y: n.y, tx: n.x, ty: n.y};
+  return {x: n.x, y: n.y < 50 ? 6 : 94, tx: c(n.x + d[0] * 14), ty: c(Math.min(82, Math.max(18, n.y + d[1] * 14)))};
+}
 function noteEl(n, i) {
-  var el = mk('div', 'an'); el.style.setProperty('--x', n.x + '%'); el.style.setProperty('--y', n.y + '%'); el.style.setProperty('--r', TILT[i % 8] + 'deg'); el.style.setProperty('--i', i);
-  el.appendChild(mk('span', 0, n.t));
-  var u = svgEl('svg', {'class': 'ul', viewBox: '0 0 100 10', preserveAspectRatio: 'none'}); u.appendChild(svgEl('path', {d: 'M2 6 C 18 2, 34 9, 52 4 S 86 6, 98 3', pathLength: '1'})); el.appendChild(u);
-  var d = DIRV[n.a];
-  if (d) {
-    var a = svgEl('svg', {'class': 'ar', viewBox: '0 0 50 50'});
-    a.style.setProperty('--dx', d[0]); a.style.setProperty('--dy', d[1]); a.style.setProperty('--rot', (Math.atan2(d[1], d[0]) * 180 / Math.PI - 45) + 'deg');
-    a.append(svgEl('path', {d: 'M6 8 C 2 28, 24 24, 40 40', pathLength: '1'}), svgEl('path', {d: 'M37.7 27.2 L40 40 L27.2 37.7', pathLength: '1', 'class': 'hd2'}));
-    el.appendChild(a);
-  }
+  var el = mk('div', 'an'); el.style.setProperty('--i', i);
+  var svg = svgEl('svg', {}), ln = svgEl('line', {}), dot = mk('span', 'an-d'), lab = mk('span', 'an-l', n.t);
+  svg.appendChild(ln); if (DIRV[n.a]) el.append(svg, dot); el.appendChild(lab);
+  el.place = function () {
+    var p = spot(n);
+    ['x', 'y', 'tx', 'ty'].forEach(function (k) { el.style.setProperty('--' + k, p[k] + '%'); });
+    el.style.setProperty('--xn', p.x); /* labels near an edge grow inwards, so they are never cut off */
+    ln.setAttribute('x1', p.x + '%'); ln.setAttribute('y1', p.y + '%'); ln.setAttribute('x2', p.tx + '%'); ln.setAttribute('y2', p.ty + '%');
+  };
+  el.place(); el.label = lab; el.dot = dot;
   return el;
 }
 function makeStage(stage, cfg, urls, opt) {
@@ -765,13 +776,17 @@ function makeStage(stage, cfg, urls, opt) {
   stage.fit(); if (stage._ro) stage._ro.disconnect();
   if (window.ResizeObserver) { stage._ro = new ResizeObserver(stage.fit); stage._ro.observe(stage); } else addEventListener('resize', stage.fit);
   function dragify(el, n) {
-    el.addEventListener('pointerdown', function (e) { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (x) {} el.dataset.d = 1; });
-    el.addEventListener('pointermove', function (e) {
-      if (!el.dataset.d) return; var r = stage.getBoundingClientRect(); if (!r.width) return;
-      n.x = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10; n.y = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
-      el.style.setProperty('--x', n.x + '%'); el.style.setProperty('--y', n.y + '%');
+    [[el.label, 'x', 'y'], [el.dot, 'tx', 'ty']].forEach(function (h) {
+      var knob = h[0];
+      knob.addEventListener('pointerdown', function (e) { e.preventDefault(); try { knob.setPointerCapture(e.pointerId); } catch (x) {} knob.dataset.d = 1; });
+      knob.addEventListener('pointermove', function (e) {
+        if (!knob.dataset.d) return; var r = stage.getBoundingClientRect(); if (!r.width) return;
+        var p = spot(n); n.x = p.x; n.y = p.y; if (DIRV[n.a]) { n.tx = p.tx; n.ty = p.ty; }
+        n[h[1]] = Math.round(Math.min(100, Math.max(0, (e.clientX - r.left) / r.width * 100)) * 10) / 10; n[h[2]] = Math.round(Math.min(100, Math.max(0, (e.clientY - r.top) / r.height * 100)) * 10) / 10;
+        el.place();
+      });
+      ['pointerup', 'pointercancel'].forEach(function (ev) { knob.addEventListener(ev, function () { if (knob.dataset.d) { delete knob.dataset.d; if (opt.onChange) opt.onChange(); } }); });
     });
-    ['pointerup', 'pointercancel'].forEach(function (ev) { el.addEventListener(ev, function () { if (el.dataset.d) { delete el.dataset.d; if (opt.onChange) opt.onChange(); } }); });
   }
   stage.drawNotes = function () { layer.innerHTML = ''; (cfg.notes || []).forEach(function (n, i) { var el = noteEl(n, i); if (opt.edit) dragify(el, n); layer.appendChild(el); }); };
   stage.reveal = function (on) { clearTimeout(tm); if (on) tm = setTimeout(function () { layer.classList.add('on'); }, 1300); else layer.classList.remove('on'); };
