@@ -496,7 +496,15 @@ html.has-slots .hero{padding-top:28px}
 /* ---------- light and dark switch ---------- */
 .mode-btn{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
 .mode-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.mode-btn .sun,html[data-mode=light] .mode-btn .moon{display:none}html[data-mode=light] .mode-btn .sun{display:block}
+/* switching mode: the new colours spread out in a circle from the button, and the icon turns */
+html.mode-vt::view-transition-old(root),html.mode-vt::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.mode-vt *,html.mode-vt *::before,html.mode-vt *::after{transition:none!important}
+.mode-btn svg,html[data-mode] .mode-btn svg{display:block;grid-area:1/1;transition:transform .6s cubic-bezier(.34,1.4,.64,1),opacity .3s}
+.mode-btn .sun{opacity:0;transform:rotate(-120deg) scale(.3)}
+html[data-mode=light] .mode-btn .sun{opacity:1;transform:none}
+html[data-mode=light] .mode-btn .moon{opacity:0;transform:rotate(120deg) scale(.3)}
+html.mode-vt .mode-btn svg.sun,html.mode-vt .mode-btn svg.moon{transition:transform .6s cubic-bezier(.34,1.4,.64,1),opacity .3s!important}
+@media (prefers-reduced-motion:reduce){.mode-btn svg.sun,.mode-btn svg.moon{transition:none}}
 html[data-sw=off] .mode-btn{display:none}
 .mode-btn.float{position:fixed;top:14px;right:14px;z-index:8;background:#1b1b1b}
 .nav.compact .mode-btn{width:38px;height:38px}
@@ -1188,13 +1196,25 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
 function modeButton() {
   var b = mk('button', 'mode-btn'); b.type = 'button';
   b.innerHTML = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
-  var root = document.documentElement;
+  var root = document.documentElement, turn = 0;
   function label() { var t = root.getAttribute('data-mode') === 'light' ? 'Switch to dark mode' : 'Switch to light mode'; b.setAttribute('aria-label', t); b.title = t; }
   b.onclick = function () {
     var light = root.getAttribute('data-mode') !== 'light';
-    if (light) root.setAttribute('data-mode', 'light'); else root.removeAttribute('data-mode');
-    try { localStorage.setItem('pf-mode', light ? 'light' : 'dark'); } catch (e) {}
-    applyTheme(SITE.theme); label();
+    function swap() {
+      if (light) root.setAttribute('data-mode', 'light'); else root.removeAttribute('data-mode');
+      try { localStorage.setItem('pf-mode', light ? 'light' : 'dark'); } catch (e) {}
+      applyTheme(SITE.theme); label();
+    }
+    /* older browsers and "reduce motion" switch straight away */
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion:reduce)').matches) { swap(); return; }
+    var q = b.getBoundingClientRect(), px = q.left + q.width / 2, py = q.top + q.height / 2;
+    var far = Math.hypot(Math.max(px, innerWidth - px), Math.max(py, innerHeight - py));
+    root.classList.add('mode-vt');
+    var vt = document.startViewTransition(swap), mine = turn = (turn || 0) + 1;
+    vt.ready.then(function () {
+      root.animate({clipPath: ['circle(0px at ' + px + 'px ' + py + 'px)', 'circle(' + far + 'px at ' + px + 'px ' + py + 'px)']}, {duration: 700, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)'});
+    }).catch(function () {});
+    vt.finished.finally(function () { if (mine === turn) root.classList.remove('mode-vt'); });
   };
   label(); return b;
 }
