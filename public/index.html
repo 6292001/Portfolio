@@ -40,15 +40,31 @@ function loadFont(n) {
   l.href = 'https://fonts.googleapis.com/css2?family=' + n.replace(/ /g, '+') + (GF[n][0] ? ':wght@' + GF[n][0] : '') + '&display=swap'; document.head.appendChild(l);
 }
 var CK = ['heroTag','heroT','heroS','statN','statL','workT','workS','aboutT','aboutB','aboutBtn','howTag','howT','stepIcon','stepT','stepD','howS','stepBg','stepBgOff','secT','secS','faqTag','faqT','faqQ','faqA','footT','footS','footSt','footEm','footC'];
+/* dark / light: the admin sets the default, the visitor's own choice wins while the switch is shown */
+var LM = {};
+function pickMode() {
+  var c = null, d = LM.def; try { c = localStorage.getItem('pf-mode'); } catch (e) {}
+  if (LM.on === false || (c !== 'light' && c !== 'dark')) c = d === 'light' || (d === 'auto' && matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+  var h = document.documentElement;
+  if (c === 'light') h.setAttribute('data-mode', 'light'); else h.removeAttribute('data-mode');
+  h.setAttribute('data-work', LM.work === false ? 'dark' : 'follow');
+  h.setAttribute('data-sw', LM.on === false ? 'off' : 'on');
+  return c === 'light';
+}
+var TH = null; try { matchMedia('(prefers-color-scheme: light)').addEventListener('change', function () { applyTheme(TH); }); } catch (e) {}
 function applyTheme(t) {
   var r = document.documentElement.style, a = hexRgb(t && t.accent) || [251, 47, 1], b = hexRgb(t && t.bg) || [2, 7, 13];
   r.setProperty('--glow', toHex(a)); r.setProperty('--ar', a.join(','));
   r.setProperty('--glow2', toHex(a.map(function (v) { return Math.round(v * .7); })));
+  /* light mode swaps the page background; --dk keeps the dark one */
+  TH = t; LM = (t && t.lm) || {};
+  var lt = pickMode();
+  r.setProperty('--dk', toHex(b)); if (lt) b = hexRgb(LM.bg) || [250, 248, 245];
   r.setProperty('--bg', toHex(b)); r.setProperty('--br', b.join(','));
   var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', toHex(b));
   document.documentElement.setAttribute('data-grid', t && t.grid === 'off' ? 'off' : 'on');
   var co = (t && t.colors) || {};
-  CK.forEach(function (k) { if (hexRgb(co[k])) r.setProperty('--c-' + k, co[k]); else r.removeProperty('--c-' + k); });
+  CK.forEach(function (k) { if (hexRgb(co[k]) && (!lt || (LM.work === false && (k === 'workT' || k === 'workS')))) r.setProperty('--c-' + k, co[k]); else r.removeProperty('--c-' + k); });
   var fo = (t && t.fonts) || {};
   [['--f-body', fo.body, 'Inter'], ['--f-head', fo.head, 'Poppins'], ['--f-hand', fo.hand, 'Caveat Brush']].forEach(function (x) {
     var n = GF[x[1]] ? x[1] : x[2]; loadFont(n); r.setProperty(x[0], "'" + n + "'," + FB[GF[n][1]]);
@@ -477,6 +493,64 @@ html.has-slots .hero{padding-top:28px}
 @media (prefers-reduced-motion:reduce){.btn,.svc{transition:none}.btn:hover{transform:none}}
 .how .sh h2{color:var(--c-howT,var(--c-secT,#fff))}.how .sh .eyebrow{color:var(--c-howTag,var(--glow))}.how .sh>p:last-child:not(.eyebrow){color:var(--c-howS,rgba(255,255,255,.68))}
 .faq .sh h2{color:var(--c-faqT,var(--c-secT,#fff))}.faq .sh .eyebrow{color:var(--c-faqTag,var(--glow))}
+/* ---------- light and dark switch ---------- */
+.mode-btn{flex:none;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.mode-btn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mode-btn .sun,html[data-mode=light] .mode-btn .moon{display:none}html[data-mode=light] .mode-btn .sun{display:block}
+html[data-sw=off] .mode-btn{display:none}
+.mode-btn.float{position:fixed;top:14px;right:14px;z-index:8;background:#1b1b1b}
+.nav.compact .mode-btn{width:38px;height:38px}
+@media (max-width:360px){.nav.compact{gap:6px}.nav.compact .nav-name{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.nav.compact .nav-cta{padding:10px 12px;font-size:13px}.nav.compact .mode-btn,.nav.compact .nav-burger{width:36px;height:36px}.nav.compact .nav-burger i{left:9px;top:17px}}
+html[data-mode=light]{color-scheme:light}
+html[data-mode=light] body{color:#161514}
+html[data-mode=light][data-work=dark] .work{color:#fff;color-scheme:dark;background:var(--dk,#02070d);box-shadow:0 0 0 100vmax var(--dk,#02070d);clip-path:inset(0 -100vmax)}
+html[data-mode=light]:not([data-work=dark]) .work h2{color:#161514}
+html[data-mode=light]:not([data-work=dark]) .work>p{color:#5a5650}
+html[data-mode=light]:not([data-work=dark]) .work .cat{background:#fff;color:#33302c;border-color:rgba(0,0,0,.16)}
+html[data-mode=light]:not([data-work=dark]) .work .cat:hover{background:#f0ece6;color:#161514}
+html[data-mode=light]:not([data-work=dark]) .work .cat.on{background:rgb(var(--ar));border-color:rgb(var(--ar));color:#0a0a0a}
+html[data-mode=light]:not([data-work=dark]) .work .gcard{border-color:rgba(0,0,0,.08)}
+html[data-mode=light] .bgrid{background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.05) 1px,transparent 1px)}
+html[data-mode=light] .h1,html[data-mode=light] .sh h2,html[data-mode=light] .sechd h2,html[data-mode=light] .contact h2,html[data-mode=light] .vid h2,html[data-mode=light] .pstep h3,html[data-mode=light] .svc h3,html[data-mode=light] .foot h3,html[data-mode=light] .legal>#lt,html[data-mode=light] .lbody h2,html[data-mode=light] .lbody>p:first-child,html[data-mode=light] .stat b,html[data-mode=light] .cw,html[data-mode=light] .nav-name,html[data-mode=light] .nav-links a,html[data-mode=light] .svc a,html[data-mode=light] .c-mail a,html[data-mode=light] .c-soc a,html[data-mode=light] .tcard a,html[data-mode=light] .fsoc a,html[data-mode=light] .soc a,html[data-mode=light] .btn-s,html[data-mode=light] .fq-q,html[data-mode=light] .f-msg a,html[data-mode=light] .about h2,html[data-mode=light] .about .talk,html[data-mode=light] .back,html[data-mode=light] .fstat{color:#161514}
+html[data-mode=light] .hsub,html[data-mode=light] .sh>p:last-child:not(.eyebrow),html[data-mode=light] .sechd p,html[data-mode=light] .contact-d,html[data-mode=light] .svc p,html[data-mode=light] .pstep p,html[data-mode=light] .fq-a p,html[data-mode=light] .about p,html[data-mode=light] .avail,html[data-mode=light] .stat span,html[data-mode=light] .lab,html[data-mode=light] .cmp-hint,html[data-mode=light] .tcard blockquote,html[data-mode=light] .tcard figcaption span,html[data-mode=light] .f-msg,html[data-mode=light] .lbody,html[data-mode=light] .slots span{color:#4c4945}
+html[data-mode=light] .fsub,html[data-mode=light] .fcopy,html[data-mode=light] .fmail,html[data-mode=light] .lfoot,html[data-mode=light] .legal .upd,html[data-mode=light] .c-mail span,html[data-mode=light] .c-soc-t,html[data-mode=light] .ff label small{color:#68645e}
+html[data-mode=light] .eyebrow,html[data-mode=light] .sh .eyebrow,html[data-mode=light] .how .sh .eyebrow,html[data-mode=light] .faq .sh .eyebrow,html[data-mode=light] .h1 span,html[data-mode=light] .pstep b{color:color-mix(in srgb,var(--glow) 78%,#000)}
+html[data-mode=light] .trust,html[data-mode=light] .contact,html[data-mode=light] .foot,html[data-mode=light] .lfoot{border-color:rgba(0,0,0,.1)}
+html[data-mode=light] .trust>*+*,html[data-mode=light] .stats .stat+.stat,html[data-mode=light] .fsoc a+a{border-left-color:rgba(0,0,0,.14)}
+html[data-mode=light] .fq{border-color:rgba(0,0,0,.12)}
+html[data-mode=light] .svc,html[data-mode=light] .pstep,html[data-mode=light] .tcard,html[data-mode=light] .form,html[data-mode=light] .fcard{background:#fff;border-color:rgba(0,0,0,.1);box-shadow:0 10px 30px rgba(40,25,10,.06)}
+html[data-mode=light] .svc:hover{border-color:rgba(var(--ar),.65)}
+html[data-mode=light] .pstep{border-top-color:var(--glow)}
+html[data-mode=light] .btn-s,html[data-mode=light] .soc a,html[data-mode=light] .c-soc a,html[data-mode=light] .back,html[data-mode=light] .slots span{background:#fff;border-color:rgba(0,0,0,.2)}
+html[data-mode=light] .btn-s:hover{border-color:rgba(0,0,0,.6)}
+html[data-mode=light] .c-soc a:hover{border-color:var(--glow)}
+html[data-mode=light] .ff label{color:#262422}
+html[data-mode=light] .ff input,html[data-mode=light] .ff select,html[data-mode=light] .ff textarea{background:#fff;color:#161514;border-color:rgba(0,0,0,.28)}
+html[data-mode=light] .ff input:focus,html[data-mode=light] .ff select:focus,html[data-mode=light] .ff textarea:focus{border-color:var(--glow)}
+html[data-mode=light] .ff [aria-invalid=true]{border-color:#c02a12}
+html[data-mode=light] .ff .err,html[data-mode=light] .f-msg.bad{color:#b3240e}
+html[data-mode=light] .f-msg.good{color:#0d7a35}
+html[data-mode=light] .vid video,html[data-mode=light] .compare .cmp,html[data-mode=light] .vid video{box-shadow:0 20px 50px rgba(40,25,10,.18)}
+html[data-mode=light] .an line{stroke:var(--glow);filter:none}
+html[data-mode=light] .an-d{background:var(--glow)}
+html[data-mode=light] .nav{background:rgba(255,255,255,.86);border-color:rgba(0,0,0,.1);box-shadow:0 10px 30px rgba(40,25,10,.12)}
+html[data-mode=light] .nav-cta{color:#0a0a0a}
+html[data-mode=light] .nav-links a:hover,html[data-mode=light] .nav-links a.on{background:rgba(0,0,0,.06)}
+html[data-mode=light] .nav.compact .nav-links{background:#fff;border-color:rgba(0,0,0,.1);box-shadow:0 16px 40px rgba(40,25,10,.16)}
+html[data-mode=light] .nav-burger{background:rgba(0,0,0,.07)}
+html[data-mode=light] .nav-burger i,html[data-mode=light] .nav-burger i:before,html[data-mode=light] .nav-burger i:after{background:#161514}
+html[data-mode=light] .nav.open .nav-burger i{background:transparent}
+html[data-mode=light] .mus-pop,html[data-mode=light] .mus-hint{background:rgba(255,255,255,.94);color:#161514;border-color:rgba(0,0,0,.12);box-shadow:0 16px 40px rgba(40,25,10,.18)}
+html[data-mode=light] .mus-nm span,html[data-mode=light] .mus-pc{color:#5a5650}
+html[data-mode=light] .mus-pp{background:rgba(0,0,0,.08);color:#161514}
+html[data-mode=light] .mus-mu{color:#161514}
+html[data-mode=light] .mus-r::-webkit-slider-runnable-track{background:linear-gradient(90deg,var(--glow) var(--p,40%),rgba(0,0,0,.15) var(--p,40%))}
+html[data-mode=light] .mus-r::-webkit-slider-thumb{background:#161514}
+html[data-mode=light] .mus-r::-moz-range-thumb{background:#161514}
+html[data-mode=light] .mus-r::-moz-range-track{background:rgba(0,0,0,.15)}
+html[data-mode=light] .an-l,html[data-mode=light] .cmp-l{background:#fff;color:#161514;border-color:rgba(0,0,0,.14);box-shadow:0 6px 18px rgba(40,25,10,.18)}
+html[data-mode=light] .top{color:#161514}
+html[data-mode=light] .mode-btn{background:rgba(0,0,0,.07);color:#161514}
 </style>
 </head>
 <body>
@@ -1110,9 +1184,24 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
   paint();
 })();
 
+/* light and dark switch: dark is the default, the visitor's choice is remembered */
+function modeButton() {
+  var b = mk('button', 'mode-btn'); b.type = 'button';
+  b.innerHTML = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/></svg>';
+  var root = document.documentElement;
+  function label() { var t = root.getAttribute('data-mode') === 'light' ? 'Switch to dark mode' : 'Switch to light mode'; b.setAttribute('aria-label', t); b.title = t; }
+  b.onclick = function () {
+    var light = root.getAttribute('data-mode') !== 'light';
+    if (light) root.setAttribute('data-mode', 'light'); else root.removeAttribute('data-mode');
+    try { localStorage.setItem('pf-mode', light ? 'light' : 'dark'); } catch (e) {}
+    applyTheme(SITE.theme); label();
+  };
+  label(); return b;
+}
+
 /* menu bar */
 (function () {
-  if (NV.on === false) return;
+  if (NV.on === false) { var f = modeButton(); f.classList.add('float'); document.body.appendChild(f); return; }
   var nv = $('nav'), html = document.documentElement, reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
   nv.style.display = ''; html.classList.add('has-nav'); if (NV.bg) nv.style.setProperty('--nav-c', NV.bg); nv.style.setProperty('--na', (NV.a == null ? 55 : NV.a) + '%'); nv.style.setProperty('--nb', (NV.b == null ? 18 : NV.b) + 'px');
   var targets = [];
@@ -1149,7 +1238,9 @@ SITE.stats.forEach(function (st) { if (!st.v && !st.l) return; var d = mk('div',
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && nv.classList.contains('open')) { nv.classList.remove('open'); bg.focus(); } }); nv.insertBefore(bg, nv.querySelector('.nav-cta') || null);
     document.addEventListener('click', function (e) { if (!nv.contains(e.target)) nv.classList.remove('open'); });
   }
+  if (nv.children.length === 1) { var only = nv.firstChild; only.classList.add('float'); document.body.appendChild(only); }
   if (!nv.children.length) { nv.style.display = 'none'; html.classList.remove('has-nav'); }
+  nv.insertBefore(modeButton(), nv.querySelector('.nav-cta'));
   /* size follows the content: one row when it fits, a drop-down when it does not (or on phones) */
   function fit() { nv.classList.remove('compact', 'open'); if (window.innerWidth <= 760 || nv.scrollWidth > nv.clientWidth + 1) nv.classList.add('compact'); }
   fit(); addEventListener('resize', fit); addEventListener('load', fit); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
